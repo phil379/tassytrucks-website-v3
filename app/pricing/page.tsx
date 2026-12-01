@@ -8,7 +8,7 @@ import {
 } from '@/lib/quote';
 import RateTable, { pairRows, returnRows, type Row } from '@/components/pricing/RateTable';
 import { WAV_PARTNER_LINE, wavBookAndPayNote } from '@/lib/wav';
-import { HOUSEHOLD_PROMPT_BODY, HOUSEHOLD_PROMPT_TITLE, householdRequestHref } from '@/lib/school-household';
+import { SCHOLAR_LADDER, SCHOLAR_RATES, usd } from '@/lib/school-routes';
 import { TREATMENT_DAY_DRIVER } from '@/lib/copy';
 
 /** Wait rates, read from the rate cards (not typed), for the lines that include some on-site wait. */
@@ -147,34 +147,41 @@ export default function PricingPage() {
               />
               <div className="card-tile">
                 <h3 className="serif text-xl font-semibold">Tassy Scholar</h3>
-                {/* Scholar is COMING SOON (Phil, 2026-11-17): it does not launch
-                    with the four money lines, so this card shows no prices. It
-                    used to read family plan prices from SCHOOL_PLANS, the same
-                    source the booking wizard charged from; those prices stay in
-                    lib/school-plans.ts, parked with the wizard, and return to
-                    this card when Scholar launches. */}
+                {/* Scholar family routes are FORMING (Phil, 2026-12-01): seats on fixed
+                    school routes, per student per month. The figures come from
+                    lib/school-routes.ts, the same source /school reads. A parent
+                    reserves a seat and pays nothing until the route opens. No
+                    insurance or coverage claim belongs on this card. */}
                 <p className="ink-soft mt-2 text-sm leading-relaxed">
-                  <strong className="text-cream-text">Coming soon.</strong> When it opens, Scholar
-                  will be sold <strong className="text-cream-text">by the plan and billed monthly</strong>,
-                  never per ride — one child, one car, morning and afternoon, on a recurring
-                  schedule reviewed and confirmed before service begins. It is not enrolling
-                  yet, so there are no Scholar prices to show.
+                  <strong className="text-cream-text">Now forming routes.</strong> Seats on a fixed
+                  morning and afternoon route, door to door, same driver daily. Per student, per month:
                 </p>
-                <p className="ink-soft mt-3 text-xs leading-relaxed" data-testid="household-prompt">
-                  <strong className="text-cream-text">{HOUSEHOLD_PROMPT_TITLE}</strong>{' '}
-                  {HOUSEHOLD_PROMPT_BODY}{' '}
-                  <Link href={householdRequestHref([], null)} className="underline">
-                    Join the Scholar list
-                  </Link>
-                  .
+                <ul className="ink-soft mt-3 space-y-1 text-sm leading-relaxed">
+                  <li>
+                    <strong className="text-cream-text">Shared route, round trip:</strong>{' '}
+                    {usd(SCHOLAR_RATES.sharedSchoolYear)} on the school-year plan (10 monthly payments),{' '}
+                    {usd(SCHOLAR_RATES.sharedMonthToMonth)} month to month
+                  </li>
+                  <li>
+                    <strong className="text-cream-text">One way:</strong> {usd(SCHOLAR_RATES.oneWay)}
+                  </li>
+                  <li>
+                    <strong className="text-cream-text">Dedicated:</strong> {usd(SCHOLAR_RATES.dedicated)}{' '}
+                    (limited availability)
+                  </li>
+                </ul>
+                <p className="ink-soft mt-3 text-sm leading-relaxed">
+                  Your price steps down as your route fills:{' '}
+                  {SCHOLAR_LADDER.map((l) => `${l.seats} ${usd(l.price)} each`).join(' · ')}. Reserve a
+                  seat — no charge until your route opens.
                 </p>
                 <p className="ink-soft mt-3 text-sm leading-relaxed">
                   Schools, districts and case managers: daily routes are a different product,
                   priced per leg by how many stops the route has rather than by the mile, and
                   quoted on account.
                 </p>
-                <Link href={request.school} className="btn-gold mt-5 inline-flex items-center gap-2">
-                  Join the Scholar list <ArrowRight size={16} aria-hidden="true" />
+                <Link href="/school#reserve" className="btn-gold mt-5 inline-flex items-center gap-2">
+                  Reserve a seat <ArrowRight size={16} aria-hidden="true" />
                 </Link>
               </div>
             </div>

@@ -13,15 +13,18 @@ test('heading reads Six lines of care', async ({ page }) => {
   ).toContainText('Six lines of care');
 });
 
-test('6th card is Tassy Scholar and links to the plans page', async ({ page }) => {
+test('6th card is Tassy Scholar, leads with the forming route offer and links to /school', async ({ page }) => {
   await page.goto('/');
   const card = page.locator('#services a.card-tile').nth(5);
   await expect(card).toContainText('Tassy Scholar');
-  // The card no longer names the district contractor (EverDriven) and no longer
-  // advertises a route quote: it sells family plans. Price is not asserted here
-  // on purpose, so a price change does not break a layout test.
+  // The card leads with the family route offer (Phil, 2026-12-01), keeps one line saying the
+  // district / alternative student transport has run since 2022, and no longer says coming soon.
+  // It does not name the district contractor (EverDriven). Price is not asserted here on purpose,
+  // so a price change does not break a layout test.
+  await expect(card).toContainText('Door-to-door school routes');
   await expect(card).toContainText('2022');
-  await expect(card).toContainText('See plans and pricing');
+  await expect(card).toContainText('Reserve a seat');
+  await expect(card).not.toContainText(/coming soon|EverDriven/i);
   await expect(card).toHaveAttribute('href', '/school');
 });
 
@@ -31,23 +34,16 @@ test('/school loads with the parent-direct hero', async ({ page }) => {
   await expect(page.locator('h1')).toContainText('Daily school transport');
 });
 
-// The SaaS parent-direct subscription wizard (/book/school/<plan>/setup) is part
-// of the booking flow that has never worked — a parent trying to pay hit a dead
-// end there. /school now routes to the in-repo request pipeline, carrying the
-// chosen plan so dispatch can quote it. This test guards THAT contract.
-test('/school routes every plan into the request pipeline', async ({ page }) => {
+// Scholar family routes are FORMING (Phil, 2026-12-01). /school sells seats on fixed routes and
+// takes a reservation on the page itself: it does not send a parent into the (parked) booking
+// wizard or the SaaS booking surface. This test guards that contract.
+test('/school opens the gate: route formation, a reservation form, and no dead booking links', async ({ page }) => {
   await page.goto('/school');
   const main = page.locator('main');
 
-  // Hero CTA + the three plan cards.
-  expect(await main.locator('a[href*="/request?service=scholar"]').count()).toBeGreaterThanOrEqual(4);
-
-  for (const plan of ['full-year', 'weekly', 'after-school']) {
-    expect(
-      await main.locator(`a[href*="plan=${plan}"]`).count(),
-      `${plan} plan links to the request form`,
-    ).toBeGreaterThanOrEqual(1);
-  }
+  await expect(main.getByTestId('reservation-form')).toBeVisible();
+  expect(await main.locator('a[href="#reserve"]').count(), 'hero CTA jumps to the form').toBeGreaterThanOrEqual(1);
+  await expect(main).not.toContainText(/coming soon/i);
 
   // And nothing on the page still points at the dead SaaS booking surface.
   const deadLinks = await page.evaluate(() =>

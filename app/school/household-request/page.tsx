@@ -8,7 +8,7 @@ export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
   title: { absolute: 'Join the Scholar list · Tassy Scholar' },
   description:
-    'Tassy Scholar is coming soon. Join the list — tell us about your family and the plan you are interested in, and we will contact you when it opens.',
+    'Tell us about your family — more than one child, more than one school, or a schedule that is not a standard school day — and we will contact you about a transportation plan.',
   // A family mid-request. Nothing here belongs in an index.
   robots: { index: false, follow: false },
 };
@@ -34,16 +34,15 @@ export default function HouseholdRequestPage({
   return (
     <div className="mx-auto max-w-2xl px-5 py-16 sm:py-24">
       <p className="text-center text-[11px] uppercase tracking-[0.16em] text-[color:var(--ink-mute)]">
-        Tassy Scholar · Coming soon
+        Tassy Scholar · Custom family request
       </p>
       <h1 className="serif mt-3 text-center text-3xl font-semibold sm:text-4xl">
         Join the Scholar list
       </h1>
       <p className="mt-3 text-center text-sm text-[color:var(--ink-soft)]">
-        Tassy Scholar is not enrolling yet. This list is how parents register their interest:
-        tell us about your family and the plan you have in mind, and we will contact you when
-        Scholar opens. Joining the list is not a booking — it does not charge you, reserve a
-        seat, or promise a start date.
+        Tell us about your family and the plan you have in mind, and we will contact you. This is
+        a request, not a booking — it does not charge you, reserve a seat, or promise a start
+        date. Looking for a seat on a forming route? <a href="/school#reserve" className="underline">Reserve one here</a>.
       </p>
 
       <div className="mt-10">

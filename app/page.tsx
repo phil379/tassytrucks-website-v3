@@ -96,13 +96,13 @@ const verticals: Vertical[] = [
   },
   {
     slug: '/school', name: 'Tassy Scholar', Icon: GraduationCap, anim: 'svc-anim--cap',
-    blurb: 'Moving students who need more than a bus since 2022 — special needs, McKinney-Vento, foster youth and at-risk routes. We aim to provide consistent driver assignments whenever operationally possible, and your recurring schedule is reviewed and confirmed before service begins.',
+    blurb: 'Door-to-door school routes with the same driver every day, now forming — Park Road corridor first, for Charlotte Catholic and Holy Trinity. Reserve a seat and pay nothing until your route opens. We have also run alternative student transportation for districts since 2022.',
     bullets: [
-      'Four years of student transport · background-checked drivers',
-      'Full year, chosen days, or after-school — coming soon',
+      'Fixed morning and afternoon loop · same driver daily',
+      'Price steps down as your route fills',
     ],
-    cta: 'Join the list',
-    bookHref: request.school,
+    cta: 'Reserve a seat',
+    bookHref: '/school#reserve',
     image: { src: '/brand/scholar-mascot.webp', alt: 'A graduation cap over an open book', width: 960, height: 637 },
   },
 ];

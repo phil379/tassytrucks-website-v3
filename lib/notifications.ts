@@ -722,6 +722,69 @@ export async function notifyOperatorFacilitySignup(input: {
 }
 
 /**
+ * A family reserved a seat on a forming Scholar route. Tell the operator.
+ *
+ * Same rules as notifyOperatorHouseholdRequest: never throws, the push carries
+ * the reference and the number of children only (PII rule), the email goes to
+ * OPERATOR_EMAIL, and there is deliberately NO message to the family from here.
+ */
+export async function notifyOperatorRouteReservation(input: {
+  id: string;
+  guardianName: string;
+  email: string;
+  phone: string;
+  school: string;
+  area: string;
+  childCount: number;
+  direction: string;
+  lateRun: boolean;
+  startWindow: string;
+}): Promise<void> {
+  const ref = shortRef(input.id);
+  const message: PushMessage = {
+    title: 'NEW SCHOLAR ROUTE SEAT RESERVATION - review',
+    body: `${input.childCount} child${input.childCount === 1 ? '' : 'ren'} - ref ${ref}`,
+    priority: 'high',
+    tags: ['school_satchel'],
+  };
+
+  const lines = [
+    'A family reserved a seat on a forming Scholar route. It is PENDING REVIEW.',
+    'Nothing was booked, charged or promised: no subscription, no price lock, no driver, no start date.',
+    '',
+    `Guardian:  ${input.guardianName}`,
+    `Email:     ${input.email}`,
+    `Mobile:    ${input.phone}`,
+    `School:    ${input.school}`,
+    `Area:      ${input.area}`,
+    `Children:  ${input.childCount}`,
+    `Rides:     ${input.direction}`,
+    `Late run:  ${input.lateRun ? 'yes' : 'no'}`,
+    `Wants:     ${input.startWindow}`,
+    `Reference: ${ref}`,
+    '',
+    'Routes form by corridor: group this family with others from the same area and school.',
+    `Review:    ${opsUrl()}`,
+  ].join('\n');
+
+  const results = await Promise.allSettled([
+    pushToNtfy(message),
+    pushToZapier(ref, message),
+    sendResendEmail({
+      to: process.env.OPERATOR_EMAIL ?? '',
+      subject: `Scholar route reservation (${input.childCount} child${input.childCount === 1 ? '' : 'ren'}) - pending review`,
+      text: lines,
+    }),
+  ]);
+
+  for (const r of results) {
+    if (r.status === 'rejected') {
+      console.error('[route-reservation] alert leg failed for', ref, r.reason);
+    }
+  }
+}
+
+/**
  * A family sent a Custom Household Request. Tell the operator.
  *
  * Never throws -- the row is already stored and an alert is only an alert.

@@ -448,12 +448,16 @@ test('the household route imports no Stripe code and writes no booking table', (
   expect(code).toMatch(/HOUSEHOLD_REQUEST_STATUS/);
 });
 
-/* ── retired claims are gone ──────────────────────────────────────────────── */
+/* ── retired claims are gone ────────────────────────────────────────────────
+ *
+ * Phil's 2026-12-01 memo re-approved ONE thing that used to be retired: a 15% sibling discount on
+ * the second child's seat. /second child/ and /sibling/ therefore left this list. Everything
+ * else here stays retired, and the household request page itself still carries no discount wording
+ * (see the prompt-copy test above).
+ */
 
 const RETIRED = [
   /50% off/i,
-  /second child/i,
-  /sibling/i,
   /same trusted driver/i,
   /same friendly/i,
   /schedule locked/i,

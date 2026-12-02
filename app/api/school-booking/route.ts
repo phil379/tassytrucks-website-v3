@@ -265,6 +265,14 @@ export async function POST(request: Request) {
   // Computed once: the trip row carries it, and the card step below takes its
   // Stripe mode from it (lib/stripe-mode.ts) — the two must never disagree.
   const isTestData = looksLikeTestIdentity(data.parent.email);
+  // Scholar Standard (Dec 2, 2026): a round trip is TWO trips from day
+  // one — this morning leg (home → school) and, below, its afternoon pair
+  // (school → home at the return time), linked by paired_trip_id and each
+  // stamped with its direction in trip_details.standing_order, exactly as
+  // the standing-order walker generates them. The afternoon leg runs its
+  // own stages, and the release check (code word / authorized adult)
+  // lands on the home dropoff rather than the school pickup. The stamp
+  // also keeps the walker from generating day one a second time.
   const { data: trip, error: tripErr } = await db
     .from(TRIP_REQUESTS_TABLE)
     .insert({
@@ -280,8 +288,9 @@ export async function POST(request: Request) {
       pickup_address: schedule.pickup_address,
       dropoff_address: schedule.dropoff_address,
       requested_at: requestedAt,
-      return_trip: schedule.return_trip,
-      return_at: returnAt,
+      return_trip: false,
+      return_at: null,
+      leg: schedule.return_trip ? 'am' : null,
       scheduled_for: requestedAt,
       passengers: 1,
       // These are real columns, and the recurring engine depends on them. Its
@@ -303,6 +312,9 @@ export async function POST(request: Request) {
         plan_label: plan.planLabel,
         student_id: student.id,
         standing_order_id: order.id,
+        ...(schedule.return_trip
+          ? { standing_order: { id: order.id, service_date: data.starts_on, direction: 'am' } }
+          : {}),
         schedule: {
           days_of_week: schedule.days_of_week,
           pickup_time: schedule.pickup_time,
@@ -330,6 +342,71 @@ export async function POST(request: Request) {
       { ok: false, error: 'We could not save that, and nothing has been booked. Please call (704) 941-8508.' },
       { status: 500 },
     );
+  }
+
+  // The afternoon pair of a round trip. If it cannot be saved, the whole
+  // booking unwinds — a round trip stored as a morning trip only is the
+  // exact gap the Scholar Standard closed.
+  if (schedule.return_trip && returnAt) {
+    const { data: pmTrip, error: pmErr } = await db
+      .from(TRIP_REQUESTS_TABLE)
+      .insert({
+        service_line: 'scholar',
+        trip_number: await nextTripNumber(db),
+        status: 'new',
+        contact_name: parentName,
+        contact_phone: data.parent.phone,
+        contact_email: data.parent.email,
+        is_test_data: isTestData,
+        pickup_address: schedule.dropoff_address,
+        dropoff_address: schedule.pickup_address,
+        requested_at: returnAt,
+        return_trip: false,
+        return_at: null,
+        leg: 'pm',
+        paired_trip_id: trip.id,
+        scheduled_for: returnAt,
+        passengers: 1,
+        student_id: student.id,
+        standing_order_id: order.id,
+        payer: 'passenger',
+        source: `school:${plan.slug}`,
+        trip_details: {
+          plan: plan.slug,
+          plan_label: plan.planLabel,
+          student_id: student.id,
+          standing_order_id: order.id,
+          standing_order: { id: order.id, service_date: data.starts_on, direction: 'pm' },
+          schedule: {
+            days_of_week: schedule.days_of_week,
+            pickup_time: schedule.pickup_time,
+            return_time: schedule.return_time,
+            starts_on: data.starts_on,
+            program: data.schedule.program ?? null,
+            program_location: data.schedule.programLocation ?? null,
+          },
+          school_id: data.child.school_id ?? null,
+          school_needs_review: !data.child.school_id,
+          policy_version: POLICY_VERSION,
+          policies: data.policies,
+          guardian_confirmation: { ...data.guardian, text_version: GUARDIAN_TEXT_VERSION },
+          ...(parentSms ?? {}),
+        },
+      })
+      .select('id')
+      .single();
+
+    if (pmErr || !pmTrip?.id) {
+      console.error('[school-booking] PM leg insert FAILED:', pmErr?.message ?? 'no row returned');
+      await db.from(TRIP_REQUESTS_TABLE).delete().eq('id', trip.id);
+      await db.from(STANDING_ORDERS_TABLE).delete().eq('id', order.id);
+      await db.from(STUDENTS_TABLE).delete().eq('id', student.id);
+      return NextResponse.json(
+        { ok: false, error: 'We could not save that, and nothing has been booked. Please call (704) 941-8508.' },
+        { status: 500 },
+      );
+    }
+    await db.from(TRIP_REQUESTS_TABLE).update({ paired_trip_id: pmTrip.id }).eq('id', trip.id);
   }
 
   const reference = bookingReference(plan.key, Date.now());

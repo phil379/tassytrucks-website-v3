@@ -1,4 +1,5 @@
 import type { DriverLocation, RideStatus, RideView } from '@/lib/ride-link';
+import LiveRideMap from '@/components/ride/LiveRideMap';
 
 /**
  * The "where is my ride" page body. Presentational only: it renders a RideView (lib/ride-link.ts),
@@ -30,20 +31,22 @@ function headline(view: RideView): string {
   }
 }
 
-/** Drawn only when the view allows it (on the way / arrived, with a real location). Never today. */
+/** The live map, drawn only when the view allows it: a premium line, an active ride, and a
+ *  real driver-reported fix. Before the driver starts rolling (or before the first fix
+ *  reaches us) the same slot carries the promise instead — never a fake marker. */
 export function RideMap({ location }: { location: DriverLocation }) {
-  const q = `${location.lat.toFixed(5)},${location.lng.toFixed(5)}`;
+  return <LiveRideMap location={location} />;
+}
+
+function MapPromise({ status }: { status: RideStatus }) {
   return (
-    <div data-testid="ride-map" className="mt-6 rounded-xl border border-line p-4">
-      <p className="text-sm font-medium">Driver location</p>
-      <a
-        className="underline text-sm tap-target"
-        href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Open in maps
-      </a>
+    <div data-testid="ride-map-promise" className="mt-6 rounded-xl border border-line p-4">
+      <p className="text-sm font-medium">Live map</p>
+      <p className="ink-soft mt-1 text-sm">
+        {status === 'assigned'
+          ? 'The live map appears here when your driver is on the way.'
+          : 'The live map will appear as soon as your driver’s location reaches us.'}
+      </p>
     </div>
   );
 }
@@ -101,7 +104,11 @@ export default function RideStatusView({ view }: { view: RideView }) {
         )}
       </dl>
 
-      {view.showMap && view.location && <RideMap location={view.location} />}
+      {view.showMap && view.location ? (
+        <RideMap location={view.location} />
+      ) : view.premiumLine && view.status !== 'completed' ? (
+        <MapPromise status={view.status} />
+      ) : null}
     </div>
   );
 }

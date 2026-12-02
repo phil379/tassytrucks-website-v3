@@ -219,6 +219,25 @@ export function canShowMap(status: RideStatus, location: DriverLocation | null |
   return !!location && Number.isFinite(location.lat) && Number.isFinite(location.lng);
 }
 
+/**
+ * The live map is a PREMIUM-line feature (Phil, Dec 2, 2026): Scholar, Winnie, Concierge and
+ * Recovery tracking links carry it; Tassy Care does not — a positioning decision, not a cost
+ * one. The gate keys on the trip's service_line ONLY and fails closed: an unknown, retired or
+ * missing line ('care', 'wellness', 'guardian', null…) never gets a map and never triggers a
+ * location read. 'pet' is the retired alias of 'winnie' and maps with it.
+ *
+ * Treatment Day is NOT a service line — it is a flat-round-trip flag on a care or recovery
+ * trip (trip_details.flat_round_trip) — so a Treatment Day trip follows its underlying line:
+ * recovery-backed ones carry the map, care-backed ones do not. Wheelchair is a mobility value,
+ * not a line, and changes nothing here.
+ */
+export const MAP_SERVICE_LINES: readonly string[] = ['scholar', 'winnie', 'pet', 'concierge', 'recovery'];
+
+export function lineHasLiveMap(serviceLine: string | null | undefined): boolean {
+  if (typeof serviceLine !== 'string') return false;
+  return MAP_SERVICE_LINES.includes(serviceLine.trim().toLowerCase());
+}
+
 /* ─────────────────────────────────────────────────── privacy-safe text */
 
 /** First name only: the first word, letters and name punctuation only, so a phone typed into the field never shows. */
@@ -310,6 +329,9 @@ export type RideView = {
   scheduledLabel: string | null;
   showMap: boolean;
   location: DriverLocation | null;
+  /** True when this trip's line carries the live map at all (premium lines) — the page can
+   *  promise the map before the driver starts rolling. Always false for Care. */
+  premiumLine: boolean;
 };
 
 export function buildRideView(input: {
@@ -320,8 +342,12 @@ export function buildRideView(input: {
   scheduledFor: string | null;
   requestedAt: string | null;
   location?: DriverLocation | null;
+  serviceLine?: string | null;
 }): RideView {
-  const showMap = canShowMap(input.status, input.location);
+  const premiumLine = lineHasLiveMap(input.serviceLine);
+  // The line gate is applied HERE as well as at the fetch: a location handed to a Care trip
+  // (a caller bug, a stale store) still never reaches the page.
+  const showMap = premiumLine && canShowMap(input.status, input.location);
   // An estimate only means something before pickup.
   const wantsEstimate = input.status === 'assigned' || input.status === 'on_the_way';
   return {
@@ -333,6 +359,7 @@ export function buildRideView(input: {
     scheduledLabel: wantsEstimate ? formatScheduled(input.scheduledFor ?? input.requestedAt) : null,
     showMap,
     location: showMap ? input.location ?? null : null,
+    premiumLine,
   };
 }
 
@@ -460,6 +487,8 @@ export type RideTripRecord = {
   tripDetails: Record<string, unknown> | null;
   /** The Scholar student this trip carries (standing-order trips), or null on every other line. */
   studentId: string | null;
+  /** The trip's service line — the live-map gate keys on it (premium lines only, fail-closed). */
+  serviceLine: string | null;
 };
 
 /** The slice of a student record the parent audience needs. Nothing else about the child is read. */
@@ -665,6 +694,11 @@ export type ScholarRideView = {
   dropoffStreet: string | null;
   scheduledLabel: string | null;
   stages: ScholarStage[];
+  /** The live map (Phil, Dec 2, 2026 — Scholar parents get the map too; this supersedes the
+   *  Dec 1 stage-board-only ruling). showMap is true only while the ride is active AND a real
+   *  driver-reported fix exists; location is that fix, and nothing else about the driver. */
+  showMap: boolean;
+  location: DriverLocation | null;
 };
 
 export function buildScholarRideView(input: {
@@ -678,6 +712,7 @@ export function buildScholarRideView(input: {
   scheduledFor: string | null;
   requestedAt: string | null;
   events: readonly RideEvent[];
+  location?: DriverLocation | null;
 }): ScholarRideView {
   const driver = firstNameOnly(input.driverFirstName);
   const wantsEstimate = input.status === 'assigned' || input.status === 'on_the_way';
@@ -696,6 +731,8 @@ export function buildScholarRideView(input: {
     dropoffStreet: pickupStreetOnly(input.dropoffAddress),
     scheduledLabel: wantsEstimate ? formatScheduled(input.scheduledFor ?? input.requestedAt) : null,
     stages: buildScholarStages(input.events),
+    showMap: input.status !== 'cancelled' && canShowMap(input.status, input.location),
+    location: input.status !== 'cancelled' && canShowMap(input.status, input.location) ? input.location ?? null : null,
   };
 
 }
@@ -732,11 +769,15 @@ export async function loadRidePage(opts: {
     // with no driver on it right now is still neutral, like every other audience.
     if (row.audience === 'parent') {
       if (status === 'none') return NEUTRAL;
-      const [student, driverFirstName, vehicle, driverPhotoUrl] = await Promise.all([
+      // Scholar is a premium line: the parent's page carries the live map (Phil, Dec 2, 2026).
+      // The fix is read only while the ride is active — before the driver starts rolling there
+      // is nothing to show, and after drop-off the map is gone by design (canShowMap).
+      const [student, driverFirstName, vehicle, driverPhotoUrl, location] = await Promise.all([
         trip.studentId ? opts.store.getStudent(trip.studentId) : Promise.resolve(null),
         trip.driverId ? opts.store.getDriverFirstName(trip.driverId) : Promise.resolve(null),
         trip.vehicleId ? opts.store.getVehicleWithPlate(trip.vehicleId) : Promise.resolve(null),
         trip.driverId ? opts.store.getDriverPhotoUrl(trip.driverId) : Promise.resolve(null),
+        status !== 'inactive' && isActiveRide(status) ? opts.store.getDriverLocation(trip.id) : Promise.resolve(null),
       ]);
       return {
         kind: 'scholar',
@@ -751,16 +792,20 @@ export async function loadRidePage(opts: {
           scheduledFor: trip.scheduledFor,
           requestedAt: trip.requestedAt,
           events,
+          location,
         }),
       };
     }
 
     if (status === 'inactive' || status === 'none') return NEUTRAL;
 
+    // The live map is premium-lines only (Phil, Dec 2, 2026): on any other line — Care above
+    // all — the location is never even read, so it cannot leak into a view by accident.
+    const mapLine = lineHasLiveMap(trip.serviceLine);
     const [driverFirstName, vehicle, location] = await Promise.all([
       trip.driverId ? opts.store.getDriverFirstName(trip.driverId) : Promise.resolve(null),
       trip.vehicleId ? opts.store.getVehicle(trip.vehicleId) : Promise.resolve(null),
-      status === 'on_the_way' || status === 'arrived' ? opts.store.getDriverLocation(trip.id) : Promise.resolve(null),
+      mapLine && isActiveRide(status) ? opts.store.getDriverLocation(trip.id) : Promise.resolve(null),
     ]);
 
     return {
@@ -773,6 +818,7 @@ export async function loadRidePage(opts: {
         scheduledFor: trip.scheduledFor,
         requestedAt: trip.requestedAt,
         location,
+        serviceLine: trip.serviceLine,
       }),
     };
   } catch (e) {

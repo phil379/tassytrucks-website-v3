@@ -48,6 +48,7 @@ function toTrip(r: Row): RideTripRecord {
     scheduledFor: str(r.scheduled_for),
     completedAt: str(r.completed_at),
     contactPhone: str(r.contact_phone),
+    serviceLine: str(r.service_line),
     // The column exists in production (TassyOps), not in this repo's migrations: absent reads as null.
     contactSmsConsent: typeof r.contact_sms_consent === 'boolean' ? r.contact_sms_consent : null,
     tripDetails: details && typeof details === 'object' && !Array.isArray(details) ? (details as Record<string, unknown>) : null,
@@ -131,10 +132,29 @@ export function supabaseRideStore(db: SupabaseClient): RideLinkStore {
       return ((data ?? []) as Row[]).map((r) => ({ event: String(r.event), at: String(r.at) }));
     },
 
-    async getDriverLocation() {
-      // Nothing in the schema records where a driver is. See the PR note for what the driver app
-      // would have to report before this can return anything.
-      return null;
+    async getDriverLocation(tripId) {
+      // LIVE_MAP_01: the latest fix the driver's phone reported for THIS trip — the token's
+      // trip only, never another trip's, never the driver's wider history. Fails soft by
+      // design: before the migration lands the table does not exist, and a ride page must
+      // show its stages without a map rather than turn neutral over a missing fix. Callers
+      // gate on the service line before ever calling this (premium lines only).
+      try {
+        const { data, error } = await db
+          .from('trip_location_pings')
+          .select('lat, lng, recorded_at')
+          .eq('trip_id', tripId)
+          .order('recorded_at', { ascending: false })
+          .limit(1);
+        if (error || !data || data.length === 0) return null;
+        const r = data[0] as Row;
+        const lat = typeof r.lat === 'number' ? r.lat : null;
+        const lng = typeof r.lng === 'number' ? r.lng : null;
+        const at = str(r.recorded_at);
+        if (lat === null || lng === null || !at) return null;
+        return { lat, lng, at };
+      } catch {
+        return null;
+      }
     },
 
     async insertToken(row) {

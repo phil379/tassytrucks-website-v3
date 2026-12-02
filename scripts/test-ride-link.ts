@@ -14,6 +14,7 @@ import {
   hashRideToken,
   isAudience,
   isValidRideToken,
+  lineHasLiveMap,
   loadRidePage,
   mintRideLink,
   normalizeUsPhone,
@@ -64,6 +65,7 @@ function trip(over: Partial<RideTripRecord> = {}): RideTripRecord {
     pickupAddress: '1220 Tourmaline Rd, Apt 1910, Charlotte, NC 28202',
     dropoffAddress: '3100 Wilkinson Blvd, Charlotte, NC 28208',
     studentId: null,
+    serviceLine: null,
     requestedAt: '2026-11-10T20:00:00Z',
     scheduledFor: '2026-11-10T20:00:00Z',
     completedAt: null,
@@ -337,7 +339,7 @@ await t('the page leaks no pay or phone data, no full name and no house number �
   assert.ok(!html.includes(TRIP_ID), 'no trip id');
 
   // The view object itself carries only the allowed keys.
-  assert.deepEqual(Object.keys(result.view).sort(), ['driverFirstName', 'location', 'pickupStreet', 'scheduledLabel', 'showMap', 'status', 'statusLabel', 'vehicle']);
+  assert.deepEqual(Object.keys(result.view).sort(), ['driverFirstName', 'location', 'pickupStreet', 'premiumLine', 'scheduledLabel', 'showMap', 'status', 'statusLabel', 'vehicle']);
 
   // The real store never even reads the forbidden columns ON THE RIDER/FAMILY PATH. The plate
   // and the parent's phone exist only on the parent audience's own reads (getVehicleWithPlate,
@@ -489,7 +491,8 @@ await t('a completed trip hides the map, even with a driver location', async () 
     { event: 'en_route', at: '2026-11-10T19:30:00Z' },
     { event: 'dropped_off', at: '2026-11-10T20:40:00Z' },
   ];
-  const live = memoryStore({ location: loc });
+  // Since Dec 2, 2026 the map is premium-lines only, so this trip rides a premium line.
+  const live = memoryStore({ location: loc, trip: trip({ serviceLine: 'concierge' }) });
   const minted = await mintFor(live.store);
   const store: RideLinkStore = { ...live.store, getEvents: async () => completedEvents };
   const result = await loadRidePage({ store, token: tokenOf(minted.url), enabled: true, now: new Date('2026-11-10T21:00:00Z') });
@@ -505,7 +508,7 @@ await t('a completed trip hides the map, even with a driver location', async () 
   // The same trip while on the way, with a location, does draw it.
   const onWay: RideLinkStore = { ...live.store, getEvents: async () => [completedEvents[0]] };
   const shown = await loadRidePage({ store: onWay, token: tokenOf(minted.url), enabled: true, now: NOW });
-  assert.ok(shown.kind === 'ride' && shown.view.showMap && render(shown).includes('data-testid="ride-map"'));
+  assert.ok(shown.kind === 'ride' && shown.view.showMap && render(shown).includes('data-testid="ride-live-map"'));
 });
 
 /* ─────────────────────────────────────────────────── status, expiry */
@@ -763,7 +766,12 @@ await t('the Scholar page: first names, photo, vehicle and plate, streets only, 
   assert.ok(!html.includes('5550163') && !html.includes('555-0163'), 'the parent number is nowhere');
   assert.ok(!/1220|1910|3100|Charlotte, NC|28202|28208|Apt/.test(html), 'no house number, unit, city, state or ZIP');
   assert.ok(!MONEY.test(html), 'no price or pay wording');
-  assert.ok(!/ride-map|google\.com\/maps/.test(html), 'no map machinery: this is a stage board');
+  // Dec 1 pinned "no map machinery: this is a stage board" here. Phil's Dec 2, 2026 ruling
+  // supersedes it: Scholar parents get the live map too. This trip is 'arrived' with NO fix
+  // in the store, so the page carries the promise state — and still no live marker.
+  assert.ok(html.includes('ride-map-promise'), 'the map is promised before the first fix');
+  assert.ok(!html.includes('ride-live-map'), 'no live marker without a real fix');
+  assert.ok(!/google\.com\/maps/.test(html), 'no external maps link');
 });
 
 await t('the Scholar page without a photo falls back to initials; a cancelled trip shows the cancelled state', async () => {
@@ -799,6 +807,101 @@ await t('the parent migration widens both audience checks without guessing a con
   assert.ok(/enable row level security/.test(sql));
   assert.ok(!/create policy/i.test(sql), 'no policies: service role only');
   assert.ok(!/alter table public\.ride_tracking_tokens\s+add column/.test(sql), 'no recipient columns are added to the token table');
+});
+
+/* ─────────────────────────────────── the live map gate (LIVE_MAP_01, Phil Dec 2, 2026) */
+
+await t('the live map gate: premium lines only, fail-closed on everything else', () => {
+  for (const line of ['scholar', 'winnie', 'pet', 'concierge', 'recovery']) {
+    assert.equal(lineHasLiveMap(line), true, line);
+  }
+  for (const line of ['care', 'wellness', 'guardian', 'airport', '', null, undefined]) {
+    assert.equal(lineHasLiveMap(line as string | null), false, String(line));
+  }
+  // Treatment Day is a flag on a care/recovery trip, wheelchair a mobility value: the gate
+  // reads the line only, so a recovery Treatment Day trip maps and a care one does not.
+  assert.equal(lineHasLiveMap('recovery'), true);
+  assert.equal(lineHasLiveMap('care'), false);
+});
+
+await t('a Care trip never reads a location and never shows a map, even mid-ride', async () => {
+  const loc: DriverLocation = { lat: 35.2271, lng: -80.8431, at: '2026-11-10T19:35:00Z' };
+  // The store THROWS if a location is read: a Care page must not even ask.
+  const { store } = memoryStore({
+    trip: trip({ serviceLine: 'care' }),
+    events: [{ event: 'en_route', at: '2026-11-10T19:30:00Z' }],
+    location: loc,
+    failOn: 'getDriverLocation',
+  });
+  const minted = await mintFor(store);
+  const result = await loadRidePage({ store, token: tokenOf(minted.url), enabled: true, now: NOW });
+  assert.equal(result.kind, 'ride');
+  if (result.kind !== 'ride') return;
+  assert.equal(result.view.status, 'on_the_way');
+  assert.equal(result.view.premiumLine, false);
+  assert.equal(result.view.showMap, false);
+  assert.equal(result.view.location, null);
+  const html = render(result);
+  assert.ok(!html.includes('ride-live-map') && !html.includes('ride-map-promise'), 'no map, no promise, stages only');
+
+  // And the builder itself refuses a location handed to a Care view by mistake.
+  const view = buildRideView({
+    status: 'on_the_way',
+    driverFirstName: 'Darnell',
+    vehicle: null,
+    pickupAddress: '1220 Tourmaline Rd, Charlotte, NC',
+    scheduledFor: null,
+    requestedAt: null,
+    location: loc,
+    serviceLine: 'care',
+  });
+  assert.equal(view.showMap, false);
+  assert.equal(view.location, null);
+});
+
+await t('a Winnie trip on the way shows the live map with the latest fix', async () => {
+  const loc: DriverLocation = { lat: 35.2271, lng: -80.8431, at: '2026-11-10T19:35:00Z' };
+  const { store } = memoryStore({
+    trip: trip({ serviceLine: 'winnie' }),
+    events: [{ event: 'en_route', at: '2026-11-10T19:30:00Z' }],
+    location: loc,
+  });
+  const minted = await mintFor(store);
+  const result = await loadRidePage({ store, token: tokenOf(minted.url), enabled: true, now: NOW });
+  assert.equal(result.kind, 'ride');
+  if (result.kind !== 'ride') return;
+  assert.equal(result.view.premiumLine, true);
+  assert.equal(result.view.showMap, true);
+  assert.deepEqual(result.view.location, loc);
+  assert.ok(render(result).includes('data-testid="ride-live-map"'));
+});
+
+await t('the Scholar parent page carries the live map while the ride is underway', async () => {
+  const loc: DriverLocation = { lat: 35.31, lng: -80.84, at: '2026-11-10T19:35:00Z' };
+  const events: RideEvent[] = [
+    { event: 'assigned', at: '2026-11-10T18:05:00Z' },
+    { event: 'en_route', at: '2026-11-10T19:30:00Z' },
+  ];
+  const { store } = memoryStore({ trip: trip({ studentId: STUDENT_ID, serviceLine: 'scholar' }), events, location: loc });
+  const minted = await mintRideLink({ store, tripId: TRIP_ID, enabled: true, audience: 'parent', now: NOW });
+  assert.equal(minted.kind, 'minted');
+  if (minted.kind !== 'minted') return;
+  const result = await loadRidePage({ store, token: tokenOf(minted.url), enabled: true, now: NOW });
+  assert.equal(result.kind, 'scholar');
+  if (result.kind !== 'scholar') return;
+  assert.equal(result.view.showMap, true);
+  assert.deepEqual(result.view.location, loc);
+  assert.ok(render(result).includes('data-testid="ride-live-map"'));
+
+  // Before the driver starts rolling there is no marker — only the stages and the promise.
+  const early: RideLinkStore = { ...store, getEvents: async () => [events[0]] };
+  const assigned = await loadRidePage({ store: early, token: tokenOf(minted.url), enabled: true, now: NOW });
+  assert.equal(assigned.kind, 'scholar');
+  if (assigned.kind !== 'scholar') return;
+  assert.equal(assigned.view.showMap, false);
+  assert.equal(assigned.view.location, null);
+  const earlyHtml = render(assigned);
+  assert.ok(earlyHtml.includes('ride-map-promise') && !earlyHtml.includes('ride-live-map'));
 });
 
 console.log(`\n${n} ride-link tests passed`);

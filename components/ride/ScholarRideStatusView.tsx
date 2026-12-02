@@ -1,11 +1,14 @@
 import type { ScholarRideView } from '@/lib/ride-link';
+import LiveRideMap from '@/components/ride/LiveRideMap';
 
 /**
  * The Scholar variant of /ride/<token> (audience 'parent'). Presentational only: it renders a
  * ScholarRideView (lib/ride-link.ts), which by construction holds the student's first name, the
  * driver's first name and photo, the vehicle and plate, street-level addresses and the stage
- * timeline — and no last name, no phone number, no house number and no price. This is a stage
- * board: the stages move as the driver works the trip. There is deliberately no map.
+ * timeline — and no last name, no phone number, no house number and no price. The stages move
+ * as the driver works the trip, and — since Phil's Dec 2, 2026 ruling, which supersedes the
+ * Dec 1 stage-board-only decision — the parent's page also carries the LIVE MAP while the
+ * ride is underway: the vehicle's real, driver-reported position, never a drawn guess.
  */
 
 function headline(view: ScholarRideView): string {
@@ -59,6 +62,19 @@ export default function ScholarRideStatusView({ view }: { view: ScholarRideView 
               </li>
             ))}
           </ol>
+
+          {view.showMap && view.location ? (
+            <LiveRideMap location={view.location} />
+          ) : view.status !== 'completed' ? (
+            <div data-testid="ride-map-promise" className="mt-6 rounded-xl border border-line p-4">
+              <p className="text-sm font-medium">Live map</p>
+              <p className="ink-soft mt-1 text-sm">
+                {view.status === 'assigned'
+                  ? 'The live map appears here when your driver is on the way.'
+                  : 'The live map will appear as soon as your driver’s location reaches us.'}
+              </p>
+            </div>
+          ) : null}
 
           <div className="mt-6 flex items-center gap-4">
             {view.driverPhotoUrl ? (

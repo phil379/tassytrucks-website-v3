@@ -4,6 +4,8 @@ import { clientIp, rateLimit } from '@/lib/rate-limit';
 import { loadRidePage, rideTrackingEnabled, type RidePageResult } from '@/lib/ride-link';
 import RideStatusView, { NeutralRidePage } from '@/components/ride/RideStatusView';
 import RideMessageForm from '@/components/ride/RideMessageForm';
+import ScholarRideStatusView from '@/components/ride/ScholarRideStatusView';
+
 
 /**
  * /ride/<token>: "where is my ride", the page texted to the rider (and family numbers on the
@@ -77,7 +79,13 @@ export default async function RidePage({ params }: { params: { token: string } }
     <section className="py-12 sm:py-16">
       <div className="mx-auto max-w-xl px-4">
         <div className="card-tile p-6 sm:p-8">
-          {result.kind === 'ride' ? <RideStatusView view={result.view} /> : <NeutralRidePage />}
+          {result.kind === 'ride' ? (
+            <RideStatusView view={result.view} />
+          ) : result.kind === 'scholar' ? (
+            <ScholarRideStatusView view={result.view} />
+          ) : (
+            <NeutralRidePage />
+          )}
           {result.kind === 'ride' &&
             (messaging ? (
               <RideMessageForm token={params.token} />
@@ -87,6 +95,7 @@ export default async function RidePage({ params }: { params: { token: string } }
                 <a className="underline" href="tel:+17049418508">(704) 941-8508</a>.
               </p>
             ))}
+
         </div>
       </div>
     </section>

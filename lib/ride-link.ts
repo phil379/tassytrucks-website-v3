@@ -9,6 +9,16 @@ import { OPERATING_TIME_ZONE } from '@/lib/time';
  * with { tripId }, gets back { url, recipients } and sends the texts itself (consent, quiet hours,
  * STOP and dry-run all live there). This site only mints the link and shows the page.
  *
+ * THE THIRD AUDIENCE, 'parent' (Scholar, Feature 1): a school trip is materialised from a standing
+ * order, so there is no booking consent to ride on. The parent's number and SMS consent live on the
+ * STUDENT record (students.parent_phone / parent_sms_consent) and the mint resolves the recipient
+ * from there — never from anything the caller supplies. The parent link is minted at assignment
+ * (like the rider's, not "only while active" like family's), and its page is the Scholar variant
+ * built by buildScholarRideView(): the child's first name, a stage timeline, and the driver's first
+ * name, photo, vehicle AND plate — the published Scholar standard ("before pickup the parent sees
+ * the driver's name, photo, vehicle make and license plate"). The rider/family page above keeps
+ * its stricter limits (no plate, ever) untouched.
+ *
  * THE TOKEN: 32 random bytes (256 bits), base64url, 43 characters. Only its sha256 is stored, in
  * public.ride_tracking_tokens, bound to one trip. Nothing in the URL is a name, a phone number or a
  * trip number.
@@ -230,7 +240,7 @@ function cleanVehicleText(raw: string | null | undefined): string | null {
  * digits — the same phone/VIN-in-the-wrong-box guard as cleanVehicleText. Anything else, and a
  * record with no plate at all, shows no plate segment rather than a cleaned-up guess.
  */
-function cleanPlate(raw: string | null | undefined): string | null {
+export function cleanPlate(raw: string | null | undefined): string | null {
   const v = String(raw ?? '').replace(/\s+/g, ' ').trim().slice(0, 12);
   if (!v || /[^A-Za-z0-9 -]/.test(v) || /\d{7,}/.test(v)) return null;
   return v;
@@ -387,7 +397,7 @@ export function buildFamilyPhones(
  *           ride is active (on the way, arrived, in progress)  -> sendWhen 'while_active'
  * One text per audience per ride; nothing to a number after it texted STOP (TassyOps' STOP list).
  */
-export type RideAudience = 'rider' | 'family';
+export type RideAudience = 'rider' | 'family' | 'parent';
 export type RideRecipient = { phone: string; role: RideAudience; sendWhen: 'any_hour' | 'while_active' };
 
 /**
@@ -418,6 +428,21 @@ export function rideRecipients(trip: {
   return out;
 }
 
+/**
+ * Who gets the PARENT link: the parent named on the trip's student record, and only when that
+ * record carries ride-text consent (students.parent_sms_consent === true — anything else, a
+ * missing student, a missing or unusable number, fails closed to nobody). The number comes from
+ * the student record ONLY: the mint API accepts no recipient, so a caller can never aim a child's
+ * tracking link at a number of its choosing. One recipient, at assignment, any hour.
+ */
+export async function parentRecipients(store: RideLinkStore, trip: RideTripRecord): Promise<RideRecipient[]> {
+  if (!trip.studentId) return [];
+  const student = await store.getStudent(trip.studentId);
+  if (!student || student.parentSmsConsent !== true) return [];
+  const phone = normalizeUsPhone(student.parentPhone);
+  return phone ? [{ phone, role: 'parent', sendWhen: 'any_hour' }] : [];
+}
+
 /* ─────────────────────────────────────────── data access, injected */
 
 export type RideTripRecord = {
@@ -426,21 +451,39 @@ export type RideTripRecord = {
   driverId: string | null;
   vehicleId: string | null;
   pickupAddress: string | null;
+  dropoffAddress: string | null;
   requestedAt: string | null;
   scheduledFor: string | null;
   completedAt: string | null;
   contactPhone: string | null;
   contactSmsConsent: boolean | null;
   tripDetails: Record<string, unknown> | null;
+  /** The Scholar student this trip carries (standing-order trips), or null on every other line. */
+  studentId: string | null;
 };
 
-export type RideTokenRecord = { id: string; tripId: string; expiresAt: string; revokedAt: string | null };
+/** The slice of a student record the parent audience needs. Nothing else about the child is read. */
+export type RideStudentRecord = {
+  firstName: string | null;
+  parentPhone: string | null;
+  /** Ride-text consent recorded on the student record; only an exact true counts. */
+  parentSmsConsent: boolean | null;
+};
+
+export type RideTokenRecord = { id: string; tripId: string; expiresAt: string; revokedAt: string | null; audience: RideAudience };
 
 /** What the logic below needs from the database. lib/ride-link.server.ts is the real one. */
 export interface RideLinkStore {
   getTrip(tripId: string): Promise<RideTripRecord | null>;
   getDriverFirstName(driverId: string): Promise<string | null>;
+
   getVehicle(vehicleId: string): Promise<{ color: string | null; make: string | null; model: string | null; plate: string | null } | null>;
+  /** Parent audience: the Scholar page's vehicle read — plate included, per the published standard. */
+  getVehicleWithPlate(vehicleId: string): Promise<{ color: string | null; make: string | null; model: string | null; plate: string | null } | null>;
+  getStudent(studentId: string): Promise<RideStudentRecord | null>;
+  /** Parent audience only: a short-lived signed URL for the driver's headshot, or null (initials fallback). Fails soft. */
+  getDriverPhotoUrl(driverId: string): Promise<string | null>;
+
   getEvents(tripId: string): Promise<RideEvent[]>;
   /** Nothing stores a driver's position today, so the real store always answers null. */
   getDriverLocation(tripId: string): Promise<DriverLocation | null>;
@@ -449,6 +492,7 @@ export interface RideLinkStore {
   hasIssued(tripId: string, audience: RideAudience): Promise<boolean>;
   findTokenByHash(tokenHash: string): Promise<RideTokenRecord | null>;
   /**
+
    * RLINK: remember the raw URL of a just-minted link in public.ride_link_urls, where TassyOps
    * dispatch (service role, staff gate) can recover it. Optional: a store without it still mints —
    * the link simply stays unrecoverable, the pre-RLINK behaviour. mintRideLink treats a failure
@@ -460,6 +504,7 @@ export interface RideLinkStore {
    * without it, a replace request falls back to the one-link rule and answers 'already_sent'.
    */
   revokeIssued?(tripId: string, audience: RideAudience): Promise<void>;
+
 }
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -473,10 +518,11 @@ export type MintResult =
   | { kind: 'not_found' }
   | { kind: 'not_active' }
   | { kind: 'already_sent' }
+  | { kind: 'no_recipients' }
   | { kind: 'minted'; url: string; recipients: RideRecipient[]; expiresAt: string; audience: RideAudience };
 
 export function isAudience(value: unknown): value is RideAudience {
-  return value === 'rider' || value === 'family';
+  return value === 'rider' || value === 'family' || value === 'parent';
 }
 
 /**
@@ -484,6 +530,8 @@ export function isAudience(value: unknown): value is RideAudience {
  *   'rider'   the booker, once the trip is assigned or active; ops may text it at any hour.
  *   'family'  the confirmed family numbers, only while the ride is active (on the way, arrived,
  *             in progress); 'not_active' otherwise.
+ *   'parent'  the Scholar student's parent, from the student record and only with its SMS
+ *             consent; at assignment (status assigned or active), like the rider.
  * ONE link per audience per ride: a second call returns 'already_sent' and mints nothing, so ops
  * never texts the same people twice.
  *
@@ -516,8 +564,17 @@ export async function mintRideLink(opts: {
   const status = rideStatusFrom(trip, events);
   if (status === 'inactive' || status === 'completed') return { kind: 'not_active' };
   if (audience === 'family' && !isActiveRide(status)) return { kind: 'not_active' };
+  // The parent link is minted at assignment, like the rider's: before a driver is on the trip
+  // there is nothing to follow, so 'none' (no driver right now) is refused the same way.
+  if (audience === 'parent' && status === 'none') return { kind: 'not_active' };
 
-  const recipients = rideRecipients(trip).filter((r) => r.role === audience);
+  const recipients =
+    audience === 'parent' ? await parentRecipients(opts.store, trip) : rideRecipients(trip).filter((r) => r.role === audience);
+  // The parent audience stays fail-closed on consent: no student record, or no SMS consent on
+  // it, mints NOTHING (the RLINK mint-at-every-assignment rule governs rider/family only — a
+  // parent who never consented gets no link, and ops pre-checks the same consent before it
+  // ever asks). The route answers 200 with url null, like any no-consent booking.
+  if (audience === 'parent' && recipients.length === 0) return { kind: 'no_recipients' };
   if (opts.replace && opts.store.revokeIssued) {
     await opts.store.revokeIssued(trip.id, audience);
   } else if (await opts.store.hasIssued(trip.id, audience)) {
@@ -542,7 +599,108 @@ export async function mintRideLink(opts: {
   return { kind: 'minted', url, recipients, expiresAt, audience };
 }
 
-export type RidePageResult = { kind: 'neutral' } | { kind: 'ride'; view: RideView };
+/* ─────────────────────────────────────── the Scholar (parent) view */
+
+/** "3:04 PM" in Charlotte time — the hour a stage happened, for the parent timeline. */
+export function formatStageTime(iso: string | null | undefined): string | null {
+  const t = ms(iso);
+  if (t === null) return null;
+  return new Intl.DateTimeFormat('en-US', {
+    timeZone: OPERATING_TIME_ZONE,
+    hour: 'numeric',
+    minute: '2-digit',
+  }).format(new Date(t));
+}
+
+export type ScholarStageKey = 'assigned' | 'en_route' | 'arrived' | 'picked_up' | 'dropped_off';
+
+export type ScholarStage = {
+  key: ScholarStageKey;
+  label: string;
+  /** ISO time of the latest event for this stage, or null while it has not happened. */
+  at: string | null;
+  timeLabel: string | null;
+  done: boolean;
+};
+
+const SCHOLAR_STAGE_DEFS: Array<{ key: ScholarStageKey; event: string; label: string }> = [
+  { key: 'assigned', event: 'assigned', label: 'Driver assigned' },
+  { key: 'en_route', event: 'en_route', label: 'On the way' },
+  { key: 'arrived', event: 'arrived', label: 'Arrived' },
+  { key: 'picked_up', event: 'picked_up', label: 'Picked up' },
+  { key: 'dropped_off', event: 'dropped_off', label: 'Dropped off' },
+];
+
+/** The stage board: one row per stage, done when its event exists on the trip timeline. */
+export function buildScholarStages(events: readonly RideEvent[]): ScholarStage[] {
+  return SCHOLAR_STAGE_DEFS.map((def) => {
+    let at: string | null = null;
+    for (const e of events) {
+      if (e.event !== def.event) continue;
+      const t = ms(e.at);
+      if (t !== null && (at === null || t >= ms(at)!)) at = e.at;
+    }
+    return { key: def.key, label: def.label, at, timeLabel: formatStageTime(at), done: at !== null };
+  });
+}
+
+/**
+ * Everything the Scholar variant of /ride/<token> can render — and nothing else. Built only by
+ * buildScholarRideView, which copies only these fields: the student's FIRST name, the driver's
+ * FIRST name and photo, the vehicle and its plate (the published Scholar standard), street-level
+ * pickup and dropoff, and the stage timeline. No last names, no phone numbers, no full addresses,
+ * no price or pay figure, no other student's data (the page is per-trip, per-child).
+ */
+export type ScholarRideView = {
+  status: RideStatus | 'cancelled';
+  statusLabel: string;
+  studentFirstName: string | null;
+  driverFirstName: string | null;
+  /** Short-lived signed URL for the driver's headshot, resolved server-side; null = initials. */
+  driverPhotoUrl: string | null;
+  driverInitials: string | null;
+  vehicle: string | null;
+  vehiclePlate: string | null;
+  pickupStreet: string | null;
+  dropoffStreet: string | null;
+  scheduledLabel: string | null;
+  stages: ScholarStage[];
+};
+
+export function buildScholarRideView(input: {
+  status: RideStatus | 'cancelled';
+  studentFirstName: string | null;
+  driverFirstName: string | null;
+  driverPhotoUrl: string | null;
+  vehicle: { color: string | null; make: string | null; model: string | null; plate: string | null } | null;
+  pickupAddress: string | null;
+  dropoffAddress: string | null;
+  scheduledFor: string | null;
+  requestedAt: string | null;
+  events: readonly RideEvent[];
+}): ScholarRideView {
+  const driver = firstNameOnly(input.driverFirstName);
+  const wantsEstimate = input.status === 'assigned' || input.status === 'on_the_way';
+  return {
+    status: input.status,
+    statusLabel: input.status === 'cancelled' ? 'Cancelled' : RIDE_STATUS_LABEL[input.status],
+    studentFirstName: firstNameOnly(input.studentFirstName),
+    driverFirstName: driver,
+    driverPhotoUrl: input.driverPhotoUrl,
+    driverInitials: driver ? driver.charAt(0).toUpperCase() : null,
+    // The Scholar view carries the plate as its own field (the component renders it); the
+    // shared vehicleLabel would fold it into the label as well, showing it twice.
+    vehicle: vehicleLabel(input.vehicle ? { ...input.vehicle, plate: null } : null),
+    vehiclePlate: cleanPlate(input.vehicle?.plate),
+    pickupStreet: pickupStreetOnly(input.pickupAddress),
+    dropoffStreet: pickupStreetOnly(input.dropoffAddress),
+    scheduledLabel: wantsEstimate ? formatScheduled(input.scheduledFor ?? input.requestedAt) : null,
+    stages: buildScholarStages(input.events),
+  };
+
+}
+
+export type RidePageResult = { kind: 'neutral' } | { kind: 'ride'; view: RideView } | { kind: 'scholar'; view: ScholarRideView };
 
 const NEUTRAL: RidePageResult = { kind: 'neutral' };
 
@@ -568,6 +726,35 @@ export async function loadRidePage(opts: {
     if (!tokenIsLive(row, tripEndedAt(trip, events), now)) return NEUTRAL;
 
     const status = rideStatusFrom(trip, events);
+
+    // The parent audience gets the Scholar variant. A cancelled trip is a STATE on this page
+    // (the parent was already texted the cancellation) rather than the neutral page; a trip
+    // with no driver on it right now is still neutral, like every other audience.
+    if (row.audience === 'parent') {
+      if (status === 'none') return NEUTRAL;
+      const [student, driverFirstName, vehicle, driverPhotoUrl] = await Promise.all([
+        trip.studentId ? opts.store.getStudent(trip.studentId) : Promise.resolve(null),
+        trip.driverId ? opts.store.getDriverFirstName(trip.driverId) : Promise.resolve(null),
+        trip.vehicleId ? opts.store.getVehicleWithPlate(trip.vehicleId) : Promise.resolve(null),
+        trip.driverId ? opts.store.getDriverPhotoUrl(trip.driverId) : Promise.resolve(null),
+      ]);
+      return {
+        kind: 'scholar',
+        view: buildScholarRideView({
+          status: status === 'inactive' ? 'cancelled' : status,
+          studentFirstName: student?.firstName ?? null,
+          driverFirstName,
+          driverPhotoUrl,
+          vehicle,
+          pickupAddress: trip.pickupAddress,
+          dropoffAddress: trip.dropoffAddress,
+          scheduledFor: trip.scheduledFor,
+          requestedAt: trip.requestedAt,
+          events,
+        }),
+      };
+    }
+
     if (status === 'inactive' || status === 'none') return NEUTRAL;
 
     const [driverFirstName, vehicle, location] = await Promise.all([

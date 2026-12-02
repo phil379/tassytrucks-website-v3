@@ -11,14 +11,21 @@ export const dynamic = 'force-dynamic';
  * POST /api/internal/ride-link: TassyOps asks for the "where is my ride" link when it assigns a trip.
  *
  *   Authorization: Bearer <INTERNAL_NOTIFY_SECRET>      (constant-time compare)
- *   Body:          { "tripId": "<uuid>", "audience"?: "rider" | "family", "replace"?: boolean }
+ *   Body:          { "tripId": "<uuid>", "audience"?: "rider" | "family" | "parent", "replace"?: boolean }
  *                  (default "rider")
  *                  rider: call at assignment; ops may text it at any hour.
  *                  family: call once the ride is active (on the way); 409 not_active before that.
+ *                  parent: a Scholar student's parent; call at assignment. The recipient is resolved
+ *                  HERE from the student record (students.parent_phone) and only with its SMS
+ *                  consent — the body carries no recipient and none is ever accepted from a caller.
+ *                  With no student or no consent the answer is 200 with url null and nothing is
+ *                  minted; before assignment (no driver yet) it is 409 not_active.
  *                  replace: staff recovery from the TassyOps trip page — revoke the audience's
  *                  live link and mint a fresh one (the old URL dies immediately).
+
  *
  *   200 { ok: true, audience, url, recipients: [{ phone: "+1XXXXXXXXXX", role, sendWhen: "any_hour" | "while_active" }], expiresAt }
+ *   200 { ok: true, url: null, recipients: [] }   parent audience with no student or no SMS consent: nothing minted, text nobody
  *   409 { ok: false, error: "already_sent" }   one link per audience per ride: already issued
  *   400 bad body · 401 bad secret · 404 unknown trip · 409 trip cancelled / completed
  *   429 rate limited · 503 secret not configured or database unavailable (do not text)
@@ -73,6 +80,10 @@ export async function POST(request: Request) {
           { ok: true, audience: result.audience, url: result.url, recipients: result.recipients, expiresAt: result.expiresAt },
           { headers: { 'cache-control': 'no-store' } },
         );
+      case 'no_recipients':
+        // Parent audience only: no student record, or no SMS consent on it — nothing was
+        // minted and nobody is texted. 200 with a null url, like any no-consent booking.
+        return NextResponse.json({ ok: true, url: null, recipients: [] }, { headers: { 'cache-control': 'no-store' } });
       case 'already_sent':
         // One text per audience per ride: the link for these people was already issued.
         return NextResponse.json({ ok: false, error: 'already_sent' }, { status: 409 });

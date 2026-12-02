@@ -7,14 +7,17 @@ import {
   buildFamilyPhones,
   buildRideView,
   canShowMap,
+  cleanPlate,
   firstNameOnly,
   generateRideToken,
   hardCapExpiry,
   hashRideToken,
+  isAudience,
   isValidRideToken,
   loadRidePage,
   mintRideLink,
   normalizeUsPhone,
+  parentRecipients,
   pickupStreetOnly,
   rideRecipients,
   rideStatusFrom,
@@ -26,9 +29,11 @@ import {
   type RideEvent,
   type RideLinkStore,
   type RidePageResult,
+  type RideStudentRecord,
   type RideTripRecord,
 } from '../lib/ride-link';
 import RideStatusView, { NeutralRidePage } from '../components/ride/RideStatusView';
+import ScholarRideStatusView from '../components/ride/ScholarRideStatusView';
 
 // No database, no network, no texts: every test runs against the in-memory store below.
 
@@ -42,6 +47,8 @@ async function t(name: string, fn: () => void | Promise<void>) {
 const TRIP_ID = '62ff9131-fb62-415c-821d-a68e6521294d';
 const DRIVER_ID = '0b7c8a52-6a39-4a8e-9a43-0d6d1b2b6f11';
 const VEHICLE_ID = '5e2d1c7b-1f0e-4a77-8d6f-2a9a5b3c4d22';
+const STUDENT_ID = '7c1f9a2e-3b4d-4e5f-8a6b-7c8d9e0f1a2b';
+const PARENT_PHONE = '(704) 555-0163';
 const NOW = new Date('2026-11-10T18:00:00Z');
 const RIDER_PHONE = '(704) 555-0142';
 const DRIVER_PHONE = '980-555-0199';
@@ -55,6 +62,8 @@ function trip(over: Partial<RideTripRecord> = {}): RideTripRecord {
     driverId: DRIVER_ID,
     vehicleId: VEHICLE_ID,
     pickupAddress: '1220 Tourmaline Rd, Apt 1910, Charlotte, NC 28202',
+    dropoffAddress: '3100 Wilkinson Blvd, Charlotte, NC 28208',
+    studentId: null,
     requestedAt: '2026-11-10T20:00:00Z',
     scheduledFor: '2026-11-10T20:00:00Z',
     completedAt: null,
@@ -80,12 +89,20 @@ function memoryStore(opts: {
   trip?: RideTripRecord | null;
   events?: RideEvent[];
   location?: DriverLocation | null;
+  student?: RideStudentRecord | null;
+  photoUrl?: string | null;
   failOn?: keyof RideLinkStore;
 } = {}) {
   const tokens: TokenRow[] = [];
+
   const urls: Array<{ tokenId: string; tripId: string; audience: string; url: string; expiresAt: string; revokedAt: string | null }> = [];
+
   let seq = 0;
   const tripRow = opts.trip === undefined ? trip() : opts.trip;
+  const studentRow: RideStudentRecord | null =
+    opts.student === undefined
+      ? { firstName: 'Maya', parentPhone: PARENT_PHONE, parentSmsConsent: true }
+      : opts.student;
   const fail = (name: keyof RideLinkStore) => {
     if (opts.failOn === name) throw new Error('db down');
   };
@@ -102,6 +119,18 @@ function memoryStore(opts: {
     async getVehicle(id) {
       fail('getVehicle');
       return id === VEHICLE_ID ? { color: 'Silver', make: 'Toyota', model: 'Sienna', plate: 'ABC1234' } : null;
+    },
+    async getVehicleWithPlate(id) {
+      fail('getVehicleWithPlate');
+      return id === VEHICLE_ID ? { color: 'Black', make: 'Chevrolet', model: 'Suburban', plate: 'ZM2821' } : null;
+    },
+    async getStudent(id) {
+      fail('getStudent');
+      return id === STUDENT_ID ? studentRow : null;
+    },
+    async getDriverPhotoUrl() {
+      fail('getDriverPhotoUrl');
+      return opts.photoUrl ?? null;
     },
     async getEvents() {
       fail('getEvents');
@@ -124,7 +153,15 @@ function memoryStore(opts: {
     async findTokenByHash(hash) {
       fail('findTokenByHash');
       const r = tokens.find((x) => x.tokenHash === hash);
-      return r ? { id: r.id, tripId: r.tripId, expiresAt: r.expiresAt, revokedAt: r.revokedAt } : null;
+      return r
+        ? {
+            id: r.id,
+            tripId: r.tripId,
+            expiresAt: r.expiresAt,
+            revokedAt: r.revokedAt,
+            audience: (r.audience === 'family' || r.audience === 'parent' ? r.audience : 'rider') as 'rider' | 'family' | 'parent',
+          }
+        : null;
     },
     async recordLinkUrl(row) {
       urls.push({ ...row, revokedAt: null });
@@ -134,7 +171,9 @@ function memoryStore(opts: {
       for (const u of urls) if (u.tripId === tripId && u.audience === audience && !u.revokedAt) u.revokedAt = NOW.toISOString();
     },
   };
+
   return { store, tokens, urls };
+
 }
 
 function tokenOf(url: string): string {
@@ -142,7 +181,9 @@ function tokenOf(url: string): string {
 }
 
 function render(result: RidePageResult): string {
-  return renderToStaticMarkup(result.kind === 'ride' ? RideStatusView({ view: result.view }) : NeutralRidePage());
+  if (result.kind === 'ride') return renderToStaticMarkup(RideStatusView({ view: result.view }));
+  if (result.kind === 'scholar') return renderToStaticMarkup(ScholarRideStatusView({ view: result.view }));
+  return renderToStaticMarkup(NeutralRidePage());
 }
 
 async function mintFor(store: RideLinkStore, now = NOW) {
@@ -298,13 +339,17 @@ await t('the page leaks no pay or phone data, no full name and no house number �
   // The view object itself carries only the allowed keys.
   assert.deepEqual(Object.keys(result.view).sort(), ['driverFirstName', 'location', 'pickupStreet', 'scheduledLabel', 'showMap', 'status', 'statusLabel', 'vehicle']);
 
-  // The real store never even reads the forbidden columns.
+  // The real store never even reads the forbidden columns ON THE RIDER/FAMILY PATH. The plate
+  // and the parent's phone exist only on the parent audience's own reads (getVehicleWithPlate,
+  // getStudent), which the rider/family page and mint never call.
   const server = readFileSync('lib/ride-link.server.ts', 'utf8');
   assert.ok(/from\('drivers'\)\.select\('first_name'\)/.test(server), 'drivers: first_name only');
+
   // Pin updated 2026-11-21: the vehicles read now includes plate (and only plate) beyond color,
   // make and model, per Phil's identification standard. last_name and phone stay barred outright.
   assert.ok(/from\('vehicles'\)\.select\('color, make, model, plate'\)/.test(server), 'vehicles: color, make, model, plate');
   assert.ok(!/last_name'|'phone'/.test(server.replace(/\/\/.*$/gm, '').replace(/\/\*[\s\S]*?\*\//g, '')));
+
 });
 
 await t('first name, vehicle and street are cleaned of anything that is not those things', () => {
@@ -616,6 +661,144 @@ await t('the map shows only while the ride is active and stops at drop-off', () 
   const loc = { lat: 35.22, lng: -80.84, at: '2026-11-10T20:00:00Z' };
   for (const st of ['on_the_way', 'arrived', 'in_progress'] as const) assert.equal(canShowMap(st, loc), true, st);
   for (const st of ['assigned', 'completed'] as const) assert.equal(canShowMap(st, loc), false, st);
+});
+
+/* ─────────────────────── the parent audience (Scholar, Feature 1) */
+
+await t('parent is a valid audience; the plate cleaner keeps plates and drops phone-shaped runs', () => {
+  assert.equal(isAudience('parent'), true);
+  assert.equal(isAudience('booker'), false);
+  assert.equal(cleanPlate('ZM2821'), 'ZM2821');
+  assert.equal(cleanPlate('zm-2821'), 'zm-2821', 'one plate cleaner governs both pages: the stored format is preserved (merge, 2026-12-01)');
+  assert.equal(cleanPlate('7045550142'), null, 'a phone number is not a plate');
+  assert.equal(cleanPlate(''), null);
+  assert.equal(cleanPlate(null), null);
+});
+
+await t('parent mint: the recipient comes from the STUDENT record, never the booking', async () => {
+  // The booking's own consent names the RIDER's number; the parent mint must ignore it entirely.
+  const { store, tokens, urls } = memoryStore({ trip: trip({ studentId: STUDENT_ID }) });
+  const r = await mintRideLink({ store, tripId: TRIP_ID, enabled: true, audience: 'parent', now: NOW });
+  assert.equal(r.kind, 'minted');
+  if (r.kind !== 'minted') return;
+  assert.deepEqual(r.recipients, [{ phone: '+17045550163', role: 'parent', sendWhen: 'any_hour' }]);
+  assert.equal(tokens.length, 1);
+  assert.equal(tokens[0].audience, 'parent');
+  // The URL is recorded where dispatch reads parent links back (ride_link_urls shape).
+  assert.equal(urls.length, 1);
+  assert.deepEqual(
+    { tripId: urls[0].tripId, audience: urls[0].audience, url: urls[0].url, expiresAt: urls[0].expiresAt, revokedAt: urls[0].revokedAt },
+    { tripId: TRIP_ID, audience: 'parent', url: r.url, expiresAt: r.expiresAt, revokedAt: null },
+  );
+  // parentRecipients on its own: the same answer, straight from the student record.
+  assert.deepEqual(await parentRecipients(store, trip({ studentId: STUDENT_ID })), r.recipients);
+});
+
+await t('parent mint fails closed: no student, no consent, or no usable number mints nothing', async () => {
+  const cases: Array<[string, ReturnType<typeof memoryStore>]> = [
+    ['the trip has no student', memoryStore({ trip: trip({ studentId: null }) })],
+    ['the student record is missing', memoryStore({ trip: trip({ studentId: '00000000-0000-4000-8000-000000000000' }) })],
+    ['consent was never recorded', memoryStore({ trip: trip({ studentId: STUDENT_ID }), student: { firstName: 'Maya', parentPhone: PARENT_PHONE, parentSmsConsent: null } })],
+    ['consent is false', memoryStore({ trip: trip({ studentId: STUDENT_ID }), student: { firstName: 'Maya', parentPhone: PARENT_PHONE, parentSmsConsent: false } })],
+    ['the parent number is not a US number', memoryStore({ trip: trip({ studentId: STUDENT_ID }), student: { firstName: 'Maya', parentPhone: '555-0163', parentSmsConsent: true } })],
+  ];
+  for (const [label, { store, tokens }] of cases) {
+    assert.deepEqual(await mintRideLink({ store, tripId: TRIP_ID, enabled: true, audience: 'parent', now: NOW }), { kind: 'no_recipients' }, label);
+    assert.equal(tokens.length, 0, `${label}: no token minted`);
+  }
+});
+
+await t('parent mint is at assignment: before a driver is on the trip it is not_active; a repeat is already_sent', async () => {
+  const unassigned = memoryStore({ trip: trip({ studentId: STUDENT_ID, status: 'confirmed', driverId: null }) });
+  assert.deepEqual(await mintRideLink({ store: unassigned.store, tripId: TRIP_ID, enabled: true, audience: 'parent', now: NOW }), { kind: 'not_active' });
+  assert.equal(unassigned.tokens.length, 0);
+
+  const { store, tokens } = memoryStore({ trip: trip({ studentId: STUDENT_ID }) });
+  assert.equal((await mintRideLink({ store, tripId: TRIP_ID, enabled: true, audience: 'parent', now: NOW })).kind, 'minted');
+  assert.deepEqual(await mintRideLink({ store, tripId: TRIP_ID, enabled: true, audience: 'parent', now: NOW }), { kind: 'already_sent' });
+  assert.equal(tokens.length, 1, 'one parent link per ride');
+  // The rider audience on the same trip is unaffected by the parent mint.
+  assert.equal((await mintRideLink({ store, tripId: TRIP_ID, enabled: true, audience: 'rider', now: NOW })).kind, 'minted');
+});
+
+await t('the Scholar page: first names, photo, vehicle and plate, streets only, and the stage board', async () => {
+  const events: RideEvent[] = [
+    { event: 'assigned', at: '2026-11-10T18:05:00Z' },
+    { event: 'en_route', at: '2026-11-10T19:30:00Z' },
+    { event: 'arrived', at: '2026-11-10T19:52:00Z' },
+  ];
+  const { store } = memoryStore({
+    trip: trip({ studentId: STUDENT_ID }),
+    events,
+    photoUrl: 'https://example.test/signed/driver-photo.jpg',
+  });
+  const minted = await mintRideLink({ store, tripId: TRIP_ID, enabled: true, audience: 'parent', now: NOW });
+  assert.equal(minted.kind, 'minted');
+  if (minted.kind !== 'minted') return;
+  const result = await loadRidePage({ store, token: tokenOf(minted.url), enabled: true, now: NOW });
+  assert.equal(result.kind, 'scholar');
+  if (result.kind !== 'scholar') return;
+  const v = result.view;
+  assert.equal(v.status, 'arrived');
+  assert.equal(v.studentFirstName, 'Maya');
+  assert.equal(v.driverFirstName, 'Darnell');
+  assert.equal(v.driverPhotoUrl, 'https://example.test/signed/driver-photo.jpg');
+  assert.equal(v.vehicle, 'Black Chevrolet Suburban');
+  assert.equal(v.vehiclePlate, 'ZM2821');
+  assert.equal(v.pickupStreet, 'Tourmaline Rd');
+  assert.equal(v.dropoffStreet, 'Wilkinson Blvd');
+  assert.deepEqual(
+    v.stages.map((s) => `${s.key}:${s.done}`),
+    ['assigned:true', 'en_route:true', 'arrived:true', 'picked_up:false', 'dropped_off:false'],
+  );
+  assert.equal(v.stages[0].timeLabel, '1:05 PM');
+
+  const html = render(result);
+  assert.ok(html.includes('ride-scholar'));
+  assert.ok(html.includes('Maya') && html.includes('Darnell'));
+  assert.ok(html.includes('ZM2821'), 'the plate shows for a parent (the published Scholar standard)');
+  assert.ok(html.includes('driver-photo.jpg'), 'the signed photo URL renders');
+  assert.ok(!/Washington/.test(html), 'no driver last name');
+  assert.ok(!PHONE_LIKE.test(html), 'no phone number of any shape (the parent phone never renders)');
+  assert.ok(!html.includes('5550163') && !html.includes('555-0163'), 'the parent number is nowhere');
+  assert.ok(!/1220|1910|3100|Charlotte, NC|28202|28208|Apt/.test(html), 'no house number, unit, city, state or ZIP');
+  assert.ok(!MONEY.test(html), 'no price or pay wording');
+  assert.ok(!/ride-map|google\.com\/maps/.test(html), 'no map machinery: this is a stage board');
+});
+
+await t('the Scholar page without a photo falls back to initials; a cancelled trip shows the cancelled state', async () => {
+  const { store } = memoryStore({ trip: trip({ studentId: STUDENT_ID }), photoUrl: null });
+  const minted = await mintRideLink({ store, tripId: TRIP_ID, enabled: true, audience: 'parent', now: NOW });
+  assert.equal(minted.kind, 'minted');
+  if (minted.kind !== 'minted') return;
+  const live = await loadRidePage({ store, token: tokenOf(minted.url), enabled: true, now: NOW });
+  assert.equal(live.kind, 'scholar');
+  if (live.kind !== 'scholar') return;
+  assert.equal(live.view.driverPhotoUrl, null);
+  assert.equal(live.view.driverInitials, 'D');
+
+  // The same token once the trip is cancelled: a state on the parent page, not the neutral page.
+  const cancelledStore: RideLinkStore = { ...store, getTrip: async () => trip({ studentId: STUDENT_ID, status: 'cancelled' }) };
+  const cancelled = await loadRidePage({ store: cancelledStore, token: tokenOf(minted.url), enabled: true, now: NOW });
+  assert.equal(cancelled.kind, 'scholar');
+  if (cancelled.kind !== 'scholar') return;
+  assert.equal(cancelled.view.status, 'cancelled');
+  assert.ok(render(cancelled).includes('cancelled'));
+  // ...while a RIDER token for a cancelled trip stays the neutral page (unchanged behaviour).
+  const rider = await mintRideLink({ store, tripId: TRIP_ID, enabled: true, audience: 'rider', now: NOW });
+  assert.equal(rider.kind, 'minted');
+  if (rider.kind !== 'minted') return;
+  assert.deepEqual(await loadRidePage({ store: cancelledStore, token: tokenOf(rider.url), enabled: true, now: NOW }), { kind: 'neutral' });
+});
+
+await t('the parent migration widens both audience checks without guessing a constraint name', () => {
+  const sql = readFileSync('supabase/migrations/20261202T0300_ride_tracking_parent_audience.sql', 'utf8');
+  assert.ok(/pg_constraint/.test(sql) && /pg_attribute/.test(sql), 'the live check is found, not named');
+  assert.ok(/'rider', 'family', 'parent'/.test(sql), 'the widened audience set');
+  assert.ok(/create table if not exists public\.ride_link_urls/.test(sql));
+  assert.ok(/enable row level security/.test(sql));
+  assert.ok(!/create policy/i.test(sql), 'no policies: service role only');
+  assert.ok(!/alter table public\.ride_tracking_tokens\s+add column/.test(sql), 'no recipient columns are added to the token table');
 });
 
 console.log(`\n${n} ride-link tests passed`);

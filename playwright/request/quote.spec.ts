@@ -66,12 +66,12 @@ test.describe("Phil's approved entry prices", () => {
   test('Tassy Care starts at $49', () => {
     expect(CARE.bands[0]!.cents).toBe(4900);
   });
-  test('Tassy Recovery starts at $129 and includes 20 minutes of wait', () => {
-    expect(RECOVERY.bands[0]!.cents).toBe(12900);
+  test('Tassy Recovery starts at $135 and includes 20 minutes of wait', () => {
+    expect(RECOVERY.bands[0]!.cents).toBe(13500);
     expect(RECOVERY.waitIncludedMin).toBe(20);
   });
-  test('Recovery is held at the published card: $129 / $149 / $169 / $195 / $225 / $259', () => {
-    expect(RECOVERY.bands.map((b) => b.cents)).toEqual([12900, 14900, 16900, 19500, 22500, 25900]);
+  test('Recovery is held at the published card: $135 / $149 / $169 / $195 / $225 / $259', () => {
+    expect(RECOVERY.bands.map((b) => b.cents)).toEqual([13500, 14900, 16900, 19500, 22500, 25900]);
   });
   test('every Recovery band stays below the matching Concierge round trip', () => {
     RECOVERY.bands.forEach((b, i) => {
@@ -481,6 +481,12 @@ test.describe('holiday charge', () => {
     expect(labels('2026-10-10T13:00', 'concierge')).toEqual(['Weekend']);
     expect(labels('2026-11-26T13:00', 'concierge')).toEqual(['Holiday']);
   });
+  test('Recovery carries no early charge (waived early-side only, Phil, 2026-12-03), but still carries the late charge, weekends and holidays', () => {
+    expect(labels('2026-10-07T05:00', 'recovery')).toEqual([]);
+    expect(labels('2026-10-07T22:00', 'recovery')).toEqual(['After hours']);
+    expect(labels('2026-10-10T13:00', 'recovery')).toEqual(['Weekend']);
+    expect(labels('2026-11-26T13:00', 'recovery')).toEqual(['Holiday']);
+  });
   test('the holiday charge lands on the fare once, also on a round trip', () => {
     const plain = asEstimate(
       estimateTrip({ serviceLine: 'care', pickup: UPTOWN, dropoff: CMC, requestedAt: '2026-11-25T13:00' }),
@@ -737,7 +743,7 @@ test.describe('measured driving distance', () => {
  *
  * The product decision this encodes: NOT a hired CNA. A CNA in Charlotte is
  * $17.88/hour average, $22–27 loaded, with a two-to-four-hour practical
- * minimum — $45 to $90 of labor against a $129 fare, plus a scope-of-practice
+ * minimum — $45 to $90 of labor against a $135 fare, plus a scope-of-practice
  * problem nobody needed. The driver was already dispatched; he arrives fifteen
  * minutes early instead. See lib/quote.ts, ESCORT_CENTS.
  */

@@ -50,7 +50,7 @@ export default function WinniePage() {
       bookHref="#join-list"
       bookLabel="Join the Winnie list"
       serviceName="Winnie Ride — Pet Transportation"
-      trustChips={['SDVOSB certified', 'Licensed & insured']}
+      trustChips={['SDVOSB certified']}
       path="/winnie"
       highlightsHeading="Charlotte pet transport, built around your pet"
       highlights={[

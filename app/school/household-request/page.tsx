@@ -8,7 +8,7 @@ export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
   title: { absolute: 'Join the Scholar list · Tassy Scholar' },
   description:
-    'Tell us about your family — more than one child, more than one school, or a schedule that is not a standard school day — and we will contact you about a transportation plan.',
+    'Tell us about your family — more than one child, more than one school, or a non-standard school day — and we will contact you about a transportation plan.',
   // A family mid-request. Nothing here belongs in an index.
   robots: { index: false, follow: false },
 };

@@ -6,8 +6,8 @@ import { readFileSync } from 'node:fs';
  * partners@tassytrucks.com broke onto two lines on desktop and on phones.
  */
 const f = readFileSync('components/Footer.tsx', 'utf8');
-assert.ok(/logo-cream\.svg" alt="Tassy Transportation" className="h-16 w-16 sm:h-20 sm:w-20 shrink-0"/.test(f), 'logo 64px on phones, 80px (2x) from sm');
-assert.ok(/serif text-2xl sm:text-3xl font-semibold leading-tight">Tassy Transportation/.test(f), 'name 24px / 30px');
+assert.ok(/logo-cream\.svg" alt="Tassy Transportation" className="h-24 w-24 sm:h-32 sm:w-32 shrink-0"/.test(f), 'logo 96px on phones, 128px from sm');
+assert.ok(/serif text-2xl sm:text-3xl lg:text-2xl min-\[1500px\]:text-3xl font-semibold leading-tight">Tassy Transportation/.test(f), 'name 24px / 30px, one size down in the stacked lg lockup');
 assert.ok(/serif italic text-base sm:text-lg mt-1/.test(f), 'tagline scaled to match');
 // Contact lines never break, and the column can always hold them.
 assert.ok(/<ul className="mt-3 space-y-2 text-sm whitespace-nowrap">/.test(f), 'contact lines stay on one line');

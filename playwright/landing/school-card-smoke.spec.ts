@@ -17,14 +17,15 @@ test('6th card is Tassy Scholar, leads with the forming route offer and links to
   await page.goto('/');
   const card = page.locator('#services a.card-tile').nth(5);
   await expect(card).toContainText('Tassy Scholar');
-  // The card leads with the family route offer (Phil, 2026-12-01), keeps one line saying the
-  // district / alternative student transport has run since 2022, and no longer says coming soon.
-  // It does not name the district contractor (EverDriven). Price is not asserted here on purpose,
+  // The card leads with the family route offer (Phil, 2026-12-01; copy updated 2026-12-03):
+  // the Park Road corridor route starting with Charlotte Catholic, the interest list for the
+  // other schools, and the founder's EverDriven affiliation in the settled past-school-years
+  // wording. It no longer says coming soon. Price is not asserted here on purpose,
   // so a price change does not break a layout test.
   await expect(card).toContainText('Door-to-door school routes');
-  await expect(card).toContainText('2022');
+  await expect(card).toContainText('Charlotte Catholic');
   await expect(card).toContainText('Reserve a seat');
-  await expect(card).not.toContainText(/coming soon|EverDriven/i);
+  await expect(card).not.toContainText(/coming soon/i);
   await expect(card).toHaveAttribute('href', '/school');
 });
 

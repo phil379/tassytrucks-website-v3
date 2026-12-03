@@ -6,7 +6,7 @@ import { FACILITY_INVOICING } from '@/lib/copy';
 export const metadata: Metadata = {
   title: { absolute: 'Tassy Recovery — ride home after surgery or sedation | Charlotte' },
   description:
-    'Charlotte rides home after outpatient surgery, sedation, dental work or a hospital discharge. We meet you at the discharge desk, wait, and take you home. From $135, both directions.',
+    'Charlotte rides home after outpatient surgery, sedation, dental work or hospital discharge. We meet you at the discharge desk and take you home. From $135.',
   alternates: { canonical: '/recover' },
   openGraph: { type: 'website', url: '/recover', images: ['/og-image/recover'] },
 };

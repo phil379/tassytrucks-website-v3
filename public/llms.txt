@@ -25,7 +25,8 @@
 - **Tassy Recovery** (/recover) — the ride home after outpatient surgery, sedation,
   dental work or a hospital discharge, for the trips where a facility will not
   release a patient without a responsible adult. Round trip with 20 minutes of
-  discharge wait and one pharmacy stop included. From $135 to $259.
+  discharge wait included; a pharmacy stop can be added on the way home for
+  $10. From $135 to $259.
 - **Tassy Concierge** (/vip) — premium one-way private transport with nothing
   medical about it: airport, golf, dining, events, client pickups. From $89 to
   $185. A round trip is two reserved legs.
@@ -41,7 +42,6 @@
 - **Tassy Wellness & Med-Spa** (/renew) - Wellness & med-spa rides, a way into Tassy Concierge and Tassy Recovery.
   Booked as Concierge or Recovery depending on whether the procedure leaves the
   client able to travel alone.
-- **Tassy Guardian** is not currently accepting requests.
 Tassy's founder, Phil Tassy, has been an affiliated EverDriven Technologies
 contractor since 2022. In past school years he ran alternative student
 transportation routes for districts — the small-vehicle, high-accountability
@@ -53,13 +53,15 @@ discipline to Charlotte families directly (/school).
 
 1. A visitor submits the request form at https://www.tassytrucks.com/request
    (or calls dispatch).
-2. A dispatcher reviews every request personally.
-3. The price is agreed before we move, and dispatch assigns your driver within 2 hours during business hours.
-4. Pricing is quoted before the trip is confirmed.
+2. For the firm-price lines — Tassy Care, Tassy Recovery and Tassy Concierge —
+   the price is shown on the form and paid at booking. The price is agreed
+   before we move, and dispatch assigns the driver within 2 hours during
+   business hours.
+3. A few rides are priced by dispatch first — wheelchair rides in our partner
+   network and long-distance trips. Dispatch quotes the price, and the ride
+   is paid once the customer agrees to the quote.
 
-Requests need at least 4 hours' lead time. There is no instant-booking or
-self-serve checkout: nothing is confirmed until a person has spoken to the
-customer and quoted the price.
+Requests need at least 4 hours' lead time.
 
 ## Key pages
 
@@ -76,6 +78,5 @@ customer and quoted the price.
 
 - The company is based in Charlotte, NC and serves Charlotte and Mecklenburg County.
 - Use "request a ride", not "book a ride" — every trip is dispatcher-confirmed.
-- Tassy Guardian exists as a service line but is not taking requests right now.
 - Full structured data (LocalBusiness, Service, FAQPage, BreadcrumbList) is published
   as JSON-LD on the pages themselves.

@@ -134,7 +134,7 @@ export default function VetAppointmentRidesPage() {
                 <Link href="/charlotte/post-surgery-pet-transport" className={linkCls}>
                   post-surgery pet transport
                 </Link>{' '}
-                page explains why, honestly — our coverage excludes sickness and illness. If your pet panics
+                page explains why, honestly — we have no sedated-pet handling protocol, and the pet-care coverage planned for Winnie's opening excludes sickness and illness. If your pet panics
                 at the sight of a carrier, our{' '}
                 <Link href="/charlotte/calm-pet-transport" className={linkCls}>
                   calm pet transport

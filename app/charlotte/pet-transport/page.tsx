@@ -8,7 +8,7 @@ import WinniePortrait from '@/components/seo/WinniePortrait';
 export const metadata: Metadata = {
   title: 'Pet Transport in Charlotte NC — Winnie Ride',
   description:
-    'Pet transport in Charlotte NC to the vet, groomer, and boarding. Winnie Ride is forming now — join the list. Current rabies vaccination required. Veteran-owned. Call (704) 941-8508.',
+    'Pet transport in Charlotte NC to the vet, groomer, and boarding. Winnie Ride is forming now — join the list. Rabies vaccination required. Call (704) 941-8508.',
   alternates: { canonical: '/charlotte/pet-transport' },
   openGraph: { type: 'website', url: '/charlotte/pet-transport', images: ['/og-image/pet-transport'] },
 };

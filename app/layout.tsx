@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     template: '%s · Tassy',
   },
   description:
-    'Charlotte-based premium transportation: Tassy Care, VIP concierge for plastic surgery & wellness, pet transport, and oncology recovery rides. SDVOSB certified.',
+    'Veteran-owned Charlotte transportation: Tassy Care medical rides, Tassy Recovery rides home after procedures, Tassy Concierge, and Winnie Ride pet transport.',
   metadataBase: new URL('https://www.tassytrucks.com'),
   openGraph: {
     type: 'website',
@@ -94,10 +94,10 @@ const localBusinessLd = {
     name: 'Tassy Transportation transportation services',
     itemListElement: [
       { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Tassy Care — Non-Emergency Medical Transportation', url: 'https://www.tassytrucks.com/nemt' } },
-      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'VIP Concierge Transport', url: 'https://www.tassytrucks.com/vip' } },
+      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Tassy Concierge', url: 'https://www.tassytrucks.com/vip' } },
       { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Winnie Ride — Pet Transportation', url: 'https://www.tassytrucks.com/winnie' } },
       { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Tassy Wellness — Wellness Transport', url: 'https://www.tassytrucks.com/renew' } },
-      // Tassy Guardian is intentionally absent: the line is not accepting
+      // The retired oncology line is intentionally absent: it is not accepting
       // requests (no CNA-trained drivers), and this catalog is what an assistant
       // reads as 'what they currently offer'. /recover stays published and keeps
       // its own Service description.

@@ -121,9 +121,10 @@ export default function VeterinaryPartnersPage() {
               </p>
               <p>
                 One boundary we state plainly: Winnie Ride will not carry
-                post-procedure or sedated patients. Our pet coverage excludes
-                sickness and illness, and we have no sedated-pet handling
-                protocol — so the ride home from a dental, a mass removal, or a
+                post-procedure or sedated patients. We have no sedated-pet
+                handling protocol, and the pet-care coverage planned for
+                Winnie's opening excludes sickness and illness — so the ride
+                home from a dental, a mass removal, or a
                 spay/neuter is not a trip we will sell your clients. Your front
                 desk can give pet owners the same answer from our{' '}
                 <Link
@@ -161,11 +162,7 @@ export default function VeterinaryPartnersPage() {
                 <strong>Step 3:</strong> we share a referral code unique to your
                 practice. When a client books with it after launch, we will know they came from
                 you, and they will get a smoother intake because we already
-                understand your clinic&rsquo;s pickup and drop-off procedures.{' '}
-                <strong>Step 4:</strong> if it makes sense for your practice, we
-                offer an optional revenue share on referred trips. Some clinics
-                take it; others prefer to keep the relationship purely a client
-                service. Either works for us.
+                understand your clinic&rsquo;s pickup and drop-off procedures.
               </p>
               <p>
                 For practices that want to go further — coordinated transport
@@ -182,15 +179,15 @@ export default function VeterinaryPartnersPage() {
           ),
         },
         {
-          h2: 'How we differ from Uber Pet and Lyft Pet',
+          h2: 'How we differ from rideshare pet options',
           body: (
             <>
               <p>
                 Rideshare pet options solved one problem: letting a pet into the
-                back seat. They did not solve yours. Uber Pet and Lyft Pet do
-                not check vaccination status — Winnie Ride will require current
-                rabies vaccination before every ride, and the pet&rsquo;s owner
-                will confirm rabies status when booking.
+                back seat. They did not solve yours. Winnie Ride is a dedicated
+                pet transport service, not a rideshare add-on: current rabies
+                vaccination will be required before every ride, and the
+                pet&rsquo;s owner will confirm rabies status when booking.
               </p>
               <p>
                 Their drivers are generalists who happen to allow pets. A
@@ -222,7 +219,7 @@ export default function VeterinaryPartnersPage() {
         },
         {
           q: 'Do you handle sedated pets?',
-          a: 'No. Winnie Ride will not carry sedated or post-procedure patients: our pet coverage excludes sickness and illness, and we have no sedated-pet handling protocol. We would rather tell your front desk that now than have a client learn it at discharge.',
+          a: 'No. Winnie Ride will not carry sedated or post-procedure patients: we have no sedated-pet handling protocol, and the pet-care coverage planned for Winnie\'s opening excludes sickness and illness. We would rather tell your front desk that now than have a client learn it at discharge.',
         },
         {
           q: 'What is your service area?',

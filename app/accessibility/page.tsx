@@ -5,7 +5,7 @@ import { WAV_PARTNER_LINE, wavAccessibilitySentence } from '@/lib/wav';
 export const metadata: Metadata = {
   title: 'Accessibility',
   description:
-    'Tassy Transportation accessibility: wheelchair rides in ramp-equipped partner vehicles, door-through-door assistance & a website built to WCAG 2.1 AA. Charlotte, NC.',
+    'Tassy Transportation accessibility: wheelchair rides in ramp-equipped partner vehicles, door-through-door assistance, and a website built to WCAG 2.1 AA.',
   alternates: { canonical: '/accessibility' },
   robots: { index: true, follow: true },
 };

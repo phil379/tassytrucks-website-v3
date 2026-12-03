@@ -58,10 +58,11 @@ const SERVICES: Service[] = [
   { id: 'concierge', name: 'Tassy Concierge', color: 'var(--gold)', windows: [[4, 8.5], [17, 20]], when: '4–8 AM · eve', where: 'Airport · golf · top addresses', vehicles: 3, vehicle: 'suv' },
   { id: 'scholar',   name: 'Tassy Scholar',   color: '#E08A3C',     windows: [[7, 9], [14, 16]],   when: '7–9 · 2–4',    where: 'Schools',                        vehicles: 3, vehicle: 'sedan' },
   { id: 'care',      name: 'Tassy Care',      color: '#5B9DD9',     windows: [[9, 16.5]],          when: '9–4:30',       where: 'Hospitals · clinics',            vehicles: 3, vehicle: 'sedan' },
-  { id: 'recovery',  name: 'Tassy Recovery',  color: '#8A78D9',     windows: [[10, 17]],           when: '10–5',         where: 'Hospital to home',               vehicles: 2, vehicle: 'suv' },
+  { id: 'recovery',  name: 'Tassy Recovery',  color: '#8A78D9',     windows: [[5, 17]],            when: '5–5',          where: 'Hospital to home',               vehicles: 2, vehicle: 'suv' },
   { id: 'winnie',    name: 'Winnie Ride',     color: '#4FB286',     windows: [[9, 16]],            when: '9–4',          where: 'Vet · groomer · boarding',       vehicles: 2, vehicle: 'sedan' },
-  // Sixth line (Phil, 2026-11-13: keep all six in this widget). Hours match Recovery, 10 to 5.
-  { id: 'wellness',  name: 'Tassy Wellness',  color: '#D98AB3',     windows: [[10, 17]],           when: '10–5',         where: 'Med spa · IV therapy',           vehicles: 1, vehicle: 'suv' },
+  // Sixth line (Phil, 2026-11-13: keep all six in this widget). Hours match Recovery,
+  // whose dispatch hours Phil ruled 5 AM to 5 PM on 2026-12-03.
+  { id: 'wellness',  name: 'Tassy Wellness',  color: '#D98AB3',     windows: [[5, 17]],            when: '5–5',          where: 'Med spa · IV therapy',           vehicles: 1, vehicle: 'suv' },
 ];
 
 /**

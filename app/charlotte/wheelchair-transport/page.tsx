@@ -31,7 +31,7 @@ export default function WheelchairTransportPage() {
       eyebrow="Wheelchair Transport · Charlotte, North Carolina"
       h1="Wheelchair Transport in Charlotte, NC — Accessible Rides, Door Through Door"
       heroSubtitle="Ramp-equipped vehicles from our partner network, and dispatch that asks the right questions before the van ever rolls."
-      quickAnswer="Wheelchair transport is a scheduled ride in a ramp-equipped vehicle, for riders who travel in their wheelchair. Tassy Transportation books wheelchair-accessible transport across Charlotte and Mecklenburg County, run in ramp-equipped vehicles from our partner network, with phone dispatch at (704) 941-8508. A dispatcher usually confirms your driver and your price within 2 hours during business hours."
+      quickAnswer="Wheelchair transport is a scheduled ride in a ramp-equipped vehicle, for riders who travel in their wheelchair. Tassy Transportation books wheelchair-accessible transport across Charlotte and Mecklenburg County, run in ramp-equipped vehicles from our partner network, with phone dispatch at (704) 941-8508. The price is agreed before we move, and dispatch assigns your driver within 2 hours during business hours."
       ctaText="Request a wheelchair ride"
       ctaHref={CTA_HREF}
       schemaServiceType="Wheelchair Accessible Transportation"
@@ -54,7 +54,7 @@ export default function WheelchairTransportPage() {
                 </Link>{' '}
                 service. We are a Charlotte-based, Service-Disabled
                 Veteran-Owned Small Business (SDVOSB), with a dispatch line at (704) 941-8508.
-                A dispatcher usually confirms your driver and your price within 2 hours during business hours.
+                The price is agreed before we move, and dispatch assigns your driver within 2 hours during business hours.
               </p>
             </>
           ),

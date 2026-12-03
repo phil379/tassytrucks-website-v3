@@ -313,7 +313,7 @@ export default function HomePage() {
             </div>
             <div className="bg-surface rounded-2xl p-6 text-cream-text">
               <div className="serif text-3xl font-semibold">2 hrs</div>
-              <div className="text-xs ink-mute uppercase tracking-wider mt-1">Usual confirmation, in business hours</div>
+              <div className="text-xs ink-mute uppercase tracking-wider mt-1">Driver assigned, in business hours</div>
             </div>
             <div className="bg-surface rounded-2xl p-6 col-span-2 text-cream-text">
               <div className="text-xs ink-mute uppercase tracking-wider mb-3">Certified for institutional procurement</div>

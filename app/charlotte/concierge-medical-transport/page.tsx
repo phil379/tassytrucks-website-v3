@@ -22,7 +22,7 @@ export default function ConciergeMedicalTransportPage() {
       eyebrow="Tassy Concierge · Charlotte, North Carolina"
       h1="Concierge Medical Transport in Charlotte — Private, Discreet, Door to Door"
       heroSubtitle="White-glove transportation for plastic surgery, aesthetic, and med-spa patients — and anyone in Charlotte who wants their medical ride handled quietly and well."
-      quickAnswer="Concierge medical transport is private, white-glove transportation to and from medical appointments and procedures — one rider, one dedicated driver, no shared vehicles, no strangers. Tassy Transportation runs a dedicated VIP concierge service for plastic surgery, aesthetic, and med-spa patients across Charlotte and Mecklenburg County. Book online or call (704) 941-8508. A dispatcher usually confirms your driver and your price within 2 hours during business hours."
+      quickAnswer="Concierge medical transport is private, white-glove transportation to and from medical appointments and procedures — one rider, one dedicated driver, no shared vehicles, no strangers. Tassy Transportation runs a dedicated VIP concierge service for plastic surgery, aesthetic, and med-spa patients across Charlotte and Mecklenburg County. Book online or call (704) 941-8508. The price is agreed before we move, and dispatch assigns your driver within 2 hours during business hours."
       ctaText="Request concierge transport"
       ctaHref={CTA_HREF}
       schemaServiceType="Concierge Medical Transportation"
@@ -180,7 +180,7 @@ export default function ConciergeMedicalTransportPage() {
         },
         {
           q: 'How far in advance should I book concierge medical transport in Charlotte?',
-          a: 'As soon as your procedure date is set is ideal, since dedicated vehicles are reserved per client. That said, call dispatch at (704) 941-8508 — we accommodate short-notice requests whenever a vehicle is available. A dispatcher usually confirms your driver and your price within 2 hours during business hours.',
+          a: 'As soon as your procedure date is set is ideal, since dedicated vehicles are reserved per client. That said, call dispatch at (704) 941-8508 — we accommodate short-notice requests whenever a vehicle is available. The price is agreed before we move, and dispatch assigns your driver within 2 hours during business hours.',
         },
       ]}
       relatedLinks={[

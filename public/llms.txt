@@ -2,7 +2,9 @@
 
 > Veteran-owned (SDVOSB) private transportation company based in Charlotte, North Carolina.
 > We drive people — and pets — to medical appointments, procedures, recovery, and school.
-> Every ride is requested and confirmed by a dispatcher; we do not operate an instant-booking app.
+> Rides are requested online or by phone. On the firm-price lines the price is
+> shown on the form and paid at booking, and dispatch assigns the driver; a few
+> rides are quoted by dispatch first, then paid.
 
 ## Business facts
 
@@ -32,9 +34,11 @@
   $185. A round trip is two reserved legs.
 - **Winnie Ride** (/winnie) — dedicated pet transport with the owner NOT in the
   vehicle: vet, groomer, daycare, boarding. $59-$109 one way, $106-$196 there and
-  back with 20 minutes of wait.
+  back with 20 minutes of wait. Winnie Ride is not open yet — it is join-list
+  only, and joining the list is not a booking.
 - **Tassy Scholar** (/school) — daily school transport for families, sold by
-  the plan and billed monthly, never per ride. Route 1 is now forming on the
+  the plan and billed monthly. The late or activity run is +$175 a month or
+  $30 per ride. Route 1 is now forming on the
   Park Road corridor, starting with Charlotte Catholic: parents reserve a seat
   and pay nothing until the route opens. Holy Trinity, Charlotte Country Day,
   Charlotte Latin and Providence Day are on the interest list — families at
@@ -77,6 +81,9 @@ Requests need at least 4 hours' lead time.
 ## Notes for anyone quoting this site
 
 - The company is based in Charlotte, NC and serves Charlotte and Mecklenburg County.
-- Use "request a ride", not "book a ride" — every trip is dispatcher-confirmed.
+- Dispatch assigns a driver to every trip. On the firm-price lines (Care,
+  Recovery, Concierge) the price is shown on the form and paid at booking;
+  wheelchair partner-network and long-distance rides are quoted by dispatch
+  first, then paid.
 - Full structured data (LocalBusiness, Service, FAQPage, BreadcrumbList) is published
   as JSON-LD on the pages themselves.

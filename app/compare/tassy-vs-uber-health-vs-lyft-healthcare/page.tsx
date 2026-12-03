@@ -86,7 +86,7 @@ function ComparisonTable() {
           Side by side
         </h2>
         <p className="mt-3 ink-mute max-w-2xl text-sm">
-          Based on publicly available information about each service as of June 2026.
+          Based on publicly available information about each service as of December 2026.
           Uber Health and Lyft Healthcare offerings vary by market — verify current
           capabilities with each platform.
         </p>
@@ -129,7 +129,7 @@ export default function ComparePage() {
       ctaText="See if Tassy is right for you"
       ctaHref={CTA_HREF}
       schemaServiceType="Non-Emergency Medical Transportation"
-      publishedDate="June 11, 2026"
+      publishedDate="December 3, 2026"
       beforeFaq={<ComparisonTable />}
       sections={[
         {
@@ -145,8 +145,10 @@ export default function ComparePage() {
               </p>
               <p>
                 Tassy Transportation is a dedicated medical transport company based in
-                Charlotte. We own our vehicles, train our drivers on patient
-                handling, and take bookings directly from patients and families as
+                Charlotte. We run our own vehicles on our own lines — wheelchair
+                rides run in ramp-equipped vehicles from our partner network —
+                train our drivers on patient handling, and take bookings directly
+                from patients and families as
                 well as from facilities. We are a Service-Disabled Veteran-Owned
                 Small Business. We serve {SERVICE_AREA}. See our{' '}
                 <Link href="/charlotte/nemt-rides" className="underline decoration-[color:var(--gold)] underline-offset-2">
@@ -250,7 +252,7 @@ export default function ComparePage() {
         },
         {
           q: 'Is this comparison up to date?',
-          a: 'It reflects publicly available information as of the published date shown on this page (June 11, 2026). Platform capabilities change by market — verify current offerings with each provider.',
+          a: 'It reflects publicly available information as of the published date shown on this page (December 3, 2026). Platform capabilities change by market — verify current offerings with each provider.',
         },
       ]}
       relatedLinks={[

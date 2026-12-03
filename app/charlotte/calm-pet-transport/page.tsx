@@ -114,8 +114,9 @@ export default function CalmPetTransportPage() {
                 For families managing a senior pet&rsquo;s medical care — recheck
                 visits and lab work are exactly the trips calm transport is being
                 built for. Recovery after a procedure is the exception, and it is a
-                hard one: Winnie Ride will not carry a pet home from surgery, because
-                our coverage excludes sickness and illness. Our{' '}
+                hard one: Winnie Ride will not carry a pet home from surgery: we
+                have no sedated-pet handling protocol, and the pet-care coverage
+                planned for Winnie's opening excludes sickness and illness. Our{' '}
                 <Link href="/charlotte/post-surgery-pet-transport" className={linkCls}>
                   post-surgery pet transport
                 </Link>{' '}

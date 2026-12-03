@@ -17,7 +17,7 @@ import {
 export const metadata: Metadata = {
   title: { absolute: 'Tassy Scholar — school routes now forming' },
   description:
-    'Tassy Scholar: daily school transport, door to door, same driver every day. Now forming its first route on the Park Road corridor, starting with Charlotte Catholic. Reserve a seat — no charge until your route opens.',
+    'Tassy Scholar: daily school transport, door to door, same driver every day. First route forming on the Park Road corridor, starting with Charlotte Catholic.',
   alternates: { canonical: '/school' },
   openGraph: { type: 'website', url: '/school', images: ['/og-image/school'] },
 };
@@ -233,7 +233,7 @@ export default function SchoolPage() {
           <div className="mt-12 card-tile" data-testid="scholar-ladder">
             <h3 className="serif text-xl font-semibold">Your price steps down as your route fills.</h3>
             <p className="mt-2 text-sm ink-soft">
-              Founding families recruit. Shared route, per student, per month.
+              Founding families recruit — every family they bring to the route steps the price down for everyone on it. Shared route, per student, per month.
             </p>
             <ul className="mt-6 space-y-4" aria-label="Price by number of seats reserved on your route">
               {SCHOLAR_LADDER.map((step) => (

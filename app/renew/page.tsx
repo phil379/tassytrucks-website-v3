@@ -30,7 +30,7 @@ export default function RenewPage() {
         },
         {
           title: 'If you should not be driving afterward',
-          body: 'Sedation, anything that leaves you groggy, or a clinic that asks you to arrange a ride home. That is Tassy Recovery — from $135 for the trip there, the wait, and the trip home, with one pharmacy stop on the way.',
+          body: 'Sedation, anything that leaves you groggy, or a clinic that asks you to arrange a ride home. That is Tassy Recovery — from $135 for the trip there, the wait, and the trip home; add a pharmacy stop on the way for $10.',
         },
         {
           title: 'Ask us which one you need',

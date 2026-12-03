@@ -80,7 +80,7 @@ export default function PostSurgeryTransportPage() {
               <p>
                 A scheduled medical transport service is a different
                 arrangement. When you book post-surgery transport with Tassy
-                Trucks, the facility gets a named company, a confirmed pickup, and a driver whose entire
+                Transportation, the facility gets a named company, a confirmed pickup, and a driver whose entire
                 job is you. Before you book, it is worth a quick call to your
                 surgery center to confirm their discharge policy — then call us
                 at (704) 941-8508 and we will set the ride up around it. You can
@@ -135,9 +135,9 @@ export default function PostSurgeryTransportPage() {
                   transport or at home, follow their guidance — and for
                   patients in ongoing treatment, ask us about{' '}
                   <Link href="/recover" className="underline decoration-[color:var(--gold)] underline-offset-2">
-                    Tassy Guardian
+                    Tassy Recovery
                   </Link>
-                  , our oncology-focused transport program.
+                  , our recovery transport service.
                 </p>
               ),
             },
@@ -178,8 +178,8 @@ export default function PostSurgeryTransportPage() {
               Whether your procedure is at a major hospital campus like Atrium
               Health Carolinas Medical Center or Novant Health Presbyterian, or
               at one of the freestanding surgery and endoscopy centers scattered
-              across SouthPark, Ballantyne, and University City, we have driven
-              that route. If you expect to need a wheelchair-accessible
+              across SouthPark, Ballantyne, and University City — all of them
+              inside the area we serve. If you expect to need a wheelchair-accessible
               ride home, tell dispatch when you request it; those rides are run in ramp-equipped vehicles from our partner network.
             </p>
           ),
@@ -188,7 +188,7 @@ export default function PostSurgeryTransportPage() {
       faqs={[
         {
           q: 'Will the surgery center accept Tassy Transportation as my ride home?',
-          a: 'Policies vary by facility, so confirm with your surgery center first — some require a personal escort, while many accept a scheduled transport service with a driver who signs you out and escorts you home. Call us at (704) 941-8508 and we will coordinate directly with the facility so there are no surprises on procedure day.',
+          a: 'Policies vary by facility, so ask your surgery center first whether they will discharge you to a paid escort — some will, and some require a family member, and it is better to know before the day. Call us at (704) 941-8508 and we will coordinate with the facility so there are no surprises on procedure day.',
         },
         {
           q: 'What happens if my discharge runs late?',
@@ -196,7 +196,7 @@ export default function PostSurgeryTransportPage() {
         },
         {
           q: 'Can the driver wait at the facility during a short procedure?',
-          a: 'Yes. For shorter procedures we offer wait-and-return service, and for longer days our VIP recovery tier assigns one dedicated driver from morning pickup through evening drop-off. Dispatch will recommend the right option based on your schedule.',
+          a: 'Yes. For shorter procedures we offer wait-and-return service. For longer days, our standard Recovery model applies: your driver meets you at discharge, with 20 minutes of on-site wait included and extra wait at $35 per 30 minutes. Dispatch will recommend the right option based on your schedule.',
         },
         {
           q: 'Why not just take an Uber home after surgery?',
@@ -204,12 +204,12 @@ export default function PostSurgeryTransportPage() {
         },
         {
           q: 'Do you provide medical care during the ride?',
-          a: 'No — our drivers provide courtesy assistance such as a steady arm, help with steps and doors, and carrying your belongings, but they are not medical providers. If your care team says you need clinical supervision in transit, follow their instructions; for patients in ongoing treatment, ask us about the Tassy Guardian program.',
+          a: 'No — our drivers provide courtesy assistance such as a steady arm, help with steps and doors, and carrying your belongings, but they are not medical providers. If your care team says you need clinical supervision in transit, follow their instructions; for patients in ongoing treatment, ask us about Tassy Recovery.',
         },
       ]}
       relatedLinks={[
         { label: 'VIP concierge transport', href: '/vip' },
-        { label: 'Tassy Guardian (oncology)', href: '/recover' },
+        { label: 'Tassy Recovery', href: '/recover' },
         { label: 'NEMT in Charlotte', href: '/charlotte/nemt-rides' },
         { label: 'Concierge medical transport', href: '/charlotte/concierge-medical-transport' },
         { label: 'Pricing', href: '/pricing' },

@@ -6,7 +6,7 @@ import PawIcon from '@/components/seo/PawIcon';
 export const metadata: Metadata = {
   title: 'Post-Surgery Pet Transport Charlotte — Winnie Ride',
   description:
-    'Post-surgery pet pickup in Charlotte NC — the honest answer from Winnie Ride: we will not carry sedated or post-surgery pets. Join the list for the trips we will run. Call (704) 941-8508.',
+    'Post-surgery pet pickup in Charlotte NC — Winnie Ride’s honest answer: we will not carry sedated or post-surgery pets. Join the list. Call (704) 941-8508.',
   alternates: { canonical: '/charlotte/post-surgery-pet-transport' },
   openGraph: { type: 'website', url: '/charlotte/post-surgery-pet-transport', images: ['/og-image/post-surgery-pet-transport'] },
 };
@@ -14,7 +14,8 @@ export const metadata: Metadata = {
 // Winnie Ride is join-list only until its insurance is in force and its
 // first driver is in place: the CTA goes to the list on /winnie, not to
 // the booking form. And post-surgery pets are not a trip Winnie will sell
-// at all — the pet policy excludes sickness and illness, and there is no
+// at all — the pet-care coverage planned for Winnie's opening excludes
+// sickness and illness, and there is no
 // sedated-pet handling protocol. This page says so, plainly (Dec 3, 2026).
 const CTA_HREF = '/winnie#join-list';
 
@@ -31,7 +32,7 @@ export default function PostSurgeryPetTransportPage() {
       trustExtras={['Current rabies vaccination required', 'Charlotte-based']}
       h1="Post-Surgery Pet Transport in Charlotte — The Honest Answer First"
       heroSubtitle="Winnie Ride is not open yet — and when it opens, it will not carry sedated or post-surgery pets. Here is why, what to ask your clinic instead, and the trips the list is forming for."
-      quickAnswer="Winnie Ride by Tassy Transportation is join-list only today: it opens when its insurance is in force and its first driver is in place. One limit will not change when it opens — Winnie Ride will not carry a pet home from surgery. Our pet policy excludes sickness and illness, and we have no sedated-pet handling protocol, so a post-op pickup is not a trip we will sell. Join the list for the healthy-pet trips we are forming — routine vet visits, grooming, boarding and daycare runs — or call (704) 941-8508."
+      quickAnswer="Winnie Ride by Tassy Transportation is join-list only today: it opens when its insurance is in force and its first driver is in place. One limit will not change when it opens — Winnie Ride will not carry a pet home from surgery. We have no sedated-pet handling protocol, and the pet-care coverage planned for Winnie's opening excludes sickness and illness, so a post-op pickup is not a trip we will sell. Join the list for the healthy-pet trips we are forming — routine vet visits, grooming, boarding and daycare runs — or call (704) 941-8508."
       ctaText="Join the Winnie list"
       ctaHref={CTA_HREF}
       schemaServiceType="Pet Transportation"
@@ -52,8 +53,9 @@ export default function PostSurgeryPetTransportPage() {
                 It is exactly the trip people ask Winnie Ride about — and the
                 honest answer is that we will not take it. Winnie Ride is the
                 pet-transport division of Tassy Transportation, a Charlotte-based,
-                Service-Disabled Veteran-Owned Small Business (SDVOSB). Our pet
-                coverage excludes sickness and illness, and carrying a pet who is
+                Service-Disabled Veteran-Owned Small Business (SDVOSB). The pet-care
+                coverage planned for Winnie's opening excludes sickness and
+                illness, and carrying a pet who is
                 still working off anesthesia takes a handling protocol we have
                 not built. So this page will not sell you a post-op ride. What it
                 can do is say so plainly — and point you to the trips Winnie Ride
@@ -73,9 +75,10 @@ export default function PostSurgeryPetTransportPage() {
             <>
               <p>
                 Two reasons, and neither is a launch detail that changes later.
-                First, the insurance: Winnie Ride&rsquo;s pet coverage excludes
-                sickness and illness, and a pet coming home from a procedure is
-                exactly that category. Second, the handling: a sedated dog or cat
+                First, the insurance: the pet-care coverage planned for
+                Winnie&rsquo;s opening excludes sickness and illness, and a pet
+                coming home from a procedure is exactly that category. Second,
+                the handling: a sedated dog or cat
                 needs positioning, monitoring, and a plan for the things
                 anesthesia can do on a car ride — and we have not built that
                 protocol or trained anyone on it. A company that takes the trip
@@ -164,11 +167,11 @@ export default function PostSurgeryPetTransportPage() {
       faqs={[
         {
           q: 'Can you pick up my dog from the vet after surgery if I am at work?',
-          a: 'No — and we would rather lose the trip than pretend otherwise. Winnie Ride will not carry sedated or post-surgery pets: our pet coverage excludes sickness and illness, and we have no handling protocol for a pet coming out of anesthesia. Ask your clinic what they recommend for the ride home.',
+          a: 'No — and we would rather lose the trip than pretend otherwise. Winnie Ride will not carry sedated or post-surgery pets: we have no handling protocol for a pet coming out of anesthesia, and the pet-care coverage planned for Winnie\'s opening excludes sickness and illness. Ask your clinic what they recommend for the ride home.',
         },
         {
           q: 'Will that change once Winnie Ride opens?',
-          a: 'No. The exclusion is in the policy itself, not a launch limit. When Winnie opens it will carry healthy pets on everyday trips — vet checkups, grooming, boarding, daycare — and post-surgery pickups will still not be on the list.',
+          a: 'No. The exclusion is in the coverage planned for Winnie\'s opening, not a launch limit. When Winnie opens it will carry healthy pets on everyday trips — vet checkups, grooming, boarding, daycare — and post-surgery pickups will still not be on the list.',
         },
         {
           q: 'What will my pet need to ride with Winnie when it opens?',

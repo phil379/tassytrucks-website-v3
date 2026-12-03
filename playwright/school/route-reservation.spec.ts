@@ -153,7 +153,7 @@ test('the homepage Scholar card leads with the route offer and no longer says co
   const card = page.locator('#services a.card-tile', { hasText: 'Tassy Scholar' });
   await expect(card).toContainText('Door-to-door school routes');
   await expect(card).toContainText('Park Road corridor');
-  await expect(card).toContainText('since 2022');
+  await expect(card).toContainText('Charlotte Catholic');
 });
 
 test('/pricing: the Scholar card shows the same prices as /school', async ({ page }) => {

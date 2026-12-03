@@ -8,7 +8,7 @@ import { FACILITY_INVOICING } from '@/lib/copy';
 export const metadata: Metadata = {
   title: { absolute: 'Tassy Concierge — reserved private car, Charlotte | From $89' },
   description:
-    'Airport runs, golf, dinner, events and client pickups in Charlotte. A reserved vehicle and a professional driver, booked for a time you chose. Flat rates from $89. No surge.',
+    'Airport runs, golf, dinner, events and client pickups in Charlotte. A reserved vehicle and professional driver, booked for a time you chose. Rates from $89.',
   alternates: { canonical: '/vip' },
   openGraph: { type: 'website', url: '/vip', images: ['/og-image/vip'] },
 };

@@ -56,7 +56,7 @@ export default function WinniePage() {
       highlights={[
         {
           title: 'The owner does not have to come',
-          body: 'This is the whole point, and it is what Uber Pet does not do — that is a surcharge for bringing your dog along with you. We take your animal on their own, and hand them over at the other end by name.',
+          body: 'This is the whole point, and it is what a marketplace pet ride does not do — those carry your pet along with you. We take your animal on their own, and hand them over at the other end by name.',
         },
         {
           title: 'A flat price, both ways',

@@ -16,7 +16,7 @@ import { verifyStaffMarker } from '@/lib/staff-booking.server';
 export const metadata: Metadata = {
   title: 'Request a ride in Charlotte NC',
   description:
-    'Request medical, recovery, wellness, pet or student transport in Charlotte NC. The price is agreed before we move, and dispatch assigns your driver within 2 hours during business hours.',
+    'Request medical, recovery, wellness, pet or student transport in Charlotte NC. Price agreed before we move; driver assigned within 2 hours in business hours.',
   alternates: { canonical: '/request' },
   openGraph: { type: 'website', url: '/request' },
 };
@@ -35,7 +35,7 @@ const requestPageLd = {
   url: 'https://www.tassytrucks.com/request',
   name: 'Request a ride in Charlotte NC',
   description:
-    'Request medical, recovery, wellness, pet or student transport in Charlotte NC. The price is agreed before we move, and dispatch assigns your driver within 2 hours during business hours.',
+    'Request medical, recovery, wellness, pet or student transport in Charlotte NC. Price agreed before we move; driver assigned within 2 hours in business hours.',
   inLanguage: 'en-US',
   isPartOf: { '@id': 'https://www.tassytrucks.com/#business' },
   about: { '@id': 'https://www.tassytrucks.com/#business' },

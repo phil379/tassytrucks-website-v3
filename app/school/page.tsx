@@ -326,7 +326,20 @@ export default function SchoolPage() {
             <h2 className="h-section mt-3 max-w-2xl">Meet Phil Tassy.</h2>
             <p className="mt-4 max-w-2xl text-base ink-soft leading-relaxed">
               Phil Tassy is the founder of Tassy Transportation, a U.S. Army veteran, and a Charlotte
-              Catholic dad — his son Franck graduated from Catholic.
+              Catholic dad — his son Franck graduated from Charlotte Catholic High School.
+            </p>
+            <p className="mt-3 max-w-2xl text-base ink-soft leading-relaxed">
+              For years, the hardest part of the school day was the ride. The family lives out by the
+              Whitewater Center, and until Franck was old enough to drive himself, his mother drove him
+              across Charlotte every morning and back every afternoon — school days, practices, soccer
+              games. When Franck moved on from middle school to Charlotte Catholic, they were thrilled.
+              The one problem they never solved in all those years was the transportation.
+            </p>
+            <p className="mt-3 max-w-2xl text-base ink-soft leading-relaxed">
+              Since then, Phil has spent years inside school transportation — running alternative student
+              routes for school districts as an EverDriven contractor, and building Tassy's other
+              transport work across Charlotte. Tassy Scholar is what came out of that experience: the
+              ride his own family needed, finally built for the parents still living it.
             </p>
           </div>
         </div>

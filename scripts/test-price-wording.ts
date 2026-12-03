@@ -106,9 +106,9 @@ t('wheelchair Recovery is a round trip whether or not the box is ticked, and pri
   assert.equal(unticked.lowCents, 19600);
 });
 
-t('nothing else moves: ambulatory Recovery stays $129, and Care + wheelchair stays one way unless ticked', () => {
-  assert.equal(rec(null, false).lowCents, 12900);
-  assert.equal(rec('ambulatory', true).lowCents, 12900);
+t('nothing else moves: ambulatory Recovery stays $135, and Care + wheelchair stays one way unless ticked', () => {
+  assert.equal(rec(null, false).lowCents, 13500);
+  assert.equal(rec('ambulatory', true).lowCents, 13500);
   assert.equal(roundTripForced('recovery', 'wheelchair'), true);
   assert.equal(roundTripForced('recovery', 'ambulatory'), false);
   assert.equal(roundTripForced('care', 'wheelchair'), false);

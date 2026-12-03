@@ -26,7 +26,7 @@ import { resolvePoint, zipPlace } from '@/lib/zip-centroids';
  * ─────────────────────────────────────────────────────────────────────────────
  *   Tassy Care        one way, ambulatory medical              from $49
  *   Tassy Care WAV    wheelchair, partner-run vehicles          from $109
- *   Tassy Recovery    round trip + wait, after a procedure     from $129
+ *   Tassy Recovery    round trip + wait, after a procedure     from $135
  *   Tassy Concierge   one way, premium, nothing medical        from $69
  *   Winnie Ride       pet transport, owner not travelling      from $49
  *   Tassy Scholar     by the route, billed monthly            quoted
@@ -94,7 +94,7 @@ const ROAD_FACTOR_HIGH = 1.55;
  * WHY THIS IS NOT A HIRED ROLE. The obvious build was to employ CNAs for this.
  * A CNA in Charlotte runs $17.88/hour on average and $22–27 loaded, and nobody
  * hires for ninety minutes — a practical call-out is two to four hours, so one
- * escort would cost $45–90 in labor against a $129 Recovery fare. Worse, a
+ * escort would cost $45–90 in labor against a $135 Recovery fare. Worse, a
  * licensed clinical operator in the vehicle implies clinical care the company
  * is not licensed to provide, which enlarges the insurance question rather than
  * answering it. Walking someone from a discharge desk to a car is an escort
@@ -192,11 +192,16 @@ export const CARE: Card = {
 /**
  * RECOVERY PRICES HELD AT LAUNCH, Phil 2026-10-14.
  *
- * Bands are the published card (129/149/169/195/225/259). A higher ladder
+ * Bands are the published card (135/149/169/195/225/259). A higher ladder
  * (145/170/190/220/255/295) was drafted and NOT taken: Phil chose to launch at
  * today's prices and review about 90 days after go-live, on evidence (trips
  * completed, facility feedback, on-time, trips turned away). Do not raise
  * without a decision. Driver share is capped at 55% (PAY_04).
+ *
+ * BASE RAISED on that decision, Phil 2026-12-03: the entry band only,
+ * $129 -> $135; the rest of the ladder is unchanged. A progressive path
+ * toward ~$185 was named for later and NOT taken — change the numbers here
+ * only on a decision, as before.
  *
  * No per-person charge on Recovery either (Phil, 2026-10-14): the patient's
  * companion rides home with them, and a $15 line on a discharge day is the
@@ -205,7 +210,7 @@ export const CARE: Card = {
 export const RECOVERY: Card = {
   label: 'Tassy Recovery',
   bands: [
-    { upToMiles: 3, cents: 12900 },
+    { upToMiles: 3, cents: 13500 },
     { upToMiles: 7, cents: 14900 },
     { upToMiles: 12, cents: 16900 },
     { upToMiles: 17, cents: 19500 },
@@ -828,7 +833,10 @@ export function surchargesFor(
   const out: Surcharge[] = [];
   // Concierge carries no separate early or late charge (Phil, 2026-10-14): the
   // airport run is the job, and a 4:40 AM trip should cost what the card says.
-  if (serviceLine !== 'concierge' && (hour < DAY_STARTS_HOUR || hour >= DAY_ENDS_HOUR)) {
+  // Recovery is exempt too (Phil, 2026-12-03): a surgery day starts before
+  // 6 AM, so the early charge would land on that line's most ordinary trip.
+  // Weekend and holiday charges still apply to Recovery; only this one is waived.
+  if (serviceLine !== 'concierge' && serviceLine !== 'recovery' && (hour < DAY_STARTS_HOUR || hour >= DAY_ENDS_HOUR)) {
     out.push({ label: 'After hours', cents: SURCHARGES.afterHours });
   }
   // A listed holiday replaces the weekend charge; it is never charged on top.

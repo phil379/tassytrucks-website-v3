@@ -33,7 +33,7 @@ t('window: the same instants read in UTC land on the same side', () => {
 t('discount: the card prices come off by exactly 10%', () => {
   assert.deepEqual(blackFridayDiscount(4900), { discountCents: 490, agreedCents: 4410 }); // Care from $49
   assert.deepEqual(blackFridayDiscount(5900), { discountCents: 590, agreedCents: 5310 }); // Care $59
-  assert.deepEqual(blackFridayDiscount(12900), { discountCents: 1290, agreedCents: 11610 }); // Recovery from $129
+  assert.deepEqual(blackFridayDiscount(13500), { discountCents: 1350, agreedCents: 12150 }); // Recovery from $135
   assert.deepEqual(blackFridayDiscount(8900), { discountCents: 890, agreedCents: 8010 }); // Concierge from $89
 });
 

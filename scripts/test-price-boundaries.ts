@@ -41,7 +41,7 @@ t('Care WAV card: 0-5 mi $109, 6-10 mi $129, then $155 / $185 / $225 at 15 / 20 
   assert.deepEqual([CARE_WAV.returnFactor, CARE_WAV.returnFloor, CARE_WAV.waitIncludedMin, CARE_WAV.waitOverage, CARE_WAV.perExtra], [1.8, 18000, 20, 3000, 0]);
 });
 t('Recovery, Concierge, Winnie and Treatment Day cards', () => {
-  assert.deepEqual(table(RECOVERY), [[3, 129], [7, 149], [12, 169], [17, 195], [22, 225], [30, 259]]);
+  assert.deepEqual(table(RECOVERY), [[3, 135], [7, 149], [12, 169], [17, 195], [22, 225], [30, 259]]);
   assert.deepEqual(table(CONCIERGE), [[3, 89], [7, 99], [12, 109], [17, 129], [22, 155], [30, 185]]);
   assert.deepEqual(table(WINNIE), [[5, 59], [10, 79], [15, 89], [20, 99], [25, 109]]);
   assert.deepEqual(table(TREATMENT_DAY), [[3, 109], [7, 129], [12, 159], [17, 189], [22, 229], [30, 269]]);
@@ -199,7 +199,7 @@ t('after hours, weekend and holiday: charged once, on top, never doubled by a re
 t('extra passengers are charged per head on Care and Winnie, free on Recovery and Concierge', () => {
   assert.equal(cents('care', 2, { passengers: 3 }), 4900 + 2000);
   assert.equal(cents('winnie', 2, { passengers: 2 }), 5900 + 1500);
-  assert.equal(cents('recovery', 2, { passengers: 4 }), 12900);
+  assert.equal(cents('recovery', 2, { passengers: 4 }), 13500);
   assert.equal(cents('concierge', 2, { passengers: 6 }), 8900);
   // Not doubled on a return trip.
   assert.equal(cents('care', 2, { passengers: 2, returnTrip: true }), 9800 + 1000);
@@ -220,9 +220,19 @@ t('the adult required to ride with a minor Care patient is not an extra passenge
 });
 
 t('Escort is $45 once, on Recovery only', () => {
-  assert.equal(cents('recovery', 2, { escort: true }), 12900 + 4500);
+  assert.equal(cents('recovery', 2, { escort: true }), 13500 + 4500);
   assert.equal(cents('care', 2, { escort: true }), 4900);
   assert.equal(cents('winnie', 2, { escort: true }), 5900);
+});
+
+t('Recovery at 5 AM: the early charge is waived (Phil, 2026-12-03) — $135 flat on the entry band', () => {
+  // Wednesday 2026-10-21, 05:00: before the 6 AM day start; not a weekend, not a holiday.
+  const r = est('recovery', 2, { requestedAt: '2026-10-21T05:00' });
+  assert.ok(r && r.kind === 'estimate');
+  assert.equal(r.lowCents, 13500);
+  assert.deepEqual(r.surcharges, []);
+  // The waiver is Recovery-only: Care at the same hour still adds the $25.
+  assert.equal(cents('care', 2, { requestedAt: '2026-10-21T05:00' }), 4900 + 2500);
 });
 
 t('lines a person quotes: Scholar never gets a number', () => {

@@ -117,7 +117,7 @@ export function buildPriceTable(): PriceTableData {
       label: 'After hours',
       cents: SURCHARGES.afterHours,
       amount: `+${dollars(SURCHARGES.afterHours)}`,
-      note: 'Pickup before 6:00 AM or at/after 8:00 PM. Never charged on Tassy Concierge.',
+      note: 'Pickup before 6:00 AM or at/after 8:00 PM. Never charged on Tassy Concierge or Tassy Recovery.',
     },
     {
       label: 'Holiday',

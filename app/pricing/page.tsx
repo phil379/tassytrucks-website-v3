@@ -247,7 +247,12 @@ export default function PricingPage() {
               <h2 className="serif text-2xl font-semibold">What can change the price</h2>
               <ul className="ink-soft mt-4 space-y-2 text-sm leading-relaxed">
                 <li>
-                  Before 6am or from 8pm on: <strong className="text-cream-text">+$25</strong>
+                  Before 6am: <strong className="text-cream-text">+$25</strong>
+                  {' '}(not on Tassy Concierge — and never on Tassy Recovery: an early
+                  Recovery pickup is the flat price)
+                </li>
+                <li>
+                  From 8pm on: <strong className="text-cream-text">+$25</strong>
                   {' '}(not on Tassy Concierge)
                 </li>
                 <li>Weekends: <strong className="text-cream-text">+$20</strong></li>

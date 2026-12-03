@@ -10,9 +10,9 @@ import { winnieRoundTrip, winnieRoundTripRange } from '@/lib/price-table';
 const charlotteServices = [
   { href: '/charlotte/pet-transport', label: 'Pet transport in Charlotte', blurb: 'The full picture — how it works, what it costs, and what your pet needs to ride.' },
   { href: '/charlotte/vet-appointment-rides', label: 'Vet appointment rides', blurb: 'Your pet makes the appointment even when you can’t leave work.' },
-  { href: '/charlotte/post-surgery-pet-transport', label: 'Post-surgery pet pickup', blurb: 'Rides home after spay, neuter, or dental procedures.' },
+  { href: '/charlotte/post-surgery-pet-transport', label: 'Post-surgery pet transport', blurb: 'The honest answer: Winnie Ride will not carry sedated or post-surgery pets — here is why, and what to do instead.' },
   { href: '/charlotte/calm-pet-transport', label: 'Calm pet transport', blurb: 'Built for anxious, reactive, and senior pets.' },
-  { href: '/charlotte/dog-grooming-pickup', label: 'Dog grooming pickup', blurb: 'Same-day and standing weekly grooming runs.' },
+  { href: '/charlotte/dog-grooming-pickup', label: 'Dog grooming pickup', blurb: 'Standing grooming runs, planned now for when Winnie Ride opens.' },
   { href: '/charlotte/pet-boarding-transport', label: 'Pet boarding transport', blurb: 'Home to kennel and back, scheduled around your travel.' },
   { href: '/partners/veterinary', label: 'For veterinary clinics', blurb: 'Referral partnerships and weekly invoicing.' },
 ];
@@ -97,9 +97,9 @@ export default function WinniePage() {
       ]}
       partnerCta={{
         title: 'Vets, groomers and boarding facilities',
-        body: 'Offer transport to clients who cannot get away during your opening hours. We book on account and invoice weekly on 7-day terms — no card taken.',
+        body: 'Offer transport to clients who cannot get away during your opening hours. Partner accounts open with the service: book on account and invoice weekly on 7-day terms — no card taken.',
         href: 'mailto:phil@tassytrucks.com?subject=Partner%20account%20—%20Winnie%20Ride',
-        label: 'Start a partner account',
+        label: 'Ask about a partner account',
       }}
     />
 

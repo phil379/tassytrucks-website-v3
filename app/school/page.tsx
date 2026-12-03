@@ -57,7 +57,7 @@ const STANDARDS = [
 
 const STEPS = [
   ['Reserve a seat', 'Choose your school and tell us your area. Reserving costs nothing.'],
-  ['Watch your route fill', 'Your price steps down automatically as more families on your route reserve.'],
+  ['Watch your route fill', 'Your price steps down as your route fills — and a price can rise only at a term reset, with 30 days’ written notice.'],
   [
     'Your route opens',
     `Once ${ROUTE_OPENS_AT_FAMILIES}+ families on the corridor have reserved and our service checks are complete, we confirm your schedule, you sign the family agreement, and the first month is charged.`,
@@ -265,8 +265,9 @@ export default function SchoolPage() {
             </p>
             <p>
               <strong className="text-current">Cancellation:</strong> cancelling a single ride is
-              free until 24 hours before pickup. Ending your plan takes 30 days’ notice — the
-              departing family pays one more month.
+              free until 24 hours before pickup — your monthly plan price does not change for a
+              cancelled ride, and the seat stays yours for the month. Ending your plan takes 30
+              days’ notice — the departing family pays one more month.
             </p>
           </div>
 
@@ -325,7 +326,7 @@ export default function SchoolPage() {
             <h2 className="h-section mt-3 max-w-2xl">Meet Phil Tassy.</h2>
             <p className="mt-4 max-w-2xl text-base ink-soft leading-relaxed">
               Phil Tassy is the founder of Tassy Transportation, a U.S. Army veteran, and a Charlotte
-              Catholic dad — his son Frank graduated from Catholic.
+              Catholic dad — his son Franck graduated from Catholic.
             </p>
           </div>
         </div>

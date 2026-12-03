@@ -42,7 +42,7 @@ const PANEL: Partial<Record<ServiceLine, PanelInfo>> = {
   recovery: {
     blurb:
       'Most surgery centers will not discharge you without a responsible adult. We meet you at the desk, wait, and take you home — with one pharmacy stop on the way.',
-    priceLine: 'From $129 — there, the wait, and home',
+    priceLine: 'From $135 — there, the wait, and home',
     image: { src: '/brand/recovery-mascot.webp', alt: 'A heart with crossed bandages', width: 960, height: 706 },
     thumb: '/brand/recovery-mascot.webp',
   },

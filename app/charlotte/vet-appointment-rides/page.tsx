@@ -2,12 +2,11 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import LandingPageShell from '@/components/seo/LandingPageShell';
 import PawIcon from '@/components/seo/PawIcon';
-import { WINNIE_LEAD_WORD } from '@/lib/copy';
 
 export const metadata: Metadata = {
   title: 'Rides to the Vet in Charlotte — Winnie Ride',
   description:
-    'Stuck at work during clinic hours? Winnie Ride picks up your pet, gets them to the vet, and brings them home. Charlotte NC. Call (704) 941-8508.',
+    'Stuck at work during clinic hours? Winnie Ride is forming now — join the list for rides to the vet in Charlotte NC. Call (704) 941-8508.',
   alternates: { canonical: '/charlotte/vet-appointment-rides' },
   openGraph: { type: 'website', url: '/charlotte/vet-appointment-rides', images: ['/og-image/vet-appointment-rides'] },
 };
@@ -29,8 +28,8 @@ export default function VetAppointmentRidesPage() {
       accent="sage"
       trustExtras={['Current rabies vaccination required', 'Charlotte-based']}
       h1="Rides to the Vet in Charlotte — Pet Transport for Appointments You Can't Make"
-      heroSubtitle="Your clinic closes at 5 and your job doesn't — Winnie Ride picks up your pet, handles the appointment trip, and brings them home while you stay at work."
-      quickAnswer={`Winnie Ride provides scheduled rides to the vet across Charlotte and Mecklenburg County when you can't leave work — we pick up your dog or cat, deliver them to the clinic, and bring them home. Current rabies vaccination required (plus DAPP for dogs, FVRCP for cats). The pet's owner confirms rabies status when booking. Book with at least ${WINNIE_LEAD_WORD} hours' notice or call (704) 941-8508.`}
+      heroSubtitle="Your clinic closes at 5 and your job doesn't — Winnie Ride is being built to pick up your pet, handle the appointment trip, and bring them home while you stay at work. Join the list to be first when it opens."
+      quickAnswer="Winnie Ride is join-list only today. When it opens, it will run scheduled rides to the vet across Charlotte and Mecklenburg County for owners who can't leave work — pickup at home, drop-off at the clinic, and the ride home after. Current rabies vaccination required (plus DAPP for dogs, FVRCP for cats). Join the list or call (704) 941-8508."
       ctaText="Join the Winnie list"
       ctaHref={CTA_HREF}
       schemaServiceType="Pet Transportation"
@@ -55,7 +54,7 @@ export default function VetAppointmentRidesPage() {
                 the problem.
               </p>
               <p>
-                Winnie Ride exists for exactly this gap. We pick up your pet from
+                Winnie Ride is being built for exactly this gap. When it opens, we will pick up your pet from
                 home, get them to the clinic on time, and bring them home after —
                 you never leave your desk. It is{' '}
                 <Link href="/charlotte/pet-transport" className={linkCls}>
@@ -68,30 +67,29 @@ export default function VetAppointmentRidesPage() {
           ),
         },
         {
-          h2: 'What a vet ride looks like, start to finish',
+          h2: 'What a vet ride will look like, start to finish',
           body: (
             <>
               <p>
-                <strong>You request.</strong> Online in about two minutes, or call
-                (704) 941-8508. A dispatcher usually confirms your driver and your
-                price within 2 hours during business hours. Tell us the pickup address,
-                the clinic, and the appointment time. Routine rides need a minimum
-                of four hours&rsquo; lead time; more notice makes your preferred
+                <strong>You will request.</strong> When booking opens, requesting will take about two minutes online, or by phone at
+                (704) 941-8508. You will tell us the pickup address,
+                the clinic, and the appointment time. Routine rides will need a minimum
+                of four hours&rsquo; lead time; more notice will make your preferred
                 window easier to hold.
               </p>
               <p>
-                <strong>We confirm.</strong> The pet&rsquo;s owner confirms rabies
+                <strong>Before the ride.</strong> The pet&rsquo;s owner will confirm rabies
                 status when booking, so everything is settled before a wheel
-                turns. We coordinate with your
+                turns. We will coordinate with your
                 clinic on drop-off and pickup timing so your pet is not sitting in
                 a lobby longer than necessary.
               </p>
               <p>
-                <strong>Pickup.</strong> Your driver secures your dog or cat in a
+                <strong>Pickup.</strong> Your driver will secure your dog or cat in a
                 climate-controlled vehicle.
               </p>
               <p>
-                <strong>Appointment and the ride home.</strong> We deliver your pet
+                <strong>Appointment and the ride home.</strong> We will deliver your pet
                 to the clinic, stay reachable while they are seen, and bring them
                 home when the visit wraps. You get your evening back, and your pet
                 got seen this week instead of next month.
@@ -104,7 +102,7 @@ export default function VetAppointmentRidesPage() {
           body: (
             <>
               <p>
-                Current rabies vaccination is required for every pet that rides
+                Current rabies vaccination will be required for every pet that rides
                 with us, plus DAPP for dogs and FVRCP for cats. These are the core
                 vaccines recommended by the{' '}
                 <a
@@ -114,13 +112,13 @@ export default function VetAppointmentRidesPage() {
                   American Veterinary Medical Association
                 </a>
                 , and they protect your pet and every other pet who shares our
-                vehicles. The pet&rsquo;s owner confirms rabies status when
+                vehicles. The pet&rsquo;s owner will confirm rabies status when
                 booking.
               </p>
               <p>
-                Keep your pet&rsquo;s records handy when you book. If your pet
+                Keep your pet&rsquo;s records handy for when booking opens. If your pet
                 is overdue, that is worth knowing anyway — and conveniently, you
-                already have a ride to the vet.
+                already have a ride to the vet coming.
               </p>
             </>
           ),
@@ -132,18 +130,16 @@ export default function VetAppointmentRidesPage() {
               <p>
                 Annual exams and vaccine boosters are the bread and butter, but vet
                 trips come in more flavors than that. If your dog or cat is coming
-                home after a procedure, our{' '}
+                home after a procedure, that is a trip Winnie Ride will not take — our{' '}
                 <Link href="/charlotte/post-surgery-pet-transport" className={linkCls}>
                   post-surgery pet transport
                 </Link>{' '}
-                handles the careful ride home. If your pet panics
+                page explains why, honestly — our coverage excludes sickness and illness. If your pet panics
                 at the sight of a carrier, our{' '}
                 <Link href="/charlotte/calm-pet-transport" className={linkCls}>
                   calm pet transport
                 </Link>{' '}
-                approach slows the whole trip down for them. We also provide
-                compassionate end-of-life transport — please call (704) 941-8508 to
-                discuss.
+                approach is built to slow the whole trip down for them.
               </p>
               <p>
                 Veterinary clinics: if no-shows from transportation problems are
@@ -151,19 +147,19 @@ export default function VetAppointmentRidesPage() {
                 <Link href="/partners/veterinary" className={linkCls}>
                   veterinary partner program
                 </Link>{' '}
-                gives your front desk a transport option you can recommend by name.
+                will give your front desk a transport option to recommend by name when the service opens.
               </p>
             </>
           ),
         },
         {
-          h2: 'Where we drive',
+          h2: 'Where we will drive',
           body: (
             <>
               <p>
-                We cover all of Charlotte and Mecklenburg County. Home on one side of the county, clinic on the other?
-                Cross-town vet runs are most of what we do. If your clinic is
-                farther out, call us and we will quote the trip case by case.
+                Winnie Ride will cover all of Charlotte and Mecklenburg County. Home on one side of the county, clinic on the other?
+                Cross-town vet runs are most of what the service is being built for. If your clinic is
+                farther out, trips will be quoted case by case.
               </p>
               <p>
                 If your pet has a standing rhythm of vet visits, grooming, or
@@ -174,10 +170,9 @@ export default function VetAppointmentRidesPage() {
                 takes 10% off at four trips a month and 15% off at eight.
               </p>
               <p>
-                Requesting a ride is the same two-minute process every time: pickup address,
-                clinic, appointment time. Call (704) 941-8508 — a dispatcher
-                usually confirms your driver and your price within 2 hours during
-                business hours.
+                Joining the list takes about two minutes: your pet, your clinic, and the
+                rhythm of visits you expect. Call (704) 941-8508 to talk it through —
+                we will contact you when Winnie Ride opens.
               </p>
             </>
           ),
@@ -186,23 +181,23 @@ export default function VetAppointmentRidesPage() {
       faqs={[
         {
           q: 'Can you take my pet to the vet while I am at work?',
-          a: 'Yes — that is the core of the service. We pick up your dog or cat from home, deliver them to the clinic, coordinate timing with the front desk, and bring them home after the appointment.',
+          a: 'That is the core of the service Winnie Ride is being built for. When it opens, we will pick up your dog or cat from home, deliver them to the clinic, coordinate timing with the front desk, and bring them home after the appointment. Join the list to be first in line.',
         },
         {
-          q: 'How much notice do you need for a vet ride?',
-          a: 'A minimum of four hours for routine rides. Requesting the day before is ideal, especially for popular morning slots. Call (704) 941-8508 and dispatch will tell you what is available today.',
+          q: 'How much notice will a vet ride need?',
+          a: 'A minimum of four hours for routine rides, once booking opens. Joining the list today is how you hold your place for the first routes.',
         },
         {
           q: 'Does my pet need vaccines to ride?',
-          a: 'Current rabies vaccination required (plus DAPP for dogs, FVRCP for cats). The pet\'s owner confirms rabies status when booking.',
+          a: 'Current rabies vaccination required (plus DAPP for dogs, FVRCP for cats). The pet\'s owner will confirm rabies status when booking.',
         },
         {
           q: 'Who is actually driving my pet?',
-          a: 'A Tassy Transportation driver, in a climate-controlled company vehicle. We are not a marketplace — the company you book with is the company that drives.',
+          a: 'A Tassy Transportation driver, in a climate-controlled company vehicle. We are not a marketplace — the company you join with is the company that will drive.',
         },
         {
           q: 'What if the vet keeps my pet longer than expected?',
-          a: 'Appointments run long — we plan for it. Dispatch stays in contact with you and coordinates the return pickup around when your pet is actually ready, not a guess made that morning.',
+          a: 'Appointments run long — the service is being designed for it. Dispatch will stay in contact with you and coordinate the return pickup around when your pet is actually ready, not a guess made that morning.',
         },
       ]}
       relatedLinks={[

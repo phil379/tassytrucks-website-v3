@@ -96,7 +96,7 @@ const verticals: Vertical[] = [
   },
   {
     slug: '/school', name: 'Tassy Scholar', Icon: GraduationCap, anim: 'svc-anim--cap',
-    blurb: 'Door-to-door school routes with the same driver every day, now forming — Park Road corridor first, for Charlotte Catholic and Holy Trinity. Reserve a seat and pay nothing until your route opens. We have also run alternative student transportation for districts since 2022.',
+    blurb: "Door-to-door school routes with the same driver every day, now forming — Park Road corridor first, starting with Charlotte Catholic. Reserve a seat and pay nothing until your route opens; families at Holy Trinity, Country Day, Latin and Providence Day can join the interest list. Tassy's founder is an affiliated EverDriven Technologies contractor who ran alternative student transportation routes for districts in past school years.",
     bullets: [
       'Fixed morning and afternoon loop · same driver daily',
       'Price steps down as your route fills',

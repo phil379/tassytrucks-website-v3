@@ -1,6 +1,5 @@
 import { test, expect } from '@playwright/test';
 import {
-  BUS_FEE_LINE,
   ROUTE_OPENS_AT_FAMILIES,
   SCHOLAR_LADDER,
   SCHOLAR_RATES,
@@ -36,8 +35,11 @@ const goodReservation = (over: Record<string, unknown> = {}) => ({
 
 /** A claim about coverage or insurance, which this line may not make while insurance is being placed. */
 const COVERAGE_CLAIM = /insur|coverage|covered|liabilit|bonded|indemn/i;
-/** A start date, or a season/term a family could read as one. */
-const START_DATE = /\bspring\b|\b2027\b|\bjanuary\b|\bfebruary\b|starts?\s+(on|in)\b|now enrolling/i;
+/** A start date, or a season/term a family could read as one. January is not
+ *  in this list on purpose: since the Dec 3, 2026 price-policy ruling, the
+ *  term-reset rule names August and January as the months a price may rise
+ *  (with 30 days' written notice). That is a price rule, not a start date. */
+const START_DATE = /\bspring\b|\b2027\b|\bfebruary\b|starts?\s+(on|in)\b|now enrolling/i;
 
 /* ── the numbers ──────────────────────────────────────────────────────────── */
 
@@ -62,10 +64,14 @@ test('the published prices are exactly the ones Phil decided', () => {
   expect(prices[prices.length - 1]).toBe(SCHOLAR_RATES.sharedSchoolYear);
 });
 
-test('the bus-fee line is the one Phil approved, word for word', () => {
-  expect(BUS_FEE_LINE).toBe(
-    'School buses charge $1,670–$2,146 a year for group stops and 6:15 a.m. pickups. Scholar is the door-to-door alternative — a different product, priced like one.',
-  );
+test('the bus-fee comparison line is gone (Dec 3, 2026 ruling)', async ({ page }) => {
+  // Phil / Claude, 2026-12-03: no bus-program criticism anywhere on /school —
+  // no bus-fee comparison, no MACS ride-length criticism. The BUS_FEE_LINE
+  // constant was removed from lib/school-routes; this pins its absence.
+  await page.goto('/school');
+  const main = page.locator('main');
+  await expect(main).not.toContainText('School buses charge');
+  await expect(main).not.toContainText('what the school buses are built to do');
 });
 
 /* ── the reservation schema ───────────────────────────────────────────────── */
@@ -96,14 +102,16 @@ test('/school: route formation is open — status, routes, prices and the ladder
   await expect(main).not.toContainText(/coming soon/i);
 
   await expect(main).toContainText('Park Road corridor');
-  await expect(main).toContainText('Charlotte Country Day corridor');
+  await expect(main).toContainText('starting with Charlotte Catholic');
+  await expect(main).toContainText('Charlotte Country Day School');
   await expect(main).toContainText(`${ROUTE_OPENS_AT_FAMILIES} families`);
   await expect(main).toContainText('Reserve a seat — no charge until your route opens.');
 
   for (const text of ['$575', '$625', '$375', '$1,195', '$795', '$675', '$175', '$30 per ride', '15% off', '24 hours before pickup']) {
     await expect(main, text).toContainText(text);
   }
-  await expect(main).toContainText(BUS_FEE_LINE);
+  await expect(main).toContainText('term reset');
+  await expect(main).toContainText('written notice');
   await expect(main).toContainText(/limited availability/i);
   await expect(main.getByTestId('scholar-ladder')).toBeVisible();
   await expect(main.getByTestId('scholar-rate-card')).toHaveCount(3);
@@ -112,7 +120,7 @@ test('/school: route formation is open — status, routes, prices and the ladder
 test('/school: the district work stays, and the standards grew from seven to ten', async ({ page }) => {
   await page.goto('/school');
   const main = page.locator('main');
-  await expect(main).toContainText('The school routes we already run');
+  await expect(main).toContainText('School-route experience behind Scholar');
   await expect(main).toContainText('EverDriven Technologies');
   await expect(main).toContainText('Ten standards on every school ride.');
   for (const t of ['Live tracking link', 'Code-word handoff', 'Pickup and drop-off texts']) {

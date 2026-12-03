@@ -3,7 +3,9 @@ import { HOUSEHOLD_REQUESTS_TABLE, HOUSEHOLD_REQUEST_STATUS } from '@/lib/school
 import {
   RESERVATION_SOURCE,
   START_WINDOW_ANCHOR,
+  buildReservationRow,
   directionLabel,
+  gradeBandLabel,
   reservationSchema,
   startWindowLabel,
 } from '@/lib/school-routes';
@@ -29,6 +31,19 @@ function todayEastern(): string {
   }).formatToParts(new Date());
   const part = (t: string) => parts.find((p) => p.type === t)?.value ?? '';
   return `${part('year')}-${part('month')}-${part('day')}`;
+}
+
+/**
+ * True when an insert failed ONLY because the 2026-12-03 campaign columns
+ * (grade_band / early_pickup_ok / campaign_source) are not in the table yet.
+ * PostgREST reports that as PGRST204 ("could not find the … column … in the
+ * schema cache"); the message check covers the same failure in other shapes.
+ * Anything else is a real insert failure and must not be retried away.
+ */
+function isMissingCampaignColumn(error: { code?: string; message?: string } | null): boolean {
+  if (!error) return false;
+  if (error.code === 'PGRST204') return true;
+  return /grade_band|early_pickup_ok|campaign_source/.test(error.message ?? '');
 }
 
 /**
@@ -94,41 +109,30 @@ export async function POST(request: Request) {
   const anchor = START_WINDOW_ANCHOR[d.start_window];
   const desiredStart = anchor === 'today' ? todayEastern() : anchor;
 
-  const { data: row, error } = await supabaseAdmin()
-    .from(HOUSEHOLD_REQUESTS_TABLE)
-    .insert({
-      status: HOUSEHOLD_REQUEST_STATUS,
-      guardian_name: d.guardian_name,
-      email: d.email,
-      phone: d.phone,
-      // The form asks for a neighborhood or area (routes form by corridor), not a street address.
-      home_address: d.area,
-      child_count: d.child_count,
-      children: Array.from({ length: d.child_count }, () => ({
-        school_name: d.school,
-        grade_or_age: 'Not collected on the route reservation',
-      })),
-      direction: d.direction,
-      desired_start: desiredStart,
-      schedule_notes: [
-        'Route seat reservation.',
-        `School: ${d.school}.`,
-        `Area: ${d.area}.`,
-        `Rides: ${directionLabel(d.direction)}.`,
-        `Late or activity run: ${d.late_run ? 'yes' : 'no'}.`,
-        `Wants to start: ${startWindowLabel(d.start_window)}.`,
-      ].join(' '),
-      friday_differs: false,
-      friday_schedule: null,
-      extra_notes: null,
-      reasons: [],
-      plan_interest: null,
-      consent_contact: true,
-      is_test_data: looksLikeTestIdentity(d.email),
-      source: RESERVATION_SOURCE,
-    })
-    .select('id')
-    .single();
+  // The row is built in lib (buildReservationRow) in two parts: the columns
+  // the table has always had, and the three campaign columns the 2026-12-03
+  // migration adds. Try the full row first; if the migration has not been
+  // applied yet, PostgREST answers with a missing-column error and we retry
+  // with the base row alone — the campaign answers are in schedule_notes
+  // either way, so the lead is never lost and never a 500 over a lagging
+  // migration. Any other error is a real failure, handled below as before.
+  const { base, campaign } = buildReservationRow(d, {
+    desiredStart,
+    isTestData: looksLikeTestIdentity(d.email),
+  });
+  const baseRow = { status: HOUSEHOLD_REQUEST_STATUS, ...base, source: RESERVATION_SOURCE };
+
+  const insertOnce = (rowToInsert: Record<string, unknown>) =>
+    supabaseAdmin().from(HOUSEHOLD_REQUESTS_TABLE).insert(rowToInsert).select('id').single();
+
+  let { data: row, error } = await insertOnce({ ...baseRow, ...campaign });
+  if (error && isMissingCampaignColumn(error)) {
+    console.warn(
+      '[route-reservation] campaign columns not in the schema yet — storing the lead without them (answers are in schedule_notes):',
+      error.message,
+    );
+    ({ data: row, error } = await insertOnce(baseRow));
+  }
 
   if (error || !row?.id) {
     console.error('[route-reservation] insert FAILED:', error?.message ?? 'no row returned');
@@ -149,6 +153,9 @@ export async function POST(request: Request) {
     area: d.area,
     childCount: d.child_count,
     direction: directionLabel(d.direction),
+    gradeBand: gradeBandLabel(d.grade_band),
+    earlyPickupOk: campaign.early_pickup_ok,
+    campaignSource: campaign.campaign_source,
     lateRun: d.late_run,
     startWindow: startWindowLabel(d.start_window),
   });

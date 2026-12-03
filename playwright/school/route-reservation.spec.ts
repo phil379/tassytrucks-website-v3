@@ -25,6 +25,9 @@ const goodReservation = (over: Record<string, unknown> = {}) => ({
   area: 'Park Road / Montford',
   child_count: 1,
   direction: 'round_trip',
+  grade_band: '6_8',
+  early_pickup_ok: true,
+  campaign_source: 'website',
   late_run: false,
   start_window: 'this_semester',
   consent_contact: true,
@@ -87,6 +90,16 @@ test('the reservation schema accepts a complete reservation and refuses an incom
   expect(bad({ child_count: 0 }), 'children 0').toBe(false);
   expect(bad({ child_count: 9 }), 'children 9').toBe(false);
   expect(bad({ direction: 'sideways' }), 'direction').toBe(false);
+  expect(bad({ grade_band: undefined }), 'grade band must be answered').toBe(false);
+  expect(bad({ grade_band: 'college' }), 'grade band must be one of the listed bands').toBe(false);
+  // The 6:40 AM answer is required exactly when the family needs mornings…
+  expect(bad({ early_pickup_ok: undefined }), 'a morning family must answer the 6:40 AM question').toBe(false);
+  expect(bad({ direction: 'am', early_pickup_ok: undefined }), 'mornings only: still required').toBe(false);
+  // …and never required of an afternoons-only family.
+  expect(
+    reservationSchema.safeParse(goodReservation({ direction: 'pm', early_pickup_ok: undefined })).success,
+    'afternoons only: the 6:40 AM question is not asked',
+  ).toBe(true);
   expect(bad({ late_run: undefined }), 'late run must be answered').toBe(false);
   expect(bad({ start_window: 'tomorrow' }), 'start window').toBe(false);
   expect(bad({ consent_contact: false }), 'consent').toBe(false);
@@ -176,6 +189,10 @@ test('the reservation form keeps the consent language and the no-medical-details
   for (const s of ['Holy Trinity', 'Charlotte Country Day', 'Charlotte Latin', 'Providence Day', 'Ardrey Kell', 'Myers Park', 'Other']) {
     await expect(form.getByLabel('School'), s).toContainText(s);
   }
+  // The waitlist campaign fields (Dec 3, 2026): grade band is always asked;
+  // the 6:40 AM question shows for the default (round-trip) direction.
+  await expect(form.getByLabel(/grade band/i)).toBeVisible();
+  await expect(form.getByLabel(/6:40 AM first pickup/i)).toBeVisible();
 });
 
 test('submitting an empty reservation stays on the form and shows what is missing', async ({ page }) => {

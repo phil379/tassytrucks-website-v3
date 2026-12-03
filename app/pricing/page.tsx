@@ -176,6 +176,10 @@ export default function PricingPage() {
                   seat — no charge until your route opens.
                 </p>
                 <p className="ink-soft mt-3 text-sm leading-relaxed">
+                  Scholar prices can rise only at a term reset — in August or January — set from
+                  that day’s seat count, and only with 30 days’ written notice.
+                </p>
+                <p className="ink-soft mt-3 text-sm leading-relaxed">
                   Schools, districts and case managers: daily routes are a different product,
                   priced per leg by how many stops the route has rather than by the mile, and
                   quoted on account.

@@ -5,7 +5,7 @@ import { ArrowRight, Phone } from 'lucide-react';
 import { contact } from '@/lib/saas-links';
 import RouteReservationForm from '@/components/school/RouteReservationForm';
 import {
-  BUS_FEE_LINE,
+  INTEREST_SCHOOLS,
   ROUTES,
   ROUTE_OPENS_AT_FAMILIES,
   SCHOLAR_LADDER,
@@ -17,7 +17,7 @@ import {
 export const metadata: Metadata = {
   title: { absolute: 'Tassy Scholar — school routes now forming' },
   description:
-    'Tassy Scholar: daily school transport, door to door, same driver every day. Now forming routes for Charlotte Catholic and Holy Trinity on the Park Road corridor. Reserve a seat — no charge until your route opens.',
+    'Tassy Scholar: daily school transport, door to door, same driver every day. Now forming its first route on the Park Road corridor, starting with Charlotte Catholic. Reserve a seat — no charge until your route opens.',
   alternates: { canonical: '/school' },
   openGraph: { type: 'website', url: '/school', images: ['/og-image/school'] },
 };
@@ -38,7 +38,8 @@ export const metadata: Metadata = {
  *      state as our practice, nothing more").
  *
  * The prices live in lib/school-routes.ts. The district / EverDriven section
- * at the bottom is real, separate contract work and is not part of this offer.
+ * at the bottom is the founder's affiliation and past contract work, and is
+ * not part of this offer.
  */
 
 const STANDARDS = [
@@ -73,18 +74,18 @@ const ROUTE_FACTS = [
   'Every pickup and drop-off is logged.',
 ];
 
-const GAP = [
+const WHY = [
   [
-    'Charlotte Country Day',
-    'Its own buses serve two neighborhoods, seven stops in all. Seats are first-come and fill quickly, no changes are allowed from June 5 to the first week of September, and the one late bus is restricted to one neighborhood’s annual pass holders.',
+    'No carline',
+    'Pickup is at your front door in the morning and at the school door in the afternoon. You never sit in the school carline, and your child never waits at a group stop.',
   ],
   [
-    'Charlotte Catholic and Holy Trinity (MACS)',
-    'Earliest pickups are 6:15–6:20 a.m. Stops are group stops, and MACS’s own packet says parents must stay with their children until the bus arrives because the stops are unsupervised. Holy Trinity students ride through the high-school stop, up to about 75 minutes on the bus.',
+    'A driver who stays',
+    'The same known driver runs your route, stays with the vehicle, and releases your child only to the authorized adults on your family’s list — no hand-offs.',
   ],
   [
-    'Charlotte Latin',
-    'All bus routes use central church or club stops, and activity buses go to only three central stops.',
+    'A text at pickup and drop-off',
+    'You get a text when your child is picked up and a text when they are dropped off, every ride — with a live tracking link on ride day and a code-word handoff.',
   ],
 ];
 
@@ -123,8 +124,8 @@ export default function SchoolPage() {
             <span className="serif italic gold-text">Same driver every day.</span>
           </h1>
           <p className="mt-5 text-xl lg:text-2xl ink-soft serif max-w-2xl">
-            Tassy Scholar is forming its first routes for Charlotte Catholic and Holy Trinity on the
-            Park Road corridor. Reserve a seat — no charge until your route opens.
+            Tassy Scholar is forming its first route on the Park Road corridor, starting with
+            Charlotte Catholic. Reserve a seat — no charge until your route opens.
           </p>
           <div className="mt-9 flex gap-3 flex-wrap">
             <a href="#reserve" className="btn-gold">Reserve a seat <ArrowRight size={16} /></a>
@@ -178,6 +179,7 @@ export default function SchoolPage() {
                 <p className="mt-2 text-sm ink-soft leading-relaxed">
                   <strong>{r.corridor}</strong> → {r.destination}.
                 </p>
+                <p className="mt-2 text-sm ink-soft leading-relaxed">{r.note}</p>
                 <p className="mt-3 text-sm ink-soft leading-relaxed">
                   {r.status === 'forming'
                     ? `Opens when ${ROUTE_OPENS_AT_FAMILIES} families on the corridor have reserved.`
@@ -185,6 +187,21 @@ export default function SchoolPage() {
                 </p>
               </div>
             ))}
+            <div className="card-tile">
+              <div className="flex items-center justify-between gap-3">
+                <h3 className="serif text-xl font-semibold">Interest list</h3>
+                <span className="eyebrow gold-text">Register interest</span>
+              </div>
+              <p className="mt-2 text-sm ink-soft leading-relaxed">
+                Families can also register interest for{' '}
+                {INTEREST_SCHOOLS.slice(0, -1).join(', ')} and{' '}
+                {INTEREST_SCHOOLS[INTEREST_SCHOOLS.length - 1]}.
+              </p>
+              <p className="mt-3 text-sm ink-soft leading-relaxed">
+                Interest only for now — no route is promised for these schools. Tell us your
+                school and your area, and we will contact you as families join.
+              </p>
+            </div>
           </div>
 
           <h3 className="serif mt-12 text-2xl font-semibold">What every route looks like</h3>
@@ -216,7 +233,7 @@ export default function SchoolPage() {
           <div className="mt-12 card-tile" data-testid="scholar-ladder">
             <h3 className="serif text-xl font-semibold">Your price steps down as your route fills.</h3>
             <p className="mt-2 text-sm ink-soft">
-              Founding families recruit, everyone saves. Shared route, per student, per month.
+              Founding families recruit. Shared route, per student, per month.
             </p>
             <ul className="mt-6 space-y-4" aria-label="Price by number of seats reserved on your route">
               {SCHOLAR_LADDER.map((step) => (
@@ -233,6 +250,9 @@ export default function SchoolPage() {
                 </li>
               ))}
             </ul>
+            <p className="mt-6 text-sm ink-soft">
+              The step-down table applies to the school-year plan (10 monthly payments).
+            </p>
           </div>
 
           <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6 text-sm ink-soft leading-relaxed">
@@ -244,28 +264,43 @@ export default function SchoolPage() {
               <strong className="text-current">Siblings:</strong> {SIBLING_DISCOUNT_PERCENT}% off the second child’s seat.
             </p>
             <p>
-              <strong className="text-current">Cancellation:</strong> free until 24 hours before pickup.
+              <strong className="text-current">Cancellation:</strong> cancelling a single ride is
+              free until 24 hours before pickup. Ending your plan takes 30 days’ notice — the
+              departing family pays one more month.
             </p>
           </div>
 
-          <p className="mt-8 max-w-3xl text-base ink-soft serif leading-relaxed">{BUS_FEE_LINE}</p>
+          <div className="mt-8 max-w-3xl space-y-3 text-sm ink-soft leading-relaxed">
+            <p>
+              <strong className="text-current">Price changes:</strong> your price steps down
+              whenever your route fills, in any month. A price can rise only at a term reset —
+              in August or January — set from the number of families on your route that day,
+              and only with 30 days’ written notice to your family first.
+            </p>
+            <p>
+              <strong className="text-current">Route minimum:</strong> a route needs 3 families
+              to open, and 3 families to keep running. If a route falls to 2 families and the
+              seat is still unfilled after 30 days, the remaining families choose the 2-seat
+              rate or the route pauses.
+            </p>
+          </div>
         </div>
       </section>
 
-      {/* THE GAP — what the school buses can't do */}
+      {/* WHY DOOR TO DOOR — what parents ask for (Dec 3: no bus-program criticism) */}
       <section className="bg-cream border-b border-line">
         <div className="container-x py-16 lg:py-20">
           <div className="eyebrow">Why door to door</div>
-          <h2 className="h-section mt-3 max-w-2xl">What the school buses are built to do — and what they are not.</h2>
+          <h2 className="h-section mt-3 max-w-2xl">What parents ask for from the school run.</h2>
           <p className="mt-4 max-w-3xl text-sm ink-soft leading-relaxed">
-            School buses do their job well for the families they fit. Scholar fills the gaps:
-            door-to-door pickup, later pickups, mid-year starts and late runs. What follows comes
-            from the schools’ own published 2026–27 transportation material.
+            Three things come up again and again when parents describe the school run they
+            want: no carline, a driver who stays, and a text at pickup and drop-off. Scholar is
+            built around all three.
           </p>
           <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
-            {GAP.map(([school, body]) => (
-              <div key={school} className="card-tile">
-                <h3 className="serif text-lg font-semibold">{school}</h3>
+            {WHY.map(([title, body]) => (
+              <div key={title} className="card-tile">
+                <h3 className="serif text-lg font-semibold">{title}</h3>
                 <p className="mt-2 text-sm ink-soft leading-relaxed">{body}</p>
               </div>
             ))}
@@ -273,7 +308,7 @@ export default function SchoolPage() {
         </div>
       </section>
 
-      {/* MEET YOUR DRIVER */}
+      {/* MEET THE FOUNDER */}
       <section className="border-b border-line">
         <div className="container-x py-16 lg:py-20 grid grid-cols-1 md:grid-cols-[16rem_1fr] gap-10 items-center">
           <div className="relative aspect-square w-full max-w-[16rem] rounded-tile border border-line overflow-hidden">
@@ -286,8 +321,8 @@ export default function SchoolPage() {
             />
           </div>
           <div>
-            <div className="eyebrow">Meet your driver</div>
-            <h2 className="h-section mt-3 max-w-2xl">Route 1 is driven by Phil, personally.</h2>
+            <div className="eyebrow">Meet the founder</div>
+            <h2 className="h-section mt-3 max-w-2xl">Meet Phil Tassy.</h2>
             <p className="mt-4 max-w-2xl text-base ink-soft leading-relaxed">
               Phil Tassy is the founder of Tassy Transportation, a U.S. Army veteran, and a Charlotte
               Catholic dad — his son Frank graduated from Catholic.
@@ -331,27 +366,27 @@ export default function SchoolPage() {
         </div>
       </section>
 
-      {/* DISTRICT WORK — operating today, and a different product from the family routes */}
+      {/* DISTRICT WORK — the founder's EverDriven affiliation and past district
+          routes; a different product from the family routes */}
       <article>
         <section className="bg-cream">
           <div className="container-x py-14 lg:py-16">
             <div className="h-1 w-12 bg-gold mb-5" />
             <h2 className="serif text-3xl lg:text-4xl font-semibold tracking-tight2 max-w-3xl">
-              The school routes we already run
+              School-route experience behind Scholar
             </h2>
             <div className="mt-5 max-w-3xl space-y-4 text-base leading-relaxed ink-soft">
               <p>
-                Alongside our family routes, Tassy already runs alternative student
-                transportation — the small-vehicle, high-accountability service for students an
-                IEP, McKinney-Vento status, foster placement, or out-of-zone address keeps off the
-                yellow bus. We&rsquo;ve operated these routes since 2022, today as a subcontractor
-                to EverDriven Technologies, who hold the district relationships and dispatch the work.
+                Tassy&rsquo;s founder, Phil Tassy, is an affiliated EverDriven Technologies
+                contractor. In past school years he ran alternative student transportation
+                routes for districts — the small-vehicle, high-accountability service for
+                students an IEP, McKinney-Vento status, foster placement, or out-of-zone
+                address keeps off the yellow bus.
               </p>
               <p>
-                The division of labor is clean: EverDriven manages district compliance and routing;
-                Tassy is the local vehicle and driver provider that executes every pickup and
-                drop-off safely, on time, and on protocol — four-plus years of mornings where the
-                vehicle showed up and the school day started the way it was supposed to.
+                Those routes run on protocol: the vehicle shows up, every pickup and drop-off
+                follows the plan, and the school day starts the way it is supposed to. Scholar
+                brings that same discipline to Charlotte families directly.
               </p>
               <p>
                 Coordinating routes or alternative student transport for a district? Reach our

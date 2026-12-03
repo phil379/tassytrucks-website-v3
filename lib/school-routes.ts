@@ -44,14 +44,6 @@ export const SIBLING_DISCOUNT_PERCENT = 15;
 
 export const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
 
-/**
- * The comparison line under the prices. Figures are the schools' own published
- * 2026-27 bus fees: Charlotte Country Day $1,670–$1,785; MACS / Charlotte
- * Catholic $2,146; Charlotte Latin $1,900.
- */
-export const BUS_FEE_LINE =
-  'School buses charge $1,670–$2,146 a year for group stops and 6:15 a.m. pickups. Scholar is the door-to-door alternative — a different product, priced like one.';
-
 /* ───────────────────────────────────────────────────────────────── routes */
 
 export const ROUTES = [
@@ -60,15 +52,23 @@ export const ROUTES = [
     name: 'Route 1',
     status: 'forming' as const,
     corridor: 'Park Road corridor',
-    destination: 'Charlotte Catholic High School and Holy Trinity Catholic Middle School',
+    destination: 'Charlotte Catholic High School',
+    note: 'Starting with Charlotte Catholic — the first school this route serves.',
   },
-  {
-    id: 'route-2',
-    name: 'Route 2',
-    status: 'interest' as const,
-    corridor: 'Charlotte Country Day corridor',
-    destination: 'Charlotte Country Day School',
-  },
+] as const;
+
+/**
+ * Schools where families can register interest today (Phil / Claude, 2026-12-03).
+ * Interest is not a route and promises nothing: no pairing with Route 1, no
+ * one-driver coverage, no start date. It tells us where families want a
+ * route next, and a route forms only when enough families on one corridor
+ * confirm.
+ */
+export const INTEREST_SCHOOLS = [
+  'Holy Trinity Catholic Middle School',
+  'Charlotte Country Day School',
+  'Charlotte Latin',
+  'Providence Day',
 ] as const;
 
 /* ──────────────────────────────────────────────────── the reservation form */

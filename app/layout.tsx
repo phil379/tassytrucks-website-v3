@@ -59,7 +59,7 @@ const localBusinessLd = {
   '@id': 'https://www.tassytrucks.com/#business',
   name: 'Tassy Transportation',
   description:
-    'Charlotte-based premium transportation: Tassy Care, VIP concierge, pet transport, wellness and oncology recovery rides. Service-Disabled Veteran-Owned Small Business.',
+    'Veteran-owned Charlotte transportation: Tassy Care medical rides, Tassy Recovery rides home after procedures, Tassy Concierge, and Winnie Ride pet transport.',
   url: 'https://www.tassytrucks.com',
   telephone: '+1-704-941-8508',
   email: 'book@tassytrucks.com',

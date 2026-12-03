@@ -833,10 +833,15 @@ export function surchargesFor(
   const out: Surcharge[] = [];
   // Concierge carries no separate early or late charge (Phil, 2026-10-14): the
   // airport run is the job, and a 4:40 AM trip should cost what the card says.
-  // Recovery is exempt too (Phil, 2026-12-03): a surgery day starts before
-  // 6 AM, so the early charge would land on that line's most ordinary trip.
-  // Weekend and holiday charges still apply to Recovery; only this one is waived.
-  if (serviceLine !== 'concierge' && serviceLine !== 'recovery' && (hour < DAY_STARTS_HOUR || hour >= DAY_ENDS_HOUR)) {
+  // Recovery's waiver is early-side only (Phil, 2026-12-03): a surgery day
+  // starts before 6 AM, so the before-6 AM charge is never charged on
+  // Recovery. The evening charge is unchanged — a Recovery pickup at or
+  // after 8 PM still carries it, like every line except Concierge. Weekend
+  // and holiday charges still apply to Recovery.
+  const beforeDayStarts = hour < DAY_STARTS_HOUR;
+  const afterDayEnds = hour >= DAY_ENDS_HOUR;
+  const recoveryEarlyWaived = serviceLine === 'recovery' && beforeDayStarts;
+  if (serviceLine !== 'concierge' && !recoveryEarlyWaived && (beforeDayStarts || afterDayEnds)) {
     out.push({ label: 'After hours', cents: SURCHARGES.afterHours });
   }
   // A listed holiday replaces the weekend charge; it is never charged on top.

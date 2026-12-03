@@ -481,9 +481,9 @@ test.describe('holiday charge', () => {
     expect(labels('2026-10-10T13:00', 'concierge')).toEqual(['Weekend']);
     expect(labels('2026-11-26T13:00', 'concierge')).toEqual(['Holiday']);
   });
-  test('Recovery carries no early or late charge either (Phil, 2026-12-03), and still carries weekends and holidays', () => {
+  test('Recovery carries no early charge (waived early-side only, Phil, 2026-12-03), but still carries the late charge, weekends and holidays', () => {
     expect(labels('2026-10-07T05:00', 'recovery')).toEqual([]);
-    expect(labels('2026-10-07T22:00', 'recovery')).toEqual([]);
+    expect(labels('2026-10-07T22:00', 'recovery')).toEqual(['After hours']);
     expect(labels('2026-10-10T13:00', 'recovery')).toEqual(['Weekend']);
     expect(labels('2026-11-26T13:00', 'recovery')).toEqual(['Holiday']);
   });
@@ -775,14 +775,12 @@ test.describe('Tassy Escort', () => {
   });
 
   test('it stacks with a surcharge rather than replacing it', () => {
-    const weekend = asEstimate(
-      estimateTrip({ ...RECOVERY_TRIP, requestedAt: SATURDAY_MIDDAY, escort: true }),
+    const night = asEstimate(
+      estimateTrip({ ...RECOVERY_TRIP, requestedAt: WEEKDAY_NIGHT, escort: true }),
     );
     const plain = asEstimate(estimateTrip(RECOVERY_TRIP));
-    // $45 escort + $20 weekend, both charged once. The stacking example is the
-    // weekend charge: Recovery no longer takes the after-hours charge at all
-    // (Phil, 2026-12-03), so a night trip cannot show the stack any more.
-    expect(weekend.lowCents - plain.lowCents).toBe(4500 + 2000);
+    // $45 escort + $25 after hours, both charged once.
+    expect(night.lowCents - plain.lowCents).toBe(4500 + 2500);
   });
 
   test('no other service line can be charged for one', () => {

@@ -14,7 +14,7 @@ import { fillWhen } from '../support/when';
 const SERVICES = ['care', 'recovery', 'concierge', 'winnie', 'scholar'] as const;
 
 const MEDICAL_WARNING = 'Please do not include medical details, diagnoses, or procedure names.';
-const CONFIRMATION = 'A dispatcher usually confirms your driver and your price within 2 hours during business hours.';
+const CONFIRMATION = 'The price is agreed before we move, and dispatch assigns your driver within 2 hours during business hours.';
 const WAIT_COPY = '20 minutes of on-site wait included';
 
 const SUPABASE_URL = process.env.SUPABASE_URL;

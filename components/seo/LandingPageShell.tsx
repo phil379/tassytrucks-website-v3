@@ -52,7 +52,7 @@ export default function LandingPageShell({
   const sage = accent === 'sage';
   const trustItems = [
     ...TRUST_BASE,
-    ...(trustExtras ?? ['Charlotte-based', 'Usual confirmation, in business hours']),
+    ...(trustExtras ?? ['Charlotte-based', 'Driver assigned, in business hours']),
   ];
 
   const serviceLd = {
@@ -260,8 +260,17 @@ export default function LandingPageShell({
             Ready when you are.
           </h2>
           <p className="mt-3 ink-mute max-w-xl mx-auto">
-            Request a ride in about two minutes, or call our Charlotte dispatch line.{' '}
-            {CONFIRMATION_PROMISE}
+            {sage ? (
+              <>
+                Joining the list takes about two minutes, or call (704) 941-8508 — we
+                will contact you when Winnie Ride opens.
+              </>
+            ) : (
+              <>
+                Request a ride in about two minutes, or call our Charlotte dispatch line.{' '}
+                {CONFIRMATION_PROMISE}
+              </>
+            )}
           </p>
           <div className="mt-8 flex gap-3 flex-wrap justify-center">
             <a

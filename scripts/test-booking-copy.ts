@@ -96,7 +96,7 @@ t('pay at booking (Phil, 2026-11-20): the firm-price lines carry their own sente
   );
   assert.equal(
     COPY.confirmationPayAtBooking,
-    'A dispatcher usually confirms your driver and your price within 2 hours during business hours. You see the price before you pay, and you pay it when you book. If anything about the trip changes, you hear the new price from us first.',
+    'The price is agreed before we move, and dispatch assigns your driver within 2 hours during business hours. You see the price before you pay, and you pay it when you book. If anything about the trip changes, you hear the new price from us first.',
   );
 });
 

@@ -22,7 +22,7 @@ export default function NemtRidesPage() {
       eyebrow="NEMT · Charlotte, North Carolina"
       h1="NEMT in Charlotte, NC — Medical Rides You Can Set Your Watch By"
       heroSubtitle="Non-emergency medical transportation for Charlotte patients and the families who coordinate their care — bookable tonight, on the road tomorrow."
-      quickAnswer="NEMT (non-emergency medical transportation) gets you to medical appointments when you can't drive yourself — dialysis, follow-ups, infusions, therapy. Tassy Transportation provides ambulatory NEMT, and books wheelchair-accessible NEMT in partner-network vehicles, across Charlotte and Mecklenburg County, with phone dispatch at (704) 941-8508. A dispatcher usually confirms your driver and your price within 2 hours during business hours."
+      quickAnswer="NEMT (non-emergency medical transportation) gets you to medical appointments when you can't drive yourself — dialysis, follow-ups, infusions, therapy. Tassy Transportation provides ambulatory NEMT, and books wheelchair-accessible NEMT in partner-network vehicles, across Charlotte and Mecklenburg County, with phone dispatch at (704) 941-8508. The price is agreed before we move, and dispatch assigns your driver within 2 hours during business hours."
       ctaText="Request a medical ride"
       ctaHref={CTA_HREF}
       schemaServiceType="Non-Emergency Medical Transportation"
@@ -110,7 +110,7 @@ export default function NemtRidesPage() {
             <>
               <p>
                 Request a ride through our two-minute form, or call (704) 941-8508.
-                A dispatcher usually confirms your driver and your price within 2 hours during business hours. Tell us the
+                The price is agreed before we move, and dispatch assigns your driver within 2 hours during business hours. Tell us the
                 pickup address, the appointment time, and any mobility needs. We
                 schedule the pickup so you arrive early, not breathless. For
                 recurring trips like dialysis, we set the whole series at once so

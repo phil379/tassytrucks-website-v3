@@ -22,11 +22,11 @@ export default function VeteranTransportPage() {
       eyebrow="Veteran Transport · Charlotte, North Carolina"
       h1="Veteran Medical Transport in Charlotte — Driven by a Veteran-Owned Company"
       heroSubtitle="Scheduled rides to VA and community care appointments across the Charlotte area, from a Service-Disabled Veteran-Owned Small Business that treats every rider like one of our own."
-      quickAnswer="Tassy Transportation provides veteran medical transport across Charlotte and Mecklenburg County — scheduled, door-to-door rides to VA appointments and VA-authorized community care visits. We are a Service-Disabled Veteran-Owned Small Business (SDVOSB), so the company driving you is veteran-owned itself. Call (704) 941-8508. A dispatcher usually confirms your driver and your price within 2 hours during business hours."
+      quickAnswer="Tassy Transportation provides veteran medical transport across Charlotte and Mecklenburg County — scheduled, door-to-door rides to VA appointments and VA-authorized community care visits. We are a Service-Disabled Veteran-Owned Small Business (SDVOSB), so the company driving you is veteran-owned itself. Call (704) 941-8508. The price is agreed before we move, and dispatch assigns your driver within 2 hours during business hours."
       ctaText="Request veteran transport"
       ctaHref={CTA_HREF}
       schemaServiceType="Veteran Medical Transportation"
-      trustExtras={['Veteran-owned', 'Charlotte-based', 'Usual confirmation, in business hours']}
+      trustExtras={['Veteran-owned', 'Charlotte-based', 'Driver assigned, in business hours']}
       sections={[
         {
           h2: 'A veteran-owned company driving veterans',
@@ -138,7 +138,7 @@ export default function VeteranTransportPage() {
                 program coordinators who need a transport partner that confirms
                 trips in advance, communicates by phone and email, and reports
                 honestly when something changes. Our dispatch line is (704)
-                941-8508. A dispatcher usually confirms your driver and your price within 2 hours during business hours.
+                941-8508. The price is agreed before we move, and dispatch assigns your driver within 2 hours during business hours.
               </p>
               <p>
                 We support standing schedules, multi-stop days, and

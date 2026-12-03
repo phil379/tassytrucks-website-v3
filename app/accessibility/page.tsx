@@ -47,7 +47,7 @@ export default function AccessibilityPage() {
               <a href="tel:+17049418508" className="underline underline-offset-2">(704) 941-8508</a>{' '}
               or email{' '}
               <a href="mailto:book@tassytrucks.com" className="underline underline-offset-2">book@tassytrucks.com</a>.
-              We will complete your booking for you. A dispatcher usually confirms your driver and your price within 2 hours during business hours.
+              We will complete your booking for you. The price is agreed before we move, and dispatch assigns your driver within 2 hours during business hours.
             </p>
           </div>
         </div>

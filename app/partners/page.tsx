@@ -23,7 +23,7 @@ export default function PartnersPage() {
       eyebrow="For Facilities · B2B Partnerships"
       h1="Partner with Tassy Transportation — Charlotte's SDVOSB Medical Transport"
       heroSubtitle="A contracted transport partner for discharge planners and facility coordinators who are tired of chasing no-show rides — with one dispatch line, one portal, and one invoice."
-      quickAnswer="Tassy Transportation partners with Charlotte-area hospitals, dialysis centers, and assisted-living facilities to provide reliable non-emergency medical transport (NEMT) and concierge transport. We are SDVOSB certified. A dispatcher usually confirms your driver and your price within 2 hours during business hours."
+      quickAnswer="Tassy Transportation partners with Charlotte-area hospitals, dialysis centers, and assisted-living facilities to provide reliable non-emergency medical transport (NEMT) and concierge transport. We are SDVOSB certified. The price is agreed before we move, and dispatch assigns your driver within 2 hours during business hours."
       ctaText="Set up your facility account"
       ctaHref={CTA_HREF}
       secondaryCta={{
@@ -89,7 +89,7 @@ export default function PartnersPage() {
                 vendors usually fall down. Our dispatch line, (704) 941-8508, is
                 where your coordinator talks to someone who can actually change
                 the schedule when a discharge moves up or a treatment runs long.
-                A dispatcher usually confirms your driver and your price within 2 hours during business hours. Our drivers are trained on patient
+                The price is agreed before we move, and dispatch assigns your driver within 2 hours during business hours. Our drivers are trained on patient
                 handling: door-to-door assistance is the standard, not curb
                 drop-offs, and {wavPartnersClause()}.
               </p>

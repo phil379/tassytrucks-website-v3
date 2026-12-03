@@ -111,9 +111,10 @@ export default function CalmPetTransportPage() {
                 needs an extra moment to find footing.
               </p>
               <p>
-                For families managing a senior pet&rsquo;s medical care — recheck
-                visits and lab work are exactly the trips calm transport is being
-                built for. Recovery after a procedure is the exception, and it is a
+                For families keeping a healthy senior pet on schedule — routine
+                wellness exams and preventive visits are exactly the trips calm
+                transport is being built for. Recovery after a procedure is the
+                exception, and it is a
                 hard one: Winnie Ride will not carry a pet home from surgery: we
                 have no sedated-pet handling protocol, and the pet-care coverage
                 planned for Winnie's opening excludes sickness and illness. Our{' '}

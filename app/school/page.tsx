@@ -17,7 +17,7 @@ import {
 export const metadata: Metadata = {
   title: { absolute: 'Tassy Scholar — school routes now forming' },
   description:
-    'Tassy Scholar: daily school transport, door to door, same driver every day. First route forming on the Park Road corridor, starting with Charlotte Catholic.',
+    'Tassy Scholar: daily school transport, door to door, same driver every day. First route now forming — reserve a seat, no charge until your route opens.',
   alternates: { canonical: '/school' },
   openGraph: { type: 'website', url: '/school', images: ['/og-image/school'] },
 };

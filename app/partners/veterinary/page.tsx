@@ -46,17 +46,18 @@ export default function VeterinaryPartnersPage() {
                 (SDVOSB). The program is being built for
                 the full range of veterinary practices in the Charlotte
                 area: general practices managing wellness visits and dental
-                schedules, specialty hospitals in oncology, cardiology, and
-                ophthalmology whose patients come back week after week, and
-                emergency and overnight animal hospitals whose patients face the
-                same ride problem at harder hours.
+                schedules, and the daycare, grooming and boarding operations
+                whose healthy clients keep standing appointments week after
+                week.
               </p>
               <p>
-                We also support low-cost spay/neuter clinics, where the
-                transportation gap is often the difference between a scheduled
-                surgery and a no-show. When a client has the will to get their
-                pet cared for but no safe way to make the drive, that is exactly
-                the trip Winnie Ride is being built for. When the service opens, our drivers will handle the door-to-door
+                We also support the practices and clinics whose healthy
+                patients come in for routine care — vaccinations, wellness
+                exams, grooming and boarding stays — where the transportation
+                gap is often the difference between a kept appointment and a
+                no-show. When a client has the will to get their pet cared for
+                but no safe way to make the drive, that is exactly the trip
+                Winnie Ride is being built for. When the service opens, our drivers will handle the door-to-door
                 logistics so your team can focus on the patient in front of
                 them.
               </p>
@@ -113,11 +114,11 @@ export default function VeterinaryPartnersPage() {
               <p>
                 When Winnie Ride opens, your clients will book through our online wizard or by
                 calling (704) 941-8508. For
-                chronic patients on recurring schedules — the oncology patient
-                with weekly rechecks, the cardiology patient with monthly
-                monitoring — recurring transport will be set up once so the owner
-                never has to re-book, and your patient never misses a visit
-                because a ride fell through.
+                healthy patients on recurring schedules — the healthy senior
+                with regular wellness visits, the grooming regular with a
+                standing weekly appointment — recurring transport will be set
+                up once so the owner never has to re-book, and your patient
+                never misses a visit because a ride fell through.
               </p>
               <p>
                 One boundary we state plainly: Winnie Ride will not carry
@@ -165,11 +166,11 @@ export default function VeterinaryPartnersPage() {
                 understand your clinic&rsquo;s pickup and drop-off procedures.
               </p>
               <p>
-                For practices that want to go further — coordinated transport
-                for surgical days, standing arrangements with a specialty
-                service — our facility portal will support weekly invoicing on 7-day terms so your
-                clinic can book on behalf of clients without handling payment at
-                the front desk. The broader program is described on our{' '}
+                For practices that want to go further — standing arrangements
+                for recurring wellness, grooming and daycare runs — ask us
+                about a partner account. Clients always book and pay for their
+                own rides; your role stays referral-only. The broader program
+                is described on our{' '}
                 <Link href="/partners" className={inlineLink}>
                   facility partnerships page
                 </Link>
@@ -191,7 +192,7 @@ export default function VeterinaryPartnersPage() {
               </p>
               <p>
                 Their drivers are generalists who happen to allow pets. A
-                veterinary patient — anxious, senior, or immunocompromised — is
+                veterinary patient — anxious or senior — is
                 not the same cargo as a commuter&rsquo;s backpack. And because we are a
                 direct transportation company, not a marketplace, there is no
                 marketplace markup between your client and the ride — and no
@@ -199,8 +200,8 @@ export default function VeterinaryPartnersPage() {
               </p>
               <p>
                 None of this is a knock on rideshare for what it does well. It
-                is simply a different product. When the patient is sedated,
-                anxious, immunocompromised, or precious to someone — which is to
+                is simply a different product. When the patient is anxious,
+                senior, or precious to someone — which is to
                 say, when it is a veterinary patient — the service-level
                 differences matter. The full story of who we are lives on the{' '}
                 <Link href="/winnie" className={inlineLink}>

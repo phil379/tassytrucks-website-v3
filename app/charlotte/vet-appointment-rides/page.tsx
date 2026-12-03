@@ -43,12 +43,13 @@ export default function VetAppointmentRidesPage() {
                 your job. When the only open slot is Tuesday at 3 p.m., you are
                 left choosing between burning a half day of PTO, pushing the
                 appointment another two weeks, or asking someone for a favor they
-                can&rsquo;t really spare. Meanwhile your dog still has the limp, or
-                your cat is still due for that recheck.
+                can&rsquo;t really spare. Meanwhile your dog is still due for his
+                annual exam, or your cat is still overdue for her booster shots.
               </p>
               <p>
-                And rescheduling has a cost beyond the calendar. A skipped recheck
-                becomes a worse limp. An overdue vaccine becomes a boarding
+                And rescheduling has a cost beyond the calendar. A skipped checkup
+                becomes a problem found late instead of early. An overdue vaccine
+                becomes a boarding
                 facility turning your dog away the week you travel. Getting your
                 pet seen on time is not a luxury — it is the cheapest version of
                 the problem.

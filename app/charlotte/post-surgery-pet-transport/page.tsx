@@ -4,16 +4,18 @@ import LandingPageShell from '@/components/seo/LandingPageShell';
 import PawIcon from '@/components/seo/PawIcon';
 
 export const metadata: Metadata = {
-  title: 'Post-Surgery Pet Transport Charlotte — Dog Pickup',
+  title: 'Post-Surgery Pet Transport Charlotte — Winnie Ride',
   description:
-    'Post-surgery pet transport in Charlotte NC. Safe rides home after your dog or cat’s spay, neuter, or dental. Book online or call (704) 941-8508.',
+    'Post-surgery pet pickup in Charlotte NC — the honest answer from Winnie Ride: we will not carry sedated or post-surgery pets. Join the list for the trips we will run. Call (704) 941-8508.',
   alternates: { canonical: '/charlotte/post-surgery-pet-transport' },
   openGraph: { type: 'website', url: '/charlotte/post-surgery-pet-transport', images: ['/og-image/post-surgery-pet-transport'] },
 };
 
-// Winnie Ride is join-list only until its first driver is in place (Phil,
-// 2026-11-18 — phased launch): the CTA goes to the list on /winnie,
-// not to the booking form.
+// Winnie Ride is join-list only until its insurance is in force and its
+// first driver is in place: the CTA goes to the list on /winnie, not to
+// the booking form. And post-surgery pets are not a trip Winnie will sell
+// at all — the pet policy excludes sickness and illness, and there is no
+// sedated-pet handling protocol. This page says so, plainly (Dec 3, 2026).
 const CTA_HREF = '/winnie#join-list';
 
 const linkCls = 'underline decoration-[#7C9A5C] underline-offset-2';
@@ -27,9 +29,9 @@ export default function PostSurgeryPetTransportPage() {
       heroIcon={<PawIcon />}
       accent="sage"
       trustExtras={['Current rabies vaccination required', 'Charlotte-based']}
-      h1="Post-Surgery Pet Transport in Charlotte — Safe Rides Home After Your Dog or Cat's Procedure"
-      heroSubtitle="A driver picks your pet up from the vet, follows the discharge instructions, and brings them straight to your door — so nobody has to drive with one eye on the back seat."
-      quickAnswer="Winnie Ride by Tassy Transportation provides post-surgery pet pickup across Charlotte and Mecklenburg County. Every pet rides secured in a carrier in a climate-controlled vehicle. Call (704) 941-8508 or book online. A dispatcher usually confirms your driver and your price within 2 hours during business hours."
+      h1="Post-Surgery Pet Transport in Charlotte — The Honest Answer First"
+      heroSubtitle="Winnie Ride is not open yet — and when it opens, it will not carry sedated or post-surgery pets. Here is why, what to ask your clinic instead, and the trips the list is forming for."
+      quickAnswer="Winnie Ride by Tassy Transportation is join-list only today: it opens when its insurance is in force and its first driver is in place. One limit will not change when it opens — Winnie Ride will not carry a pet home from surgery. Our pet policy excludes sickness and illness, and we have no sedated-pet handling protocol, so a post-op pickup is not a trip we will sell. Join the list for the healthy-pet trips we are forming — routine vet visits, grooming, boarding and daycare runs — or call (704) 941-8508."
       ctaText="Join the Winnie list"
       ctaHref={CTA_HREF}
       schemaServiceType="Pet Transportation"
@@ -47,12 +49,16 @@ export default function PostSurgeryPetTransportPage() {
                 that&rsquo;s not a safe setup for you or for her.
               </p>
               <p>
-                Winnie Ride is the pet-transport division of Tassy Transportation, a
-                Charlotte-based, Service-Disabled Veteran-Owned Small Business
-                (SDVOSB). We handle
-                the drive so your only job is meeting your pet at the door. We
-                cover all of Charlotte and Mecklenburg County. For everyday trips that aren&rsquo;t
-                post-op, see our main{' '}
+                It is exactly the trip people ask Winnie Ride about — and the
+                honest answer is that we will not take it. Winnie Ride is the
+                pet-transport division of Tassy Transportation, a Charlotte-based,
+                Service-Disabled Veteran-Owned Small Business (SDVOSB). Our pet
+                coverage excludes sickness and illness, and carrying a pet who is
+                still working off anesthesia takes a handling protocol we have
+                not built. So this page will not sell you a post-op ride. What it
+                can do is say so plainly — and point you to the trips Winnie Ride
+                is forming for instead: everyday rides for healthy pets, on our
+                main{' '}
                 <Link href="/charlotte/pet-transport" className={linkCls}>
                   Charlotte pet transport page
                 </Link>
@@ -62,28 +68,30 @@ export default function PostSurgeryPetTransportPage() {
           ),
         },
         {
-          h2: 'How our drivers handle sedated pets',
+          h2: 'Why Winnie Ride won’t carry a post-surgery pet',
           body: (
             <>
               <p>
-                Post-procedure rides follow a stricter protocol than a routine
-                trip. A secured carrier is required — a sedated dog or cat should
-                never ride loose. Before the wheels
-                move, the driver reviews your vet&rsquo;s discharge instructions
-                and follows them exactly: how your pet should be positioned, what
-                to avoid, and anything the clinic flagged for the trip home.
+                Two reasons, and neither is a launch detail that changes later.
+                First, the insurance: Winnie Ride&rsquo;s pet coverage excludes
+                sickness and illness, and a pet coming home from a procedure is
+                exactly that category. Second, the handling: a sedated dog or cat
+                needs positioning, monitoring, and a plan for the things
+                anesthesia can do on a car ride — and we have not built that
+                protocol or trained anyone on it. A company that takes the trip
+                anyway is asking you to carry the risk. We would rather lose the
+                booking than do that.
               </p>
               <p>
-                The vehicle is climate-controlled the entire trip, which matters
-                for a pet whose body is still working off anesthesia. And as with
-                every Winnie Ride trip, current rabies vaccination is required
-                (plus DAPP for dogs, FVRCP for cats), and the pet&rsquo;s owner
-                confirms rabies status when booking. If your pet is healthy but simply
-                anxious in cars, our{' '}
+                So ask your clinic what they recommend for the ride home — clinics
+                manage discharge timing every day, and many will time a release so
+                a family member or a second adult can be the one driving, or hold
+                the pet a little longer until someone can. If your pet is healthy
+                but simply anxious in cars, our{' '}
                 <Link href="/charlotte/calm-pet-transport" className={linkCls}>
                   calm pet transport page
                 </Link>{' '}
-                covers how we handle nervous riders.
+                covers the gentler trips Winnie Ride is forming for.
               </p>
             </>
           ),
@@ -115,36 +123,35 @@ export default function PostSurgeryPetTransportPage() {
                 >
                   pet owner resources at avma.org
                 </a>
-                . We also provide compassionate end-of-life transport — please
-                call (704) 941-8508 to discuss.
+                .
               </p>
             </>
           ),
         },
         {
-          h2: 'What to expect on the ride — and booking around discharge times',
+          h2: 'The trips Winnie Ride is forming instead',
           body: (
             <>
               <p>
-                The route runs direct to your
-                door: no pooled stops, no other pets, no detours. Winnie Ride is a
-                direct relationship with one Charlotte company, not a marketplace
-                handing your sedated pet to whoever accepts the job.
+                Winnie Ride is being built as a direct relationship with one
+                Charlotte company, not a marketplace handing your pet to whoever
+                accepts the job: door-to-door runs for healthy pets, direct to
+                the destination with no pooled stops and no other pets. The trips
+                on the list are the everyday ones — routine vet checkups,
+                grooming appointments, boarding drop-offs and pickups, and
+                daycare runs across Charlotte and Mecklenburg County.
               </p>
               <p>
-                Discharge times move — clinics run long, and a vet may want one
-                more hour of observation. That&rsquo;s fine. Request the pickup
-                window once you have a rough discharge estimate, and call dispatch
-                at (704) 941-8508 if the clinic shifts it. A dispatcher usually confirms your
-                driver and your price within 2 hours during business hours.
-                Routine rides need a 4-hour minimum lead time, so the moment the
-                clinic gives you a window is the moment to request the ride. If your pet has
-                regular checkups ahead, our{' '}
+                Joining the list is not a booking: it does not charge you, reserve
+                a ride, or promise a start date. It is how we learn how many pets
+                are waiting, and how we reach you first when the service opens.
+                If your pet has regular checkups ahead, our{' '}
                 <Link href="/charlotte/vet-appointment-rides" className={linkCls}>
                   vet appointment rides
                 </Link>{' '}
-                handle the round trip — and clinics that want a standing transport
-                partner can start at our{' '}
+                page covers the routine round trip Winnie is forming for — and
+                clinics that want to talk about a standing transport partnership
+                can start at our{' '}
                 <Link href="/partners/veterinary" className={linkCls}>
                   veterinary partnership page
                 </Link>
@@ -157,23 +164,23 @@ export default function PostSurgeryPetTransportPage() {
       faqs={[
         {
           q: 'Can you pick up my dog from the vet after surgery if I am at work?',
-          a: 'Yes. With your authorization, our driver coordinates directly with the clinic, secures your dog in a carrier, and brings them straight to your door. You arrange the handoff at home or authorize a trusted adult to receive them.',
+          a: 'No — and we would rather lose the trip than pretend otherwise. Winnie Ride will not carry sedated or post-surgery pets: our pet coverage excludes sickness and illness, and we have no handling protocol for a pet coming out of anesthesia. Ask your clinic what they recommend for the ride home.',
         },
         {
-          q: 'Does my pet have to be in a carrier after sedation?',
-          a: 'Yes — a secured carrier is required for every post-op trip. A sedated pet riding loose is unsafe for the pet and the driver. If you do not own a carrier, tell dispatch when you book and we will work out the safest option before the ride.',
+          q: 'Will that change once Winnie Ride opens?',
+          a: 'No. The exclusion is in the policy itself, not a launch limit. When Winnie opens it will carry healthy pets on everyday trips — vet checkups, grooming, boarding, daycare — and post-surgery pickups will still not be on the list.',
         },
         {
-          q: 'What vaccine records do you need before a post-surgery ride?',
-          a: 'Current rabies vaccination required (plus DAPP for dogs, FVRCP for cats). The pet\'s owner confirms rabies status when booking. Your vet clinic usually has these on file and can share them at discharge, which makes post-op pickups simple.',
+          q: 'What will my pet need to ride with Winnie when it opens?',
+          a: 'Current rabies vaccination (plus DAPP for dogs, FVRCP for cats). The pet\'s owner will confirm rabies status when booking opens.',
         },
         {
-          q: 'How soon can you get to the clinic once my pet is discharged?',
-          a: 'Routine rides need a 4-hour minimum lead time, so book as soon as the clinic gives you a discharge estimate. If the time shifts, call (704) 941-8508 and dispatch will adjust the pickup window.',
+          q: 'How do I join the Winnie list?',
+          a: 'Join at /winnie or call (704) 941-8508. Joining is not a booking — it does not charge you or promise a start date. We will contact you when Winnie Ride opens.',
         },
         {
-          q: 'What areas around Charlotte do you cover for post-op pet pickup?',
-          a: 'All of Charlotte and Mecklenburg County. If your clinic or home is just outside that range, call us — we quote longer trips case by case.',
+          q: 'What areas will Winnie Ride cover when it opens?',
+          a: 'All of Charlotte and Mecklenburg County.',
         },
       ]}
       relatedLinks={[

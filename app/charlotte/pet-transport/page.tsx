@@ -8,7 +8,7 @@ import WinniePortrait from '@/components/seo/WinniePortrait';
 export const metadata: Metadata = {
   title: 'Pet Transport in Charlotte NC — Winnie Ride',
   description:
-    'Pet transport in Charlotte NC to the vet, groomer, and boarding. Current rabies vaccination required. Veteran-owned. Book online or call (704) 941-8508.',
+    'Pet transport in Charlotte NC to the vet, groomer, and boarding. Winnie Ride is forming now — join the list. Current rabies vaccination required. Veteran-owned. Call (704) 941-8508.',
   alternates: { canonical: '/charlotte/pet-transport' },
   openGraph: { type: 'website', url: '/charlotte/pet-transport', images: ['/og-image/pet-transport'] },
 };
@@ -40,8 +40,8 @@ export default function PetTransportPage() {
         />
       }
       h1="Pet Transport in Charlotte, NC — Rides Your Dog or Cat Actually Deserves"
-      heroSubtitle="Winnie Ride is door-to-door pet transport for Charlotte families — to the vet, the groomer, or boarding — run by a local company you can call, not an app you hope shows up."
-      quickAnswer="Winnie Ride is the pet transport service of Tassy Transportation, a veteran-owned Charlotte company. We move your dog or cat door-to-door in climate-controlled vehicles. Current rabies vaccination required (plus DAPP for dogs, FVRCP for cats). The pet's owner confirms rabies status when booking. Book online or call (704) 941-8508. A dispatcher usually confirms your driver and your price within 2 hours during business hours."
+      heroSubtitle="Winnie Ride is the door-to-door pet transport Charlotte families are joining the list for — to the vet, the groomer, or boarding — run by a local company you can call, not an app you hope shows up. It opens when its insurance is in force and its first driver is in place."
+      quickAnswer="Winnie Ride is the pet transport service being built by Tassy Transportation, a veteran-owned Charlotte company. It is join-list only today: when it opens, dogs and cats will ride door-to-door in climate-controlled vehicles across Charlotte and Mecklenburg County. Current rabies vaccination required (plus DAPP for dogs, FVRCP for cats). Join the list or call (704) 941-8508."
       ctaText="Join the Winnie list"
       ctaHref={CTA_HREF}
       schemaServiceType="Pet Transportation"
@@ -60,24 +60,24 @@ export default function PetTransportPage() {
                 door to the destination and back.
               </p>
               <p>
-                Who books it? Charlotte pet parents who work during clinic hours.
+                Who joins the list? Charlotte pet parents who work during clinic hours.
                 Families heading out of town at dawn with a dog who still needs to
                 get to boarding. Households where the only car leaves at 7 a.m.
                 Seniors who no longer drive but whose cat still has a standing
                 appointment. If you have ever rearranged an entire workday around
-                a twenty-minute vet visit, this service was built for you.
+                a twenty-minute vet visit, this service is being built for you.
               </p>
               <p>
                 Winnie Ride is operated by Tassy Transportation, a Charlotte-based,
                 Service-Disabled Veteran-Owned Small Business (SDVOSB). We are a real transportation
                 company — the same standards we hold for
-                medical transport apply to the seat your pet rides in.
+                medical transport will apply to the seat your pet rides in.
               </p>
               <p>
                 That matters because most &ldquo;pet taxi&rdquo; options in
                 Charlotte are marketplaces: an app matches you with a stranger, and
-                nobody owns the outcome. With Winnie Ride, the company that takes
-                your booking is the company that drives your pet. Direct
+                nobody owns the outcome. With Winnie Ride, the company you join
+                with is the company that will drive your pet. Direct
                 relationship, direct accountability.
               </p>
             </>
@@ -113,8 +113,8 @@ export default function PetTransportPage() {
               <p>
                 So when we built a pet transport service, there was never a
                 question about what to call it. This is her legacy. Every pet
-                who rides with us is somebody&rsquo;s Winnie — the one who shows
-                up for them every day. We drive them like it.
+                who will ride with us is somebody&rsquo;s Winnie — the one who shows
+                up for them every day. We will drive them like it.
               </p>
             </>
           ),
@@ -124,7 +124,7 @@ export default function PetTransportPage() {
           body: (
             <>
               <p>
-                Every Winnie Ride trip — every single one — includes the same
+                Every Winnie Ride trip — every single one — will include the same
                 non-negotiables:
               </p>
               <p>
@@ -136,12 +136,12 @@ export default function PetTransportPage() {
                 >
                   American Veterinary Medical Association
                 </a>
-                . The pet&rsquo;s owner confirms rabies status when booking. It
+                . The pet&rsquo;s owner will confirm rabies status when booking. It
                 protects your pet, every other pet in our vehicles, and our
                 drivers.
               </p>
               <p>
-                <strong>Climate-controlled vehicles.</strong> Every vehicle is
+                <strong>Climate-controlled vehicles.</strong> Every vehicle will be
                 climate-controlled — Charlotte summers are not a place for
                 guesswork.
               </p>
@@ -154,8 +154,8 @@ export default function PetTransportPage() {
             <>
               <p>
                 Think of this page as the front door. Depending on the trip your
-                pet needs, we have a dedicated service — and a dedicated page that
-                explains exactly how it works:
+                pet needs, we are building a dedicated service — and a dedicated page that
+                explains exactly how it will work:
               </p>
               <p>
                 <strong>Vet appointments.</strong> You are at work, the clinic
@@ -163,17 +163,17 @@ export default function PetTransportPage() {
                 <Link href="/charlotte/vet-appointment-rides" className={linkCls}>
                   rides to the vet
                 </Link>{' '}
-                handle pickup, drop-off, clinic coordination, and the trip home —
+                will handle pickup, drop-off, clinic coordination, and the trip home —
                 without you burning PTO.
               </p>
               <p>
                 <strong>After surgery.</strong> A pet coming out of anesthesia
-                needs a quiet, careful ride home. That is exactly
-                what our{' '}
+                needs a quiet, careful ride home — and that is a trip Winnie Ride
+                will not take. Our{' '}
                 <Link href="/charlotte/post-surgery-pet-transport" className={linkCls}>
                   post-surgery pet transport
                 </Link>{' '}
-                is built for.
+                page explains why, honestly.
               </p>
               <p>
                 <strong>Boarding and daycare.</strong> Heading to the airport at 6
@@ -181,7 +181,7 @@ export default function PetTransportPage() {
                 <Link href="/charlotte/pet-boarding-transport" className={linkCls}>
                   pet boarding transport
                 </Link>{' '}
-                gets your dog or cat checked in — and picked up when you land.
+                will get your dog or cat checked in — and picked up when you land.
               </p>
               <p>
                 <strong>Anxious riders.</strong> Some pets shake the moment the
@@ -189,14 +189,14 @@ export default function PetTransportPage() {
                 <Link href="/charlotte/calm-pet-transport" className={linkCls}>
                   calm pet transport
                 </Link>{' '}
-                approach slows everything down for pets who need a gentler trip.
+                approach is built to slow everything down for pets who need a gentler trip.
               </p>
               <p>
                 <strong>Grooming day.</strong> With{' '}
                 <Link href="/charlotte/dog-grooming-pickup" className={linkCls}>
                   dog grooming pickup
                 </Link>
-                , your dog goes out scruffy and comes home fresh while you get on
+                , your dog will go out scruffy and come home fresh while you get on
                 with your day.
               </p>
             </>
@@ -217,30 +217,29 @@ export default function PetTransportPage() {
                 <Link href="/partners/veterinary" className={linkCls}>
                   veterinary partner program
                 </Link>{' '}
-                covers how referrals, scheduling, and coordination work for
-                practices, groomers, and boarding facilities. One conversation, and
-                your clients have a transport option you can vouch for.
+                covers how referrals, scheduling, and coordination will work for
+                practices, groomers, and boarding facilities. One conversation now, and
+                your clients will have a transport option you can vouch for when the service opens.
               </p>
             </>
           ),
         },
         {
-          h2: 'Where we drive, and how booking works',
+          h2: 'Where we will drive, and how the list works',
           body: (
             <>
               <p>
-                We are based in Charlotte and cover all of Mecklenburg County. If your vet is on one side of the county and your home is on the other, that is a normal Tuesday for us.
+                We are based in Charlotte and will cover all of Mecklenburg County. If your vet is on one side of the county and your home is on the other, that is the normal run Winnie Ride is being built for.
               </p>
               <p>
-                Requesting a ride takes about two minutes online, or call (704) 941-8508.
-                A dispatcher usually confirms your driver and your price within 2
-                hours during business hours. For routine rides we ask for a minimum of
-                four hours&rsquo; lead time, though more notice always helps us hold
-                your preferred window. Have your pet&rsquo;s vaccine records handy
-                the first time; after that, we have them on file.
+                Joining the list takes about two minutes online, or call (704) 941-8508.
+                Joining is not a booking: it does not charge you, reserve a ride, or
+                promise a start date — we will contact you when Winnie Ride opens.
+                Have your pet&rsquo;s vaccine records handy for when booking opens;
+                after that, we will keep them on file.
               </p>
               <p>
-                If your pet rides regularly — weekly grooming, recurring vet
+                If your pet will ride regularly — weekly grooming, recurring vet
                 visits, daycare — the{' '}
                 <Link href="/winnie" className={linkCls}>
                   Winnie Monthly discount
@@ -249,7 +248,7 @@ export default function PetTransportPage() {
               </p>
               <p>
                 One more thing worth saying plainly: you will never be guessing
-                who has your pet. Every Winnie Ride trip has a driver who answers
+                who has your pet. Every Winnie Ride trip will have a driver who answers
                 to our dispatch — not an algorithm — a person accountable for it,
                 and a Charlotte phone number behind it.
               </p>
@@ -259,24 +258,24 @@ export default function PetTransportPage() {
       ]}
       faqs={[
         {
-          q: 'How much notice do you need to book a pet ride in Charlotte?',
-          a: 'A minimum of four hours for routine rides. More notice makes it easier to guarantee your preferred pickup window, so book the day before when you can. Call (704) 941-8508 and dispatch will tell you honestly what is available.',
+          q: 'When does Winnie Ride start?',
+          a: 'Winnie Ride opens when its insurance is in force and its first driver is in place. Join the list and we will contact you when it opens — joining does not promise a start date. Once rides open, routine trips will need a minimum of four hours\' notice.',
         },
         {
           q: 'What vaccines does my pet need to ride?',
-          a: 'Current rabies vaccination required (plus DAPP for dogs, FVRCP for cats). The pet\'s owner confirms rabies status when booking.',
+          a: 'Current rabies vaccination required (plus DAPP for dogs, FVRCP for cats). The pet\'s owner will confirm rabies status when booking.',
         },
         {
           q: 'How do I know my pet is safe during the ride?',
-          a: 'Every vehicle is climate-controlled, and the company you book with is the company that drives your pet.',
+          a: 'Every vehicle will be climate-controlled, and the company you join with is the company that will drive your pet.',
         },
         {
           q: 'Is Winnie Ride an app or a marketplace?',
-          a: 'Neither. Winnie Ride is operated directly by Tassy Transportation, a veteran-owned Charlotte transportation company. The company you book with is the company that drives your pet — no third-party matching.',
+          a: 'Neither. Winnie Ride is operated directly by Tassy Transportation, a veteran-owned Charlotte transportation company. The company you join with is the company that will drive your pet — no third-party matching.',
         },
         {
           q: 'What areas around Charlotte do you cover?',
-          a: 'All of Charlotte and Mecklenburg County. For trips beyond that range, call us and we will quote it case by case.',
+          a: 'All of Charlotte and Mecklenburg County. When service opens, trips beyond that range will be quoted case by case — call us to talk it through.',
         },
       ]}
       relatedLinks={[

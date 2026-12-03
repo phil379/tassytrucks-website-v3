@@ -6,7 +6,7 @@ import { FACILITY_INVOICING } from '@/lib/copy';
 export const metadata: Metadata = {
   title: { absolute: 'Tassy Recovery — ride home after surgery or sedation | Charlotte' },
   description:
-    'Charlotte rides home after outpatient surgery, sedation, dental work or a hospital discharge. We meet you at the discharge desk, wait, and take you home. From $129, both directions.',
+    'Charlotte rides home after outpatient surgery, sedation, dental work or a hospital discharge. We meet you at the discharge desk, wait, and take you home. From $135, both directions.',
   alternates: { canonical: '/recover' },
   openGraph: { type: 'website', url: '/recover', images: ['/og-image/recover'] },
 };
@@ -29,11 +29,11 @@ export default function RecoverPage() {
       eyebrow="Tassy Recovery · After a procedure"
       title="They won't discharge you without someone to take you home."
       tagline="We come inside and wait."
-      description="Most surgery centers will not release a sedated patient to a taxi, a rideshare, or their own two feet. Your Tassy driver comes to the discharge desk, waits while the paperwork catches up, and takes you home — add a pharmacy stop on the way for $10. One price, agreed before we move, covering the trip there, the wait, and the trip home. From $129."
+      description="Most surgery centers will not release a sedated patient to a taxi, a rideshare, or their own two feet. Your Tassy driver comes to the discharge desk, waits while the paperwork catches up, and takes you home — add a pharmacy stop on the way for $10. One price, agreed before we move, covering the trip there, the wait, and the trip home. From $135."
       bookHref={request.recover}
       bookLabel="Book your ride home"
       altCta={{ href: 'tel:+17049418508', label: 'Call (704) 941-8508' }}
-      film={{ youtubeId: '9bq6IORwYBU', heading: 'See how Tassy Recovery works', body: 'Thirty seconds: we come inside, wait during your procedure, and take you home — one flat round-trip price.' }}
+      film={{ youtubeId: '9bq6IORwYBU', heading: 'See how Tassy Recovery works', body: 'Thirty seconds: we come inside, wait at discharge, and take you home — one flat round-trip price.' }}
       serviceArea="Uptown · SouthPark · Ballantyne · Wilkinson Blvd & West Charlotte · Charlotte Douglas Airport (CLT)"
       finePrint={<>If your driver is ever delayed, we call you before your pickup time — and if we can&rsquo;t get you there, the ride is free and the next one is on us.</>}
       serviceName="Post-Procedure Transportation"
@@ -54,7 +54,7 @@ export default function RecoverPage() {
         },
         {
           title: 'One pharmacy stop on the way home',
-          body: 'You leave with a prescription and no way to fill it. Add the stop when you book — $10, with 15 minutes of waiting included — and we stop once on the route home and wait while you do. Nobody else offers it.',
+          body: 'You leave with a prescription and no way to fill it. Add the stop when you book — $10, with 15 minutes of waiting included — and we stop once on the route home and wait while you do.',
         },
         {
           title: 'A vehicle you can actually get into',
@@ -62,7 +62,7 @@ export default function RecoverPage() {
         },
         {
           title: 'An operator trained for this trip',
-          body: 'Trained in transfer and post-procedure passenger assistance. Where your procedure calls for it, we assign an operator with a CNA, LPN or RN background. This is transportation and passenger assistance — not medical care.',
+          body: 'Trained in transfer and post-procedure passenger assistance. This is transportation and passenger assistance — not medical care.',
         },
         {
           title: 'Your family knows where you are',
@@ -72,7 +72,7 @@ export default function RecoverPage() {
       tiers={[
         {
           name: 'Up to 3 miles',
-          price: '$129',
+          price: '$135',
           cadence: 'there, the wait, and home',
           features: ['Pickup at the discharge desk', '20 minutes of wait included', 'Add a pharmacy stop for $10', 'Same driver both ways'],
           cta: { label: 'Book this', href: request.recover },

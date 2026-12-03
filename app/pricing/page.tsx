@@ -24,7 +24,7 @@ const WAIT_LINES = [
 export const metadata: Metadata = {
   title: 'Pricing — flat rates by distance in Charlotte',
   description:
-    'Charlotte medical, pet and premium transport priced by distance. Tassy Care from $49, Recovery from $129, Concierge from $89, Winnie Ride from $59. No surge.',
+    'Charlotte medical, pet and premium transport priced by distance. Tassy Care from $49, Recovery from $135, Concierge from $89, Winnie Ride from $59. No surge.',
   alternates: { canonical: '/pricing' },
   openGraph: { type: 'website', url: '/pricing', images: ['/og-image/pricing'] },
 };
@@ -106,7 +106,7 @@ export default function PricingPage() {
           <div className="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-6">
             <RateTable
               heading="Tassy Care &amp; Tassy Recovery"
-              note="Tassy Care is one way, for appointments you get yourself to and from. Tassy Recovery is the ride home after a procedure — it covers the trip there, the wait, and the trip home, and it is the service a surgery center is asking for when they say you need a responsible adult."
+              note="Tassy Care is one way, for appointments you get yourself to and from. Tassy Recovery is the ride home after a procedure — it covers the trip there, the wait, and the trip home. Ask your facility first whether they will discharge to a paid escort — some will, some require a family member, and it is better to know before the day."
               colA="Tassy Care"
               colASub="one way"
               colB="Tassy Recovery"
@@ -247,7 +247,12 @@ export default function PricingPage() {
               <h2 className="serif text-2xl font-semibold">What can change the price</h2>
               <ul className="ink-soft mt-4 space-y-2 text-sm leading-relaxed">
                 <li>
-                  Before 6am or from 8pm on: <strong className="text-cream-text">+$25</strong>
+                  Before 6am: <strong className="text-cream-text">+$25</strong>
+                  {' '}(not on Tassy Concierge — and never on Tassy Recovery: an early
+                  Recovery pickup is the flat price)
+                </li>
+                <li>
+                  From 8pm on: <strong className="text-cream-text">+$25</strong>
                   {' '}(not on Tassy Concierge)
                 </li>
                 <li>Weekends: <strong className="text-cream-text">+$20</strong></li>

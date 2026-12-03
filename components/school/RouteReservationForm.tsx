@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import {
+  GRADE_BANDS,
   MAX_RESERVATION_CHILDREN,
   RESERVATION_CONFIRMATION_BODY,
   RESERVATION_CONFIRMATION_TITLE,
@@ -35,6 +36,15 @@ export default function RouteReservationForm() {
   const [area, setArea] = useState('');
   const [childCount, setChildCount] = useState(1);
   const [direction, setDirection] = useState<'am' | 'pm' | 'round_trip'>('round_trip');
+  const [gradeBand, setGradeBand] = useState('');
+  const [earlyPickup, setEarlyPickup] = useState<'' | 'yes' | 'no'>('');
+  // Campaign attribution: the utm_source of the URL the family arrived on,
+  // read once at first render. No cookie, no storage, no third-party call —
+  // and the server cleans it to a slug before storing it (default 'website').
+  const [campaignSource] = useState(() => {
+    if (typeof window === 'undefined') return '';
+    return new URLSearchParams(window.location.search).get('utm_source') ?? '';
+  });
   const [lateRun, setLateRun] = useState<'' | 'yes' | 'no'>('');
   const [startWindow, setStartWindow] = useState('');
   const [consent, setConsent] = useState(false);
@@ -62,6 +72,11 @@ export default function RouteReservationForm() {
           area,
           child_count: childCount,
           direction,
+          grade_band: gradeBand,
+          // Afternoons-only families are never asked the 6:40 AM question.
+          early_pickup_ok:
+            direction === 'pm' || earlyPickup === '' ? undefined : earlyPickup === 'yes',
+          campaign_source: campaignSource || undefined,
           late_run: lateRun === '' ? undefined : lateRun === 'yes',
           start_window: startWindow,
           consent_contact: consent ? true : false,
@@ -169,6 +184,36 @@ export default function RouteReservationForm() {
             </select>
             {fe('direction')}
           </div>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label className={label} htmlFor="rr-grades">Children&rsquo;s grade band</label>
+            <select id="rr-grades" className={field} value={gradeBand} onChange={(e) => setGradeBand(e.target.value)}>
+              <option value="">Choose a grade band</option>
+              {GRADE_BANDS.map((b) => (
+                <option key={b.key} value={b.key}>{b.label}</option>
+              ))}
+            </select>
+            <p className="mt-1.5 text-xs text-[color:var(--ink-mute)]">
+              One choice per family — if your children are in different bands, choose the youngest.
+            </p>
+            {fe('grade_band')}
+          </div>
+          {direction !== 'pm' && (
+            <div>
+              <label className={label} htmlFor="rr-early">Is a 6:40 AM first pickup acceptable?</label>
+              <select id="rr-early" className={field} value={earlyPickup} onChange={(e) => setEarlyPickup(e.target.value as typeof earlyPickup)}>
+                <option value="">Choose</option>
+                <option value="yes">Yes</option>
+                <option value="no">No</option>
+              </select>
+              <p className="mt-1.5 text-xs text-[color:var(--ink-mute)]">
+                The earliest a morning route can reach its first home. It helps us tell whether one
+                morning run can serve your area.
+              </p>
+              {fe('early_pickup_ok')}
+            </div>
+          )}
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
           <div>

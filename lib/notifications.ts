@@ -737,6 +737,10 @@ export async function notifyOperatorRouteReservation(input: {
   area: string;
   childCount: number;
   direction: string;
+  gradeBand: string;
+  /** Null when the family needs afternoons only and was never asked. */
+  earlyPickupOk: boolean | null;
+  campaignSource: string;
   lateRun: boolean;
   startWindow: string;
 }): Promise<void> {
@@ -759,6 +763,11 @@ export async function notifyOperatorRouteReservation(input: {
     `Area:      ${input.area}`,
     `Children:  ${input.childCount}`,
     `Rides:     ${input.direction}`,
+    `Grades:    ${input.gradeBand}`,
+    ...(input.earlyPickupOk !== null
+      ? [`6:40 AM:   first pickup ${input.earlyPickupOk ? 'acceptable' : 'NOT acceptable'}`]
+      : []),
+    `Source:    ${input.campaignSource}`,
     `Late run:  ${input.lateRun ? 'yes' : 'no'}`,
     `Wants:     ${input.startWindow}`,
     `Reference: ${ref}`,

@@ -5,6 +5,7 @@ import { loadRidePage, rideTrackingEnabled, type RidePageResult } from '@/lib/ri
 import RideStatusView, { NeutralRidePage } from '@/components/ride/RideStatusView';
 import RideMessageForm from '@/components/ride/RideMessageForm';
 import ScholarRideStatusView from '@/components/ride/ScholarRideStatusView';
+import RideAutoRefresh from '@/components/ride/RideAutoRefresh';
 
 
 /**
@@ -75,10 +76,19 @@ async function messagingAvailable(token: string): Promise<boolean> {
 export default async function RidePage({ params }: { params: { token: string } }) {
   const result = await resolve(params.token);
   const messaging = result.kind === 'ride' ? await messagingAvailable(params.token) : null;
+  // While the ride is live (assigned through in progress), the page refreshes itself every
+  // ~20s so the stages and the live map move on their own. A finished ride is never polled.
+  const live =
+    result.kind !== 'neutral' &&
+    (result.view.status === 'assigned' ||
+      result.view.status === 'on_the_way' ||
+      result.view.status === 'arrived' ||
+      result.view.status === 'in_progress');
   return (
     <section className="py-12 sm:py-16">
       <div className="mx-auto max-w-xl px-4">
         <div className="card-tile p-6 sm:p-8">
+          {live && <RideAutoRefresh />}
           {result.kind === 'ride' ? (
             <RideStatusView view={result.view} />
           ) : result.kind === 'scholar' ? (

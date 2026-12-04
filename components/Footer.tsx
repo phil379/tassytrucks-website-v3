@@ -5,6 +5,7 @@ import { CAREERS_OPEN } from '@/lib/careers-gate';
 import { partnerSignup } from '@/lib/partner-links';
 import { BUSINESS, BUSINESS_LOCATION } from '@/lib/business';
 import CookieSettingsButton from '@/components/CookieSettingsButton';
+import { TGIGS_LOGO_DATA_URI } from '@/app/tgigs-logo-data';
 
 // FIX_PROD_131 — footer de-cluttered: 7 columns (~33 SEO-stuffed links) + a
 // redundant facility banner → brand + 4 focused columns. The facility banner was
@@ -127,22 +128,35 @@ export default function Footer() {
             <li><Link href="/winnie" className="hover:text-[color:var(--gold-warm)]">Winnie Ride</Link></li>
             <li><Link href="/school" className="hover:text-[color:var(--gold-warm)]">Tassy Scholar</Link></li>
             <li><Link href="/pricing" className="hover:text-[color:var(--gold-warm)]">Pricing</Link></li>
-            {/* Sister service (Phil, 2026-11-23): T-Gigs is the gig-driver weekly-rental arm of
-                the same company (Tassy Trucks LLC), and tgigs.app's footer already links back
-                here — this is the reciprocal link. Deep link to the weekly-rental page, not
-                the T-Gigs homepage, and no availability promise: that page shows live status. */}
-            <li className="pt-2 mt-1 border-t border-white/10">
-              <a
-                href="https://www.tgigs.app/rent/weekly-car-rental-charlotte"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-[color:var(--gold-warm)]"
-              >
-                T-Gigs — Weekly car rentals
-              </a>
-              <div className="text-xs opacity-60 mt-0.5">For gig drivers · Our sister service</div>
-            </li>
           </ul>
+
+          {/* Sister service (Phil, 2026-11-23; rebuilt as a card 2026-12-04): T-Gigs is the
+              gig-driver weekly-rental arm of the same company (Tassy Trucks LLC), and
+              tgigs.app links back here — this is the reciprocal link. Phil (2026-12-04):
+              the plain text list item looked unfinished next to the bordered sister-service
+              card tgigs.app shows for Tassy, so the footer entry is now the same kind of
+              card in miniature — logo chip, eyebrow, name, and a clear call to action.
+              Deep link to the weekly-rental page, not the T-Gigs homepage, and no
+              availability promise: that page shows live status. */}
+          <a
+            href="https://www.tgigs.app/rent/weekly-car-rental-charlotte"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group mt-5 block rounded-xl border border-white/10 bg-white/[0.03] p-4 transition-colors hover:border-[color:var(--gold)]"
+          >
+            <span className="inline-block overflow-hidden rounded-md bg-[#F4EFE0] px-2 py-1.5">
+              <img src={TGIGS_LOGO_DATA_URI} alt="T-Gigs" className="h-7 w-auto" loading="lazy" />
+            </span>
+            <span className="mt-3 block text-[11px] font-bold uppercase tracking-[0.18em]" style={{ color: 'var(--gold)' }}>
+              Our sister service
+            </span>
+            <span className="mt-1 block text-sm font-semibold leading-snug">
+              T-Gigs — Weekly car rentals for gig drivers
+            </span>
+            <span className="mt-2 inline-flex items-center gap-1.5 text-sm font-medium" style={{ color: 'var(--gold)' }}>
+              See weekly rentals <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" />
+            </span>
+          </a>
         </div>
 
         {/* Careers. While lib/careers-gate.ts is OFF the column no longer

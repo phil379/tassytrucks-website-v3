@@ -27,8 +27,8 @@ export default function Footer() {
       <div className="container-x pt-14">
         <div className="flex flex-col gap-6 rounded-2xl border border-white/10 bg-white/[0.03] px-6 py-8 sm:px-10 sm:py-10 md:flex-row md:items-center md:justify-between">
           <div className="max-w-2xl">
-            <span className="inline-block overflow-hidden rounded-lg bg-[#F4EFE0] px-3 py-2">
-              <img src={TGIGS_LOGO_DATA_URI} alt="T-Gigs" className="h-10 w-auto" loading="lazy" />
+            <span className="inline-block overflow-hidden rounded-lg bg-[#F4EFE0] px-4 py-2.5">
+              <img src={TGIGS_LOGO_DATA_URI} alt="T-Gigs" className="h-12 w-auto" loading="lazy" />
             </span>
             <div className="eyebrow mt-5" style={{ color: 'var(--gold)' }}>From our sister service · T-Gigs</div>
             <div className="serif mt-2 text-3xl font-semibold leading-tight sm:text-4xl">Need a car to drive for work?</div>

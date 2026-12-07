@@ -167,8 +167,8 @@ export default function WinnieComparePage() {
                 Everything that makes pet transport genuinely safe is on our side
                 of the table. Current rabies vaccination will be required before
                 every ride, and the pet&rsquo;s owner will confirm rabies status
-                when booking — a standing requirement rideshare pet options do
-                not set. Our service is being built for pets who travel without
+                when booking — a standing requirement on every Winnie ride.
+                Our service is being built for pets who travel without
                 you, which matters enormously for{' '}
                 <Link href="/charlotte/calm-pet-transport" className="underline underline-offset-2" style={{ textDecorationColor: '#7C9A5C' }}>
                   anxious or reactive pets
@@ -177,9 +177,9 @@ export default function WinnieComparePage() {
               </p>
               <p>
                 And because we&rsquo;re a direct service rather than a marketplace,
-                recurring scheduling is built in — the same Tuesday grooming run
-                every week — and a Charlotte dispatch line at (704) 941-8508
-                where a person answers.
+                recurring scheduling is part of the plan — the same Tuesday
+                grooming run every week — and a Charlotte dispatch line at
+                (704) 941-8508 where a person answers.
               </p>
             </>
           ),

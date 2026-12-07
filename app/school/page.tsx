@@ -372,6 +372,8 @@ export default function SchoolPage() {
             <p className="mt-3 text-center text-sm ink-soft">
               Reserve a seat — no charge until your route opens. Reserving is not a booking: it does
               not charge you, and we promise no start date. We contact you as your route fills.
+              Choosing Ardrey Kell, Myers Park, or Other adds your family to the interest list —
+              we count those families when we plan future routes.
             </p>
             <div className="mt-10">
               <RouteReservationForm />

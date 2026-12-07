@@ -858,11 +858,10 @@ export async function notifyOperatorHouseholdRequest(input: {
 /**
  * A pet owner joined the Winnie Ride waitlist. Tell the operator.
  *
- * Never throws. NOTE the difference from the household request above: there
- * is no database row behind this alert yet (no winnie_waitlist table — see
- * the STORAGE GAP banner in lib/winnie-waitlist.ts), so this notification
- * IS the lead's record until that table lands. The email therefore carries
- * the whole lead, and the route awaits this call before answering.
+ * Never throws. The lead's record is its row in public.winnie_waitlist
+ * (the route inserts before calling here); this notification is the
+ * operator alert. The email still carries the whole lead, and the route
+ * awaits this call before answering.
  *
  * PII RULE: the push carries the pet type and the reference only. The email
  * goes to OPERATOR_EMAIL (a mailbox we control) and carries the detail.
@@ -895,7 +894,7 @@ export async function notifyOperatorWinnieWaitlist(input: {
   const lines = [
     'A pet owner joined the Winnie Ride waitlist. Winnie Ride is NOT open yet.',
     'Nothing was booked, charged or promised: no ride, no price confirmation, no start date.',
-    'This email is currently the lead’s only record — there is no waitlist table yet.',
+    'The lead is stored in the winnie_waitlist table under the reference below; this email is the operator alert.',
     '',
     `Owner:     ${input.ownerName}`,
     `Email:     ${input.email}`,

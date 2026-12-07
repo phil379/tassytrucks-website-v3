@@ -1,10 +1,11 @@
 import { NextResponse } from 'next/server';
-import { randomUUID } from 'node:crypto';
 import {
   WINNIE_WAITLIST_STATUS,
+  WINNIE_WAITLIST_TABLE,
   cleanWinnieServices,
   winnieWaitlistSchema,
 } from '@/lib/winnie-waitlist';
+import { supabaseAdmin } from '@/lib/supabase-admin';
 import { looksLikeTestIdentity } from '@/lib/test-data';
 import { notifyOperatorWinnieWaitlist } from '@/lib/notifications';
 import { clientIp, rateLimit } from '@/lib/rate-limit';
@@ -20,22 +21,18 @@ const MIN_FILL_MS = 3_000;
  * POST /api/winnie-waitlist -- the Winnie Ride join list.
  *
  * ─────────────────────────────────────────────────────────────────────────────
- * THIS ROUTE STORES A LEAD IN THE OPERATOR'S INBOX. IT DOES NOTHING ELSE.
+ * THIS ROUTE STORES A LEAD IN public.winnie_waitlist. IT DOES NOTHING ELSE.
  *
  * Winnie Ride is not taking bookings until a real Winnie driver exists
  * (Phil, 2026-11-18 — the phased launch; the same flip Scholar got in
  * PR #111). This route never creates a trip request, never touches Stripe,
  * and never returns a price, driver, availability or start date.
  *
- * STORAGE GAP: Scholar's join list inserts into scholar_household_requests.
- * No Winnie table exists, and no existing table can honestly hold a pet
- * lead, so — until Phil approves and applies a `winnie_waitlist` migration
- * (see the banner in lib/winnie-waitlist.ts) — the lead's record is the
- * operator notification itself: notifyOperatorWinnieWaitlist emails the
- * full lead to OPERATOR_EMAIL (plus ntfy/Zapier legs) under the reference
- * this route generates and returns. THE INSERT GOES HERE when the table
- * lands: replace the notification-only capture with the insert first and
- * the notification second, exactly like /api/school-household-request.
+ * STORAGE: the insert comes first and the operator notification second,
+ * exactly like /api/school-household-request (Phil approved the table
+ * 2026-12-06; migration 20261206T2315_winnie_waitlist). Before the table
+ * landed, the lead's only record was the notification email — joins from
+ * that era live in the operator mailbox, not this table.
  *
  * Failure rule, same as the household route: if the capture cannot happen,
  * the route answers a failure. There is no success shape reachable from an
@@ -98,18 +95,40 @@ export async function POST(request: Request) {
     );
   }
 
-  // The lead's reference. Today it keys the operator email (there is no
-  // table yet — see the banner); when the winnie_waitlist table lands, the
-  // row id replaces it.
-  const leadId = randomUUID();
+  // The capture is this insert. If it cannot happen, the route answers a
+  // failure below — there is no success shape reachable from an error.
+  const { data: row, error } = await supabaseAdmin()
+    .from(WINNIE_WAITLIST_TABLE)
+    .insert({
+      owner_name: d.owner_name,
+      email: d.email,
+      phone: d.phone,
+      pet_name: d.pet_name,
+      pet_type: d.pet_type,
+      pet_basics: d.pet_basics,
+      services,
+      extra_notes: d.extra_notes?.trim() || null,
+      consent_contact: true,
+      is_test_data: looksLikeTestIdentity(d.email),
+    })
+    .select('id')
+    .single();
 
-  // The capture IS this notification until the table exists, so it is
-  // awaited (not fire-and-forget): a serverless function can be frozen on
-  // respond. notifyOperatorWinnieWaitlist never throws; its legs are
-  // all-settled inside, and each email attempt leaves a notification_log
-  // row (lib/email-log.ts), so a dead leg is traceable, not silent.
+  if (error || !row?.id) {
+    console.error('[winnie-waitlist] insert FAILED:', error?.message ?? 'no row returned');
+    return NextResponse.json(
+      { ok: false, error: 'We could not save your spot on the list. Please call (704) 941-8508.' },
+      { status: 500 },
+    );
+  }
+
+  // Past this line the lead is stored. The notification is awaited (not
+  // fire-and-forget): a serverless function can be frozen on respond.
+  // notifyOperatorWinnieWaitlist never throws; its legs are all-settled
+  // inside, and each email attempt leaves a notification_log row
+  // (lib/email-log.ts), so a dead leg is traceable, not silent.
   await notifyOperatorWinnieWaitlist({
-    id: leadId,
+    id: row.id,
     ownerName: d.owner_name,
     email: d.email,
     phone: d.phone,
@@ -122,5 +141,5 @@ export async function POST(request: Request) {
   });
 
   // No price, driver, availability or start date -- by design.
-  return NextResponse.json({ ok: true, id: leadId, status: WINNIE_WAITLIST_STATUS }, { status: 200 });
+  return NextResponse.json({ ok: true, id: row.id, status: WINNIE_WAITLIST_STATUS }, { status: 200 });
 }

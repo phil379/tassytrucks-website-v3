@@ -137,9 +137,9 @@ export default function VeterinaryPartnersPage() {
                 .
               </p>
               <p>
-                Weekend runs are part of the plan, when many practices see their
-                busiest appointment blocks and the fewest available family
-                drivers. And for multi-pet households, more than one patient
+                We are planning around weekends, when many practices see
+                their busiest appointment blocks and the fewest available
+                family drivers. And for multi-pet households, more than one patient
                 will ride per trip — one driver, one vehicle, one arrival time
                 your front desk can count on.
               </p>
@@ -166,10 +166,10 @@ export default function VeterinaryPartnersPage() {
                 understand your clinic&rsquo;s pickup and drop-off procedures.
               </p>
               <p>
-                For practices that want to go further — standing arrangements
-                for recurring wellness, grooming and daycare runs — ask us
-                about a partner account. Clients always book and pay for their
-                own rides; your role stays referral-only. The broader program
+                For practices that want to go further, we can set up standing
+                arrangements for recurring wellness, grooming and daycare
+                runs. Clients always book and pay for their own rides; your
+                role stays referral-only. The broader program
                 is described on our{' '}
                 <Link href="/partners" className={inlineLink}>
                   facility partnerships page
@@ -191,12 +191,14 @@ export default function VeterinaryPartnersPage() {
                 pet&rsquo;s owner will confirm rabies status when booking.
               </p>
               <p>
-                Their drivers are generalists who happen to allow pets. A
-                veterinary patient — anxious or senior — is
-                not the same cargo as a commuter&rsquo;s backpack. And because we are a
-                direct transportation company, not a marketplace, there is no
-                marketplace markup between your client and the ride — and no
-                roulette over which driver shows up.
+                Winnie Ride is being built around the animal instead: drivers
+                recruited for pet transport, briefed on handling anxious and
+                senior patients. A veterinary patient is a patient — never
+                handled like a commuter&rsquo;s backpack. And
+                because we are a direct transportation company, not a
+                marketplace, there is no marketplace markup between your
+                client and the ride, and the service your client books is the
+                service that shows up.
               </p>
               <p>
                 None of this is a knock on rideshare for what it does well. It

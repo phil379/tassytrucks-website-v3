@@ -52,7 +52,7 @@ export type DetailFieldType =
    */
   | 'school';
 
-export type DetailOption = { value: string; label: string };
+export type DetailOption = { value: string; label: string; soon?: boolean };
 
 export type DetailField = {
   /** Stored as this key inside trip_details. Unique within its section. */
@@ -118,14 +118,17 @@ const STEPS = [
 
 export const NOTES_MAX = 300;
 
-/** The breed list is keyed by these values. Keep them in step with pet-breeds.ts. */
+/** The breed list is keyed by these values. Keep them in step with pet-breeds.ts.
+ * Winnie launches with dogs and cats only (Phil, Dec 7, 2026 — the Kennel Pro
+ * application declares dogs and cats; exotics answered No). The rest stay
+ * visible but frozen (`soon`) until coverage confirms them in writing. */
 const SPECIES = [
   { value: 'dog', label: 'Dog' },
   { value: 'cat', label: 'Cat' },
-  { value: 'rabbit', label: 'Rabbit' },
-  { value: 'bird', label: 'Bird' },
-  { value: 'reptile', label: 'Reptile' },
-  { value: 'other', label: 'Other' },
+  { value: 'rabbit', label: 'Rabbit', soon: true },
+  { value: 'bird', label: 'Bird', soon: true },
+  { value: 'reptile', label: 'Reptile', soon: true },
+  { value: 'other', label: 'Other', soon: true },
 ] as const;
 
 /** Shared by the first pet and every extra pet, so the answers stay identical. */

@@ -144,10 +144,13 @@ export default function WinnieWaitlistForm() {
             {fe('pet_name')}
           </div>
           <div>
-            <label className={label} htmlFor="ww-pet-type">Dog, cat or other?</label>
+            <label className={label} htmlFor="ww-pet-type">Dog or cat?</label>
             <select id="ww-pet-type" className={field} value={petType} onChange={(e) => setPetType(e.target.value as WinniePetType)}>
               {WINNIE_PET_TYPES.map((p) => (
-                <option key={p.key} value={p.key}>{p.label}</option>
+                <option key={p.key} value={p.key} disabled={p.soon}>
+                  {p.label}
+                  {p.soon ? ' — coming soon' : ''}
+                </option>
               ))}
             </select>
             {fe('pet_type')}

@@ -62,12 +62,16 @@ test('/sitemap.xml includes /school', async ({ request }) => {
   expect(xml).toContain('https://www.tassytrucks.com/school');
 });
 
-test('LocalBusiness JSON-LD on / includes the school offer', async ({ page }) => {
+test('LocalBusiness JSON-LD on / keeps the closed school line out of the offer catalog', async ({ page }) => {
   await page.goto('/');
   const ld = await page
     .locator('script[type="application/ld+json"]')
     .allTextContents();
   const joined = ld.join(' ');
-  expect(joined).toContain('Tassy Scholar — Alternative student transportation');
-  expect(joined).toContain('https://www.tassytrucks.com/school');
+  // Phil, 2026-12-07: the offer catalog lists only lines taking requests.
+  // Scholar is parked ahead of launch, so its Offer entry came out of
+  // hasOfferCatalog (app/layout.tsx) — the homepage card above still presents
+  // the line; it is the bookable OFFER that is gone. When Scholar opens, the
+  // entry returns and this assertion flips with it.
+  expect(joined).not.toContain('Tassy Scholar — Alternative student transportation');
 });

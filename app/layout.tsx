@@ -95,13 +95,16 @@ const localBusinessLd = {
     itemListElement: [
       { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Tassy Care — Non-Emergency Medical Transportation', url: 'https://www.tassytrucks.com/nemt' } },
       { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Tassy Concierge', url: 'https://www.tassytrucks.com/vip' } },
-      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Winnie Ride — Pet Transportation', url: 'https://www.tassytrucks.com/winnie' } },
       { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Tassy Wellness — Wellness Transport', url: 'https://www.tassytrucks.com/renew' } },
       // The retired oncology line is intentionally absent: it is not accepting
       // requests (no CNA-trained drivers), and this catalog is what an assistant
       // reads as 'what they currently offer'. /recover stays published and keeps
       // its own Service description.
-      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Tassy Scholar — Alternative student transportation', url: 'https://www.tassytrucks.com/school' } },
+      // Winnie Ride and Tassy Scholar are likewise absent (Phil, 2026-12-07):
+      // both lines are closed to public booking — Winnie is join-list only until
+      // its coverage is in force, Scholar is parked ahead of launch. Their pages
+      // stay published with their own Service descriptions; they return to this
+      // catalog when they open.
     ],
   },
 };

@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
+import { staffWinnieUrl } from '../support/staff-marker';
 
 /**
  * The breed field on a Winnie Ride request, at phone width.
@@ -13,7 +14,9 @@ import { test, expect, type Page } from '@playwright/test';
 test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
 
 async function chooseDog(page: Page) {
-  await page.goto('/request?service=pet');
+  // The public ?service=pet / ?service=winnie links land on the join list now;
+  // the form itself is reached the staff way, with a signed marker.
+  await page.goto(staffWinnieUrl());
   await page.locator('#details-species').selectOption('dog');
   const breed = page.locator('#details-breed');
   await breed.scrollIntoViewIfNeeded();
@@ -106,7 +109,7 @@ test('a breed that is not on the list is accepted as typed', async ({ page }) =>
   await expect(breed).toHaveValue('French Bulldog mix');
 });
 
-test('the suggestions follow the species, and Other has none', async ({ page }) => {
+test('the suggestions follow the species, and the frozen species cannot be picked', async ({ page }) => {
   const breed = await chooseDog(page);
   await breed.pressSequentially('Siam');
   await expect(page.getByRole('listbox')).toBeHidden(); // a cat breed, not offered for a dog
@@ -116,10 +119,16 @@ test('the suggestions follow the species, and Other has none', async ({ page }) 
   await breed.pressSequentially('Siam');
   await expect(page.getByRole('option', { name: 'Siamese', exact: true })).toBeVisible();
 
-  await page.locator('#details-species').selectOption('other');
-  await breed.fill('');
-  await breed.pressSequentially('F');
-  await expect(page.getByRole('listbox')).toBeHidden();
+  // Species freeze (Phil, 2026-12-07, PR #200): Winnie launches with dogs and
+  // cats only. Rabbit, bird, reptile and other stay on the list — visible,
+  // labelled "coming soon" — but disabled until coverage confirms them in
+  // writing, so there is no species left to pick beyond dog and cat.
+  for (const value of ['rabbit', 'bird', 'reptile', 'other']) {
+    const option = page.locator(`#details-species option[value="${value}"]`);
+    await expect(option, `${value} is still listed`).toHaveCount(1);
+    await expect(option, `${value} is frozen`).toBeDisabled();
+    await expect(option).toContainText('coming soon');
+  }
 });
 
 test('no native datalist is left on the page', async ({ page }) => {

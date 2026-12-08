@@ -20,19 +20,21 @@ const PAGES: PageSpec[] = [
   { path: '/charlotte/post-surgery-transport', h1: 'post-surgery transport in charlotte', cta: ['service=recovery', 'utm_source=seo-postop'] },
   { path: '/charlotte/wheelchair-transport', h1: 'wheelchair transport in charlotte', cta: ['service=care', 'utm_source=seo-wc', 'mobility=wheelchair'] },
   { path: '/charlotte/veteran-transport', h1: 'veteran medical transport in charlotte', cta: ['service=care', 'utm_source=seo-veteran', 'payer=va'] },
-  { path: '/charlotte/concierge-medical-transport', h1: 'concierge medical transport in charlotte', cta: ['service=recovery', 'utm_source=seo-concierge'] },
+  { path: '/charlotte/concierge-medical-transport', h1: 'concierge medical transport in charlotte', cta: ['service=concierge', 'utm_source=seo-concierge'] },
   { path: '/charlotte/best-nemt-providers', h1: 'best nemt providers in charlotte', cta: ['service=care', 'utm_source=seo-best'] },
   { path: '/charlotte/family-medical-rides', h1: 'request a medical ride for someone else', cta: ['service=care', 'utm_source=seo-family'] },
   { path: '/compare/tassy-vs-uber-health-vs-lyft-healthcare', h1: 'uber health', cta: ['service=care', 'utm_source=seo-compare'], table: true },
   // MEGA_SEO_002
   { path: '/partners/veterinary', h1: 'partner with winnie ride', cta: ['partners/signup', 'source=vet-partners', 'type=veterinary'], winnie: true },
-  { path: '/charlotte/pet-transport', h1: 'pet transport in charlotte', cta: ['service=winnie', 'utm_source=seo-pet'], winnie: true },
-  { path: '/charlotte/vet-appointment-rides', h1: 'rides to the vet in charlotte', cta: ['service=winnie', 'utm_source=seo-vet', 'purpose=vet'], winnie: true },
-  { path: '/charlotte/post-surgery-pet-transport', h1: 'post-surgery pet transport in charlotte', cta: ['service=winnie', 'utm_source=seo-postop', 'sedated=1'], winnie: true },
-  { path: '/charlotte/pet-boarding-transport', h1: 'pet boarding', cta: ['service=winnie', 'utm_source=seo-boarding'], winnie: true },
-  { path: '/charlotte/calm-pet-transport', h1: 'calm pet transport in charlotte', cta: ['service=winnie', 'utm_source=seo-calm', 'temperament=anxious'], winnie: true },
-  { path: '/charlotte/dog-grooming-pickup', h1: 'dog grooming pickup service in charlotte', cta: ['service=winnie', 'utm_source=seo-grooming'], winnie: true },
-  { path: '/compare/winnie-vs-uber-pet-vs-lyft-pet', h1: 'uber pet', cta: ['service=winnie', 'utm_source=seo-compare-pet'], winnie: true, table: true },
+  // The Winnie/pet pages no longer route to a booking form: since the Dec 3
+  // sweep their primary CTA is the join list on /winnie.
+  { path: '/charlotte/pet-transport', h1: 'pet transport in charlotte', cta: ['/winnie#join-list'], winnie: true },
+  { path: '/charlotte/vet-appointment-rides', h1: 'rides to the vet in charlotte', cta: ['/winnie#join-list'], winnie: true },
+  { path: '/charlotte/post-surgery-pet-transport', h1: 'post-surgery pet transport in charlotte', cta: ['/winnie#join-list'], winnie: true },
+  { path: '/charlotte/pet-boarding-transport', h1: 'pet boarding', cta: ['/winnie#join-list'], winnie: true },
+  { path: '/charlotte/calm-pet-transport', h1: 'calm pet transport in charlotte', cta: ['/winnie#join-list'], winnie: true },
+  { path: '/charlotte/dog-grooming-pickup', h1: 'dog grooming pickup service in charlotte', cta: ['/winnie#join-list'], winnie: true },
+  { path: '/compare/winnie-vs-uber-pet-vs-lyft-pet', h1: 'uber pet', cta: ['/winnie#join-list'], winnie: true, table: true },
 ];
 
 test.beforeAll(() => {
@@ -82,12 +84,14 @@ for (const spec of PAGES) {
         .getAttribute('href');
       // Ride CTAs point at the in-repo request pipeline. Partner (B2B) CTAs
       // point at the in-repo /partners/signup form, which replaced the deep
-      // link into the SaaS signup.
+      // link into the SaaS signup. Winnie CTAs point at the join list on
+      // /winnie — the line is not booking yet, so the list IS the conversion.
       const isRideCta = (href ?? '').startsWith('/request');
       const isFacilityCta = (href ?? '').startsWith('/partners/signup');
+      const isJoinListCta = (href ?? '').startsWith('/winnie#join-list');
       expect(
-        isRideCta || isFacilityCta,
-        `CTA is a /request link or a partner signup link — got ${href}`,
+        isRideCta || isFacilityCta || isJoinListCta,
+        `CTA is a /request link, a partner signup link or the Winnie join list — got ${href}`,
       ).toBe(true);
 
       for (const fragment of spec.cta) {
@@ -107,7 +111,7 @@ for (const spec of PAGES) {
       if (spec.table) {
         const table = page.locator('[data-testid="comparison-table"] tbody tr');
         expect(await table.count(), 'comparison table has 3+ rows').toBeGreaterThanOrEqual(3);
-        await expect(page.getByText('Published June 11, 2026')).toBeVisible();
+        await expect(page.getByText('Published December 3, 2026')).toBeVisible();
       }
 
       await page.screenshot({
@@ -211,17 +215,23 @@ type CorePageSpec = {
   path: string;
   /** false for the legal pages: they carry only the global header/footer CTAs. */
   bodyCta: boolean;
+  /**
+   * true when the page converts through its OWN form rather than a link into
+   * /request: /winnie through its join-list form, /school through its seat
+   * reservation form. The conversion check then counts the form.
+   */
+  formCta?: boolean;
 };
 
 const CORE_PAGES: CorePageSpec[] = [
   { path: '/', bodyCta: true },
   { path: '/nemt', bodyCta: true },
   { path: '/vip', bodyCta: true },
-  { path: '/winnie', bodyCta: true },
+  { path: '/winnie', bodyCta: true, formCta: true },
   { path: '/renew', bodyCta: true },
   { path: '/recover', bodyCta: true },
   { path: '/pricing', bodyCta: true },
-  { path: '/school', bodyCta: true },
+  { path: '/school', bodyCta: true, formCta: true },
   { path: '/privacy', bodyCta: false },
   { path: '/terms', bodyCta: false },
   { path: '/accessibility', bodyCta: false },
@@ -274,9 +284,14 @@ for (const spec of CORE_PAGES) {
         // attributed SaaS link (facility signup, careers, subscriptions).
         // /school used to qualify only via the SaaS booking wizard; its plans
         // now route to /request, so counting SaaS links alone is wrong.
-        const ctaCount = await page
-          .locator('main a[href*="tassytrucksops.vercel.app"], main a[href^="/request"]')
-          .count();
+        // /winnie and /school convert through their own on-page forms now
+        // (the join list, the seat reservation), so for them the form IS the
+        // conversion and is what gets counted.
+        const ctaCount = spec.formCta
+          ? await page.locator('main form').count()
+          : await page
+              .locator('main a[href*="tassytrucksops.vercel.app"], main a[href^="/request"]')
+              .count();
         expect(ctaCount, 'has at least one in-body conversion CTA').toBeGreaterThan(0);
       }
     });
@@ -334,8 +349,11 @@ test('llms.txt is published and states the service area and the request flow', a
   expect(txt).toContain('Mecklenburg County');
   expect(txt).toContain('(704) 941-8508');
   expect(txt).toContain('https://www.tassytrucks.com/request');
-  // Fact clarity: the unavailable line is stated as unavailable.
-  expect(txt).toContain('is not currently accepting requests');
+  // Fact clarity: the not-yet-open line is stated as not open. (The sentence
+  // wraps across lines in the file, so compare with whitespace normalised.)
+  expect(txt.replace(/\s+/g, ' ')).toContain(
+    'Winnie Ride is not open yet — it is join-list only, and joining the list is not a booking.',
+  );
 });
 
 test('sitemap includes the conversion page and excludes the ops queue', async ({ request }) => {
@@ -370,12 +388,30 @@ test('root schema states a price range and does not assert 24/7 hours', async ({
 
 test('the offer catalog does not advertise a line that is closed to requests', async ({ page }) => {
   await page.goto('/');
-  const ld = (await page.locator('script[type="application/ld+json"]').allTextContents()).join(' ');
+  const scripts = await page.locator('script[type="application/ld+json"]').allTextContents();
+  const ld = scripts.join(' ');
 
   expect(ld, 'Guardian is not offered').not.toContain('Tassy Guardian');
-  // The five lines that ARE taking requests remain.
-  for (const name of ['Tassy Care', 'VIP Concierge', 'Winnie Ride', 'Tassy Wellness', 'Tassy Scholar']) {
-    expect(ld, `${name} still offered`).toContain(name);
+
+  // Phil, 2026-12-07: the catalog lists only lines that are taking requests.
+  // Winnie Ride (join-list only until its coverage is in force) and Tassy
+  // Scholar (parked ahead of launch) came out of hasOfferCatalog in
+  // app/layout.tsx, the same treatment the retired oncology line got. Their
+  // names may still appear elsewhere in the business description — what this
+  // test guards is the OFFER list, so it reads the catalog itself rather than
+  // the joined text. (The concierge line's offer name is "Tassy Concierge",
+  // not its old VIP name.)
+  const catalogScript = scripts.find((t) => t.includes('hasOfferCatalog'));
+  expect(catalogScript, 'an offer catalog is published').toBeTruthy();
+  const catalog = JSON.parse(catalogScript!).hasOfferCatalog;
+  const offered: string[] = catalog.itemListElement.map(
+    (e: { itemOffered: { name: string } }) => e.itemOffered.name,
+  );
+  for (const name of ['Tassy Care', 'Tassy Concierge', 'Tassy Wellness']) {
+    expect(offered.some((n) => n.includes(name)), `${name} still offered`).toBe(true);
+  }
+  for (const name of ['Winnie Ride', 'Tassy Scholar', 'Tassy Guardian']) {
+    expect(offered.some((n) => n.includes(name)), `${name} not offered while closed`).toBe(false);
   }
 });
 

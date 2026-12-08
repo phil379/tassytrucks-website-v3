@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import HouseholdRequestForm from '@/components/school/HouseholdRequestForm';
-import { reasonsFromQuery } from '@/lib/school-household';
+import { HOUSEHOLD_PROMPT_BODY, HOUSEHOLD_PROMPT_TITLE, reasonsFromQuery } from '@/lib/school-household';
 import { planBySlug } from '@/lib/school-plans';
 
 export const dynamic = 'force-dynamic';
@@ -44,6 +44,16 @@ export default function HouseholdRequestPage({
         a request, not a booking — it does not charge you, reserve a seat, or promise a start
         date. Looking for a seat on a forming route? <a href="/school#reserve" className="underline">Reserve one here</a>.
       </p>
+
+      {/* Phil's prompt copy, restored (2026-12-07): the constants in
+          lib/school-household.ts name this page as the prompt's home ("the
+          request page's intro"); the Nov 17 join-list reframing dropped it.
+          It states what this form is for — a family the standard booking
+          cannot take — in Phil's words, with no offer language. */}
+      <div className="mt-10 text-center">
+        <h2 className="serif text-xl font-semibold">{HOUSEHOLD_PROMPT_TITLE}</h2>
+        <p className="mt-2 text-sm text-[color:var(--ink-soft)]">{HOUSEHOLD_PROMPT_BODY}</p>
+      </div>
 
       <div className="mt-10">
         <HouseholdRequestForm

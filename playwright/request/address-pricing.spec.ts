@@ -1,6 +1,8 @@
 import { test, expect, type APIRequestContext, type Page } from '@playwright/test';
 import { fillWhen } from '../support/when';
 import { PLACES, blockPlaces, stubPlaces } from '../support/maps-stub';
+import { staffWinnieUrl } from '../support/staff-marker';
+import { SCHOLAR_CLOSED_REASON, SCHOLAR_ENROLLMENT_OPEN } from '../support/scholar';
 import { NEEDS_PRICE_MARKER, PICK_ADDRESS_MESSAGE, PRICE_PENDING_MESSAGE } from '../../lib/price-fallback';
 
 /**
@@ -70,7 +72,9 @@ test.describe('path 1: block the submit until both addresses are picked', () => 
 
   test('the reported case: a typed pickup is stopped with a plain message under that field', async ({ page, request }) => {
     const email = unique('typed');
-    await page.goto('/request?service=winnie&utm_source=tassyops&utm_medium=staff');
+    // The staff door: the public ?service=winnie link lands on the join list;
+    // only a signed staff marker reaches the form (as the ops link does).
+    await page.goto(`${staffWinnieUrl()}&utm_source=tassyops&utm_medium=staff`);
     // A fragment, not an address: since 2026-11-13 a complete street address is matched for the
     // rider (lib/address-match.ts), so only a partial one is still stopped here.
     await page.locator('#pickupAddress').fill('1220 Tourmaline, Apt 1910');
@@ -89,7 +93,7 @@ test.describe('path 1: block the submit until both addresses are picked', () => 
 
   test('picking the address clears the message, and the booking then goes through with a price', async ({ page, request }) => {
     const email = unique('picked');
-    await page.goto('/request?service=winnie');
+    await page.goto(staffWinnieUrl());
     await page.locator('#pickupAddress').fill('1220 Tourmaline');
     await pick(page, 'dropoffAddress', '3106 Aransas', /3106 Aransas Rd/);
     await fillWinnieRest(page, email);
@@ -121,7 +125,7 @@ test.describe('path 1: block the submit until both addresses are picked', () => 
   });
 
   test('apartment or unit is its own field, on both addresses, and does not touch the address text', async ({ page }) => {
-    await page.goto('/request?service=winnie');
+    await page.goto(staffWinnieUrl());
     await expect(page.locator('#pickupUnit')).toBeVisible();
     await expect(page.locator('#dropoffUnit')).toBeVisible();
     await page.locator('#pickupUnit').fill('Apt 1910');
@@ -130,7 +134,7 @@ test.describe('path 1: block the submit until both addresses are picked', () => 
 
   for (const line of ['care', 'recovery', 'concierge', 'winnie']) {
     test(`${line}: submit is blocked while either address is typed, not picked`, async ({ page }) => {
-      await page.goto(`/request?service=${line}`);
+      await page.goto(line === 'winnie' ? staffWinnieUrl() : `/request?service=${line}`);
       await page.locator('#pickupAddress').fill('12 Somewhere Ln, Apt 4');
       await page.locator('#dropoffAddress').fill('99 Elsewhere Ave');
       await send(page).tap();
@@ -140,6 +144,7 @@ test.describe('path 1: block the submit until both addresses are picked', () => 
   }
 
   test('a line that is quoted by a person (Scholar) does not demand a pick: there is no price to show', async ({ page }) => {
+    test.skip(!SCHOLAR_ENROLLMENT_OPEN, SCHOLAR_CLOSED_REASON);
     await page.goto('/request?service=scholar');
     await page.locator('#pickupAddress').fill('12 Somewhere Ln');
     await page.locator('#dropoffAddress').fill('99 Elsewhere Ave');
@@ -156,7 +161,7 @@ test.describe('path 2: when a price still cannot be computed', () => {
     // the form must not refuse the booking. The server cannot price it and says so.
     await blockPlaces(page);
     const email = unique('nosuggest');
-    await page.goto('/request?service=winnie');
+    await page.goto(staffWinnieUrl());
     // A fragment, not an address: since 2026-11-13 a complete street address is matched for the
     // rider (lib/address-match.ts), so only a partial one is still stopped here.
     await page.locator('#pickupAddress').fill('1220 Tourmaline, Apt 1910');

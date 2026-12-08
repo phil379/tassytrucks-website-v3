@@ -1,5 +1,6 @@
 import { test, expect, type APIRequestContext } from '@playwright/test';
 import { detailsFor } from '@/lib/trip-details';
+import { SCHOLAR_CLOSED_REASON, SCHOLAR_ENROLLMENT_OPEN } from '../support/scholar';
 
 /**
  * The three Scholar UX fixes (docs/scholar-ux-fixes-2026-09-29.md).
@@ -18,6 +19,7 @@ const h = () => ({ apikey: SERVICE_KEY!, Authorization: `Bearer ${SERVICE_KEY!}`
 /* ── 1. the service selector states the decision ──────────────────────────── */
 
 test('arriving with ?service= states the choice instead of re-offering it', async ({ page }) => {
+  test.skip(!SCHOLAR_ENROLLMENT_OPEN, SCHOLAR_CLOSED_REASON);
   await page.goto('/request?service=scholar');
 
   // Scoped to the decided line: "Tassy Scholar" is also the nav/footer link.
@@ -32,6 +34,7 @@ test('arriving with ?service= states the choice instead of re-offering it', asyn
 });
 
 test('"change" reveals the full selector', async ({ page }) => {
+  test.skip(!SCHOLAR_ENROLLMENT_OPEN, SCHOLAR_CLOSED_REASON);
   await page.goto('/request?service=scholar');
   await page.getByRole('button', { name: 'change' }).click();
 
@@ -66,6 +69,7 @@ test('a stale ?plan= never reaches a non-scholar trip', async ({ page }) => {
 /* ── 2. student last name ─────────────────────────────────────────────────── */
 
 test('the student last name is asked for, and required', async ({ page }) => {
+  test.skip(!SCHOLAR_ENROLLMENT_OPEN, SCHOLAR_CLOSED_REASON);
   await page.goto('/request?service=scholar');
   const last = page.locator('#details-student_last_name');
   await expect(last).toBeVisible();
@@ -121,6 +125,7 @@ test('the school field is a picker, not a free-text box', () => {
 });
 
 test('the picker offers a way out, and it never blocks the booking', async ({ page }) => {
+  test.skip(!SCHOLAR_ENROLLMENT_OPEN, SCHOLAR_CLOSED_REASON);
   await page.goto('/request?service=scholar');
   const input = page.getByRole('combobox', { name: /School/i });
   await expect(input).toBeVisible();
@@ -212,6 +217,7 @@ async function pickFirst(page: import('@playwright/test').Page, term: string) {
 }
 
 test('picking a school we have an address for asks for no address at all', async ({ page }) => {
+  test.skip(!SCHOLAR_ENROLLMENT_OPEN, SCHOLAR_CLOSED_REASON);
   test.skip(!dbConfigured, 'needs a seeded schools table');
   await openChildStep(page);
   await pickFirst(page, 'Ardrey Kell High');
@@ -230,6 +236,7 @@ test('picking a school we have an address for asks for no address at all', async
 });
 
 test('a school with no address on file asks for one, and says why', async ({ page }) => {
+  test.skip(!SCHOLAR_ENROLLMENT_OPEN, SCHOLAR_CLOSED_REASON);
   test.skip(!dbConfigured, 'needs a seeded schools table');
   await openChildStep(page);
   await pickFirst(page, 'Pw Test School Without Address');
@@ -241,12 +248,14 @@ test('a school with no address on file asks for one, and says why', async ({ pag
 });
 
 test('free text asks for the address, exactly once', async ({ page }) => {
+  test.skip(!SCHOLAR_ENROLLMENT_OPEN, SCHOLAR_CLOSED_REASON);
   await openChildStep(page);
   await schoolBox(page).fill('A School Nobody Has Heard Of');
   await expect(page.locator('input[name="school_address"]')).toHaveCount(1);
 });
 
 test('changing school clears the address it had filled in', async ({ page }) => {
+  test.skip(!SCHOLAR_ENROLLMENT_OPEN, SCHOLAR_CLOSED_REASON);
   test.skip(!dbConfigured, 'needs a seeded schools table');
   await openChildStep(page);
   await pickFirst(page, 'Ardrey Kell High');
@@ -263,6 +272,7 @@ test('changing school clears the address it had filled in', async ({ page }) => 
 });
 
 test('the booking stores the school\'s own address, not a blank', async ({ page, playwright }) => {
+  test.skip(!SCHOLAR_ENROLLMENT_OPEN, SCHOLAR_CLOSED_REASON);
   test.skip(!dbConfigured, 'needs SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY');
   const api = await playwright.request.newContext();
   const parentEmail = `pw-sch-addr-${Date.now()}@pw-school.invalid`;

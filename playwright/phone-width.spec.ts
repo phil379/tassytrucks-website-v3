@@ -1,4 +1,5 @@
 import { test, expect, devices, type Page } from '@playwright/test';
+import { staffWinnieUrl } from './support/staff-marker';
 
 /**
  * Phone-width checks, run on every change (Phil, 2026-11-14: "so this never has to be checked by
@@ -82,9 +83,19 @@ for (const { label, device, keyboardHeight } of PHONES) {
 
     test('booking forms with the keyboard up: every field reachable and uncovered, calendar fits', async ({ page }) => {
       test.setTimeout(120_000);
-      for (const service of SERVICES) {
+      // The forms a phone visitor can actually open. Scholar's form is parked
+      // while enrollment is closed (?service=scholar lands on /school), and
+      // the Winnie form is reached the staff way, with a signed marker — the
+      // public link lands on the join list.
+      const formEntries: { service: string; url: () => string }[] = [
+        { service: 'care', url: () => '/request?service=care' },
+        { service: 'recovery', url: () => '/request?service=recovery' },
+        { service: 'concierge', url: () => '/request?service=concierge' },
+        { service: 'winnie', url: () => staffWinnieUrl() },
+      ];
+      for (const { service, url } of formEntries) {
         await page.setViewportSize(device.viewport);
-        await page.goto(`/request?service=${service}`, { waitUntil: 'networkidle' });
+        await page.goto(url(), { waitUntil: 'networkidle' });
         await page.getByTestId('requestedAt-calendar').tap();
         const grid = page.getByTestId('requestedAt-calendar-grid');
         await expect(grid, service).toBeVisible();

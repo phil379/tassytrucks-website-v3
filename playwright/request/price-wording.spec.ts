@@ -1,6 +1,7 @@
 import { test, expect, type Page } from '@playwright/test';
 import { fillWhen } from '../support/when';
 import { PLACES, blockPlaces, stubPlaces } from '../support/maps-stub';
+import { staffWinnieUrl } from '../support/staff-marker';
 import { PICK_ADDRESS_MESSAGE, PICK_TO_SEE_PRICE, PRICE_RANGE_NOTE } from '../../lib/price-fallback';
 
 /**
@@ -75,11 +76,15 @@ async function fillConcierge(page: Page, email: string) {
 }
 const send = (page: Page) => page.locator('form button[type=submit]');
 
+/** The Winnie form is reached the staff way (signed marker); every other line directly. */
+const gotoLine = (page: Page, line: string) =>
+  page.goto(line === 'winnie' ? staffWinnieUrl() : `/request?service=${line}`);
+
 test.describe('1. no ZIP-based price while suggestions work', () => {
   for (const line of LINES) {
     test(`${line}: typed ZIP codes show no price; picking the addresses does`, async ({ page }) => {
       await stubPlaces(page);
-      await page.goto(`/request?service=${line}`);
+      await gotoLine(page, line);
       await page.locator('#pickupAddress').waitFor();
       await page.waitForTimeout(700); // let the Places stand-in finish loading
 
@@ -96,7 +101,7 @@ test.describe('1. no ZIP-based price while suggestions work', () => {
 
   test('one end picked, the other typed but not a full match: still no price', async ({ page }) => {
     await stubPlaces(page);
-    await page.goto('/request?service=winnie');
+    await gotoLine(page, 'winnie');
     await page.waitForTimeout(700);
     // Street and ZIP but no city: not certain enough to take for the rider, so it is not priced.
     await typeAddress(page, 'pickupAddress', '1220 Tourmaline, 28205');
@@ -110,7 +115,7 @@ test.describe('1. no ZIP-based price while suggestions work', () => {
   // own suggestion when the field is left, exactly as if it had been tapped.
   test('one end picked, the other typed IN FULL and left: it is matched and priced', async ({ page }) => {
     await stubPlaces(page);
-    await page.goto('/request?service=winnie');
+    await gotoLine(page, 'winnie');
     await page.waitForTimeout(700);
     await typeAddress(page, 'pickupAddress', ZIP.pickup);
     await pick(page, 'dropoffAddress', '3106 Aransas', /3106 Aransas Rd/);
@@ -132,7 +137,7 @@ test.describe('1. no ZIP-based price while suggestions work', () => {
 test.describe('2. a range is never "Your price"', () => {
   test('panel: two picked addresses that straddle a band read "Estimated price $a–$b" and the dispatcher note', async ({ page }) => {
     await stubPlaces(page);
-    await page.goto('/request?service=winnie');
+    await gotoLine(page, 'winnie');
     await page.waitForTimeout(700);
     await pickBoth(page);
 
@@ -147,7 +152,7 @@ test.describe('2. a range is never "Your price"', () => {
 
   test('confirmation screen: the same range, the same words, never "Your price"', async ({ page }) => {
     await stubPlaces(page);
-    await page.goto('/request?service=winnie');
+    await gotoLine(page, 'winnie');
     await page.waitForTimeout(700);
     await pickBoth(page);
     await fillWinnie(page, unique('range'));
@@ -239,7 +244,7 @@ test.describe('3. the error summary names each field, once', () => {
 
   test('two typed addresses give two DIFFERENT lines, each led by its field name', async ({ page }) => {
     await stubPlaces(page);
-    await page.goto('/request?service=winnie');
+    await gotoLine(page, 'winnie');
     await page.waitForTimeout(700);
     // Fragments: a complete street address is now matched for the rider (Muse item 24).
     await typeAddress(page, 'pickupAddress', '1220 Tourmaline, Apt 1910');
@@ -257,7 +262,7 @@ test.describe('3. the error summary names each field, once', () => {
   });
 
   test('a blank form lists every problem once, and the count matches the list', async ({ page }) => {
-    await page.goto('/request?service=winnie');
+    await gotoLine(page, 'winnie');
     await send(page).tap();
     const { items, heading } = await summaryItems(page);
     expect(items.length).toBeGreaterThan(3);
@@ -278,7 +283,7 @@ test.describe('3. the error summary names each field, once', () => {
   });
 
   test('each summary link still goes to its field', async ({ page }) => {
-    await page.goto('/request?service=winnie');
+    await gotoLine(page, 'winnie');
     await send(page).tap();
     const link = page.getByTestId('error-summary').locator('li a').first();
     await expect(link).toHaveAttribute('href', '#pickupAddress');
@@ -288,7 +293,7 @@ test.describe('3. the error summary names each field, once', () => {
 test.describe('4. Privacy and Terms in the text-message consent are tappable', () => {
   for (const line of ['care', 'winnie']) {
     test(`${line}: both links are at least 44px by 44px and still point at the right pages`, async ({ page }) => {
-      await page.goto(`/request?service=${line}`);
+      await gotoLine(page, line);
       const consent = page.locator('label', { hasText: 'Text me updates about this ride' });
       for (const [name, href] of [['Privacy', '/privacy'], ['Terms', '/terms']] as const) {
         const link = consent.getByRole('link', { name, exact: true });

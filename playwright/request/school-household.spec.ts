@@ -14,6 +14,7 @@ import {
   reasonsFromQuery,
 } from '@/lib/school-household';
 import { SCHOOL_PLANS, SCHOOL_POLICIES } from '@/lib/school-plans';
+import { SCHOLAR_CLOSED_REASON, SCHOLAR_ENROLLMENT_OPEN } from '../support/scholar';
 
 /**
  * Tassy Scholar -- the household gate and the Custom Household Request.
@@ -156,6 +157,7 @@ async function watchBookingTraffic(page: Page) {
 
 for (const plan of SCHOOL_PLANS) {
   test(`gate on ${plan.slug}: two children routes to the custom request, not to booking`, async ({ page }) => {
+    test.skip(!SCHOLAR_ENROLLMENT_OPEN, SCHOLAR_CLOSED_REASON);
     const hits = await watchBookingTraffic(page);
     await page.goto(`/school/book/${plan.slug}`);
     await expect(page.getByTestId('school-eligibility-gate')).toBeVisible();
@@ -175,6 +177,7 @@ for (const plan of SCHOOL_PLANS) {
 }
 
 test('gate: more than one school routes to the custom request', async ({ page }) => {
+  test.skip(!SCHOLAR_ENROLLMENT_OPEN, SCHOLAR_CLOSED_REASON);
   const hits = await watchBookingTraffic(page);
   await page.goto('/school/book/full-year');
   await page.getByLabel('My children attend more than one school').check();
@@ -185,6 +188,7 @@ test('gate: more than one school routes to the custom request', async ({ page })
 });
 
 test('gate: each other nonstandard answer also leaves the standard booking', async ({ page }) => {
+  test.skip(!SCHOLAR_ENROLLMENT_OPEN, SCHOLAR_CLOSED_REASON);
   for (const r of NONSTANDARD_REASONS) {
     await page.goto('/school/book/full-year');
     await page.getByLabel(r.label, { exact: true }).check();
@@ -194,6 +198,7 @@ test('gate: each other nonstandard answer also leaves the standard booking', asy
 });
 
 test('gate: the standard one-child household still reaches the existing wizard', async ({ page }) => {
+  test.skip(!SCHOLAR_ENROLLMENT_OPEN, SCHOLAR_CLOSED_REASON);
   await page.goto('/school/book/full-year');
   await expect(page.getByTestId('school-gate-continue')).toHaveText(/start booking/i);
   await page.getByTestId('school-gate-continue').click();

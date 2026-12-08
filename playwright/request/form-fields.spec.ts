@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { staffWinnieUrl } from '../support/staff-marker';
 import {
   PASSENGER_MOBILITY_OPTIONS,
   PET_MOBILITY_OPTIONS,
@@ -227,7 +228,9 @@ test.describe('the rendered form', () => {
   });
 
   test('switching back restores the passenger question', async ({ page }) => {
-    await page.goto('/request?service=pet');
+    // The public ?service=pet link lands on the Winnie join list now; the form
+    // itself is reached the staff way, with a signed marker.
+    await page.goto(staffWinnieUrl());
     await expect(page.locator('#mobility option[value="pet_carrier"]')).toHaveCount(1);
 
     await page.getByRole('button', { name: 'change' }).click();

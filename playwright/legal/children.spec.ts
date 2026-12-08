@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
+import { SCHOLAR_CLOSED_REASON, SCHOLAR_ENROLLMENT_OPEN } from '../support/scholar';
 
 /**
  * A parent or guardian must confirm they are one before any child detail is collected, the
@@ -18,6 +19,7 @@ async function toChildStep(page: Page) {
 }
 
 test('Scholar wizard: guardian box is unticked, explained, and Continue stays off until it is ticked', async ({ page }) => {
+  test.skip(!SCHOLAR_ENROLLMENT_OPEN, SCHOLAR_CLOSED_REASON);
   await toChildStep(page);
 
   const notice = page.getByTestId('child-data-notice');
@@ -42,6 +44,7 @@ test('Scholar wizard: guardian box is unticked, explained, and Continue stays of
 });
 
 test('/request Scholar: the guardian question is required and says what it agrees to', async ({ page }) => {
+  test.skip(!SCHOLAR_ENROLLMENT_OPEN, SCHOLAR_CLOSED_REASON);
   await page.goto('/request?service=scholar');
   const q = page.locator('#details-guardian_confirmed');
   await expect(q).toBeVisible();
@@ -58,6 +61,7 @@ test('household request: guardian wording, Privacy and Terms links, health-info 
 });
 
 test('no form on the Scholar pages asks for a child\'s own email, phone or login', async ({ page }) => {
+  test.skip(!SCHOLAR_ENROLLMENT_OPEN, SCHOLAR_CLOSED_REASON);
   await toChildStep(page);
   const names = await page.locator('input, textarea, select').evaluateAll((els) =>
     els.map((e) => `${(e as HTMLInputElement).name} ${e.id}`.toLowerCase()),

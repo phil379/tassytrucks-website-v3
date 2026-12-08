@@ -63,6 +63,12 @@ export default defineConfig({
        */
       TRIP_REQUEST_RATE_LIMIT: '1000',
       /**
+       * A KNOWN staff-booking secret, so the Winnie specs can mint a staff
+       * marker (playwright/support/staff-marker.ts) and reach the staff form
+       * while the public sits on the join list. Deliberately not the real one.
+       */
+      STAFF_BOOKING_SECRET: 'pw-staff-secret',
+      /**
        * Same reason, second route. /api/facility-signup allows 5 per IP per
        * hour; the facility spec posts nine times from one loopback address, so
        * the later tests 429 for a reason unrelated to what they assert. That is
@@ -201,6 +207,8 @@ export default defineConfig({
       timeout: 60_000,
       env: {
         GOOGLE_MAPS_API_KEY: 'pw-fake-maps-key',
+        /** Same known staff-booking secret as the 3941 server: the address/price specs mint markers too. */
+        STAFF_BOOKING_SECRET: 'pw-staff-secret',
         SUPABASE_URL: 'http://127.0.0.1:3946',
         SUPABASE_SERVICE_ROLE_KEY: 'stub',
         RESEND_API_KEY: '',

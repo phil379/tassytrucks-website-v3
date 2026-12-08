@@ -11,10 +11,10 @@ import BreedCombobox from '@/components/request/BreedCombobox';
 const SPECIES = [
   { value: 'dog', label: 'Dog' },
   { value: 'cat', label: 'Cat' },
-  { value: 'rabbit', label: 'Rabbit' },
-  { value: 'bird', label: 'Bird' },
-  { value: 'reptile', label: 'Reptile' },
-  { value: 'other', label: 'Other' },
+  { value: 'rabbit', label: 'Rabbit', soon: true },
+  { value: 'bird', label: 'Bird', soon: true },
+  { value: 'reptile', label: 'Reptile', soon: true },
+  { value: 'other', label: 'Other', soon: true },
 ] as const;
 
 /**
@@ -165,7 +165,12 @@ export default function PatientForm({ kind }: { kind: string }) {
               value={species}
               onChange={(e) => setSpecies(e.target.value)}
             >
-              {SPECIES.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
+              {SPECIES.map((o) => (
+                <option key={o.value} value={o.value} disabled={'soon' in o && o.soon}>
+                  {o.label}
+                  {'soon' in o && o.soon ? ' — coming soon' : ''}
+                </option>
+              ))}
             </select>
           </div>
           <div>

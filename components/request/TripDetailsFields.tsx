@@ -160,8 +160,9 @@ function Row({
         <select {...shared}>
           <option value="">Select…</option>
           {field.options?.map((option) => (
-            <option key={option.value} value={option.value}>
+            <option key={option.value} value={option.value} disabled={option.soon}>
               {option.label}
+              {option.soon ? ' — coming soon' : ''}
             </option>
           ))}
         </select>

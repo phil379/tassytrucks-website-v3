@@ -61,11 +61,13 @@ export function cleanWinnieServices(input: unknown): WinnieService[] {
   return WINNIE_SERVICES.filter((s) => seen.has(s.key) && SERVICE_KEYS.includes(s.key)).map((s) => s.key);
 }
 
-export const WINNIE_PET_TYPES = [
+export const WINNIE_PET_TYPES: readonly { key: 'dog' | 'cat' | 'other'; label: string; soon?: boolean }[] = [
   { key: 'dog', label: 'Dog' },
   { key: 'cat', label: 'Cat' },
-  { key: 'other', label: 'Other' },
-] as const;
+  // Dogs and cats only at launch (Phil, Dec 7, 2026); "Other" stays visible
+  // but frozen until coverage confirms more species in writing.
+  { key: 'other', label: 'Other', soon: true },
+];
 
 export type WinniePetType = (typeof WINNIE_PET_TYPES)[number]['key'];
 

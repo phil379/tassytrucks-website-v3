@@ -13,26 +13,21 @@ import { z } from 'zod';
  * will cost when it opens; the list itself promises nothing but a call back.
  *
  * ─────────────────────────────────────────────────────────────────────────
- * STORAGE GAP — READ BEFORE RELYING ON THIS LIST.
+ * STORAGE — the list has a table now (Phil approved 2026-12-06).
  *
- * Scholar's join list writes to a table (scholar_household_requests). No
- * equivalent table exists for Winnie, and none of the existing tables can
- * honestly hold a pet lead: scholar_household_requests is child/school
- * shaped, trip_requests would surface in dispatch as a booking, and
- * notification_log is an email-attempt log. Creating a `winnie_waitlist`
- * table needs a migration Phil approves and applies (repo precedent:
- * docs/migrations_pending/), and that has NOT happened yet.
- *
- * Until it does, POST /api/winnie-waitlist captures the lead through the
- * operator notification pipeline only (notifyOperatorWinnieWaitlist: ntfy
- * push + Zapier + the operator email, which carries the full lead under
- * its reference). That makes the operator mailbox the list of record —
- * workable at waitlist volume, not queryable, and the known price of
- * flipping the surfaces before the table exists. When the table lands,
- * the route gains its insert next to the marker in
- * app/api/winnie-waitlist/route.ts and this banner comes out.
+ * POST /api/winnie-waitlist inserts the lead into public.winnie_waitlist
+ * FIRST (migration 20261206T2315_winnie_waitlist) and only then sends the
+ * operator notification, exactly like Scholar's household route. Before
+ * that table landed, the lead existed only as the operator notification
+ * email, so joins from that era (Nov–Dec 2026) are found in the mailbox,
+ * not the table. The insert is the capture: if it fails, the route
+ * answers a failure and tells the owner to call — there is no success
+ * shape reachable from an error.
  * ─────────────────────────────────────────────────────────────────────────
  */
+
+/** The table the join list writes to (migration 20261206T2315). */
+export const WINNIE_WAITLIST_TABLE = 'winnie_waitlist';
 
 /** Status word the API returns for a captured lead. Not a booking status. */
 export const WINNIE_WAITLIST_STATUS = 'waitlist' as const;

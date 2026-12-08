@@ -1,5 +1,6 @@
 import { test, expect, type APIRequestContext } from '@playwright/test';
 import { fillWhen } from '../support/when';
+import { staffWinnieUrl } from '../support/staff-marker';
 
 /**
  * Trip Request pipeline.
@@ -11,7 +12,11 @@ import { fillWhen } from '../support/when';
 
 // 'guardian' is deliberately absent: Tassy Guardian needs CNA-trained drivers
 // the company does not have, so it is not requestable.
-const SERVICES = ['care', 'recovery', 'concierge', 'winnie', 'scholar'] as const;
+// 'winnie' and 'scholar' are absent too, for the opposite reason: both lines
+// exist, but neither form is public right now — Winnie's sits behind the staff
+// marker and Scholar's behind the closed enrollment — so each gets its own
+// test below instead of the shared loop.
+const SERVICES = ['care', 'recovery', 'concierge'] as const;
 
 const MEDICAL_WARNING = 'Please do not include medical details, diagnoses, or procedure names.';
 const CONFIRMATION = 'The price is agreed before we move, and dispatch assigns your driver within 2 hours during business hours.';
@@ -120,43 +125,73 @@ async function fillMinimalValidForm(page: import('@playwright/test').Page) {
 
 // ── Form rendering ───────────────────────────────────────────────────────────
 
+async function expectFormPreselects(page: import('@playwright/test').Page, url: string, service: string) {
+  const res = await page.goto(url);
+  expect(res?.status(), 'status 200').toBe(200);
+
+  await expect(page.locator('h1')).toHaveText('Request a ride');
+  /**
+   * Arriving with an honoured ?service= now STATES the choice rather than
+   * re-offering it (docs/scholar-ux-fixes-2026-09-29.md), so the value lives
+   * on a hidden input and the <select> only appears after "change". What
+   * matters is unchanged: the line the visitor asked for is the line that
+   * will submit.
+   */
+  await expect(page.locator('input[type="hidden"][name="serviceLine"]')).toHaveValue(service);
+  await page.getByRole('button', { name: 'change' }).click();
+  await expect(page.locator('#serviceLine')).toHaveValue(service);
+
+  // Every field the brief specifies, in the form.
+  for (const id of [
+    'pickupAddress',
+    'dropoffAddress',
+    'requestedAt',
+    'passengers',
+    'mobility',
+    'vehicleNotes',
+    'contactFirstName',
+    'contactLastName',
+    'contactPhone',
+    'contactEmail',
+  ]) {
+    await expect(page.locator(`#${id}`), `#${id} present`).toBeVisible();
+  }
+
+  await expect(page.getByRole('button', { name: 'Request a Ride' })).toBeVisible();
+  await expect(page.getByText(CONFIRMATION, { exact: false })).toBeVisible();
+}
+
 for (const service of SERVICES) {
   test(`form renders and preselects service=${service}`, async ({ page }) => {
-    const res = await page.goto(`/request?service=${service}`);
-    expect(res?.status(), 'status 200').toBe(200);
-
-    await expect(page.locator('h1')).toHaveText('Request a ride');
-    /**
-     * Arriving with an honoured ?service= now STATES the choice rather than
-     * re-offering it (docs/scholar-ux-fixes-2026-09-29.md), so the value lives
-     * on a hidden input and the <select> only appears after "change". What
-     * matters is unchanged: the line the visitor asked for is the line that
-     * will submit.
-     */
-    await expect(page.locator('input[type="hidden"][name="serviceLine"]')).toHaveValue(service);
-    await page.getByRole('button', { name: 'change' }).click();
-    await expect(page.locator('#serviceLine')).toHaveValue(service);
-
-    // Every field the brief specifies, in the form.
-    for (const id of [
-      'pickupAddress',
-      'dropoffAddress',
-      'requestedAt',
-      'passengers',
-      'mobility',
-      'vehicleNotes',
-      'contactFirstName',
-      'contactLastName',
-      'contactPhone',
-      'contactEmail',
-    ]) {
-      await expect(page.locator(`#${id}`), `#${id} present`).toBeVisible();
-    }
-
-    await expect(page.getByRole('button', { name: 'Request a Ride' })).toBeVisible();
-    await expect(page.getByText(CONFIRMATION, { exact: false })).toBeVisible();
+    await expectFormPreselects(page, `/request?service=${service}`, service);
   });
 }
+
+test('form renders and preselects service=winnie', async ({ page }) => {
+  // The Winnie form is staff-only while the line sits on its join list: the
+  // public link redirects (next test), a signed staff marker reaches the form.
+  await expectFormPreselects(page, staffWinnieUrl(), 'winnie');
+});
+
+test('service=winnie without a staff marker lands on the Winnie page, not the form', async ({ page }) => {
+  await page.goto('/request?service=winnie');
+  await expect(page).toHaveURL(/\/winnie$/);
+  await expect(page.locator('input[type="hidden"][name="serviceLine"]')).toHaveCount(0);
+});
+
+test('service=winnie with a forged staff marker lands on the Winnie page, not the form', async ({ page }) => {
+  // An unsigned string is worth exactly nothing: the redirect stands, byte
+  // for byte, as if the parameter were absent.
+  await page.goto('/request?service=winnie&staff=v1.1.deadbeef');
+  await expect(page).toHaveURL(/\/winnie$/);
+  await expect(page.locator('input[type="hidden"][name="serviceLine"]')).toHaveCount(0);
+});
+
+test('service=scholar lands on /school while enrollment is closed', async ({ page }) => {
+  await page.goto('/request?service=scholar');
+  await expect(page).toHaveURL(/\/school$/);
+  await expect(page.locator('input[type="hidden"][name="serviceLine"]')).toHaveCount(0);
+});
 
 test('the submit button never says "Book"', async ({ page }) => {
   await page.goto('/request');
@@ -180,7 +215,7 @@ test('wait-time copy shows for recovery ONLY', async ({ page }) => {
   await page.goto('/request?service=concierge');
   await expect(page.getByText(WAIT_COPY, { exact: false })).toHaveCount(0);
 
-  await page.goto('/request?service=pet');
+  await page.goto(staffWinnieUrl());
   await expect(page.getByText(WAIT_COPY, { exact: false })).toHaveCount(0);
 });
 
@@ -237,13 +272,36 @@ test.describe('Care payment method', () => {
     expect(body.fieldErrors['careIntake.payer']).toContain('not available yet');
   });
 
-  test('a minor date of birth is refused on a Care request', async ({ request }) => {
+  test('an unaccompanied minor date of birth is refused on a Care request', async ({ request }) => {
+    // The age rule (Phil, 2026-06-19, clarified 2026-11-18): a patient under
+    // 18 never rides ALONE. Unaccompanied, the request is refused with the
+    // ride-along message — not the old flat "18 or older".
     const res = await request.post('/api/trip-request', {
       data: { ...validPayload('pw-minor-refused'), careIntake: { payer: 'self', dob: '2015-05-05' } },
     });
     expect(res.status()).toBe(400);
     const body = await res.json();
-    expect(body.fieldErrors['careIntake.dob']).toContain('18 or older');
+    expect(body.fieldErrors['careIntake.dob']).toContain('must ride with a parent or responsible adult');
+  });
+
+  test('an accompanied minor is accepted on a Care request', async ({ request }) => {
+    // The other half of the same rule: with a named responsible adult riding
+    // along, the minor's booking goes through like any other.
+    const res = await request.post('/api/trip-request', {
+      data: {
+        ...validPayload('pw-minor-accompanied'),
+        careIntake: {
+          payer: 'self',
+          dob: '2015-05-05',
+          accompaniedByAdult: true,
+          accompanyingAdultName: 'Maria Santos',
+        },
+      },
+    });
+    const body = await res.json();
+    const dobError = body.fieldErrors?.['careIntake.dob'] ?? '';
+    expect(dobError).not.toContain('must ride with a parent or responsible adult');
+    expect(dobError).not.toContain('18 or older');
   });
 
   test('care intake is refused on any other service line', async ({ request }) => {
@@ -539,8 +597,9 @@ test('service pages route their CTA to the matching service line', async ({ page
     '/recover': 'service=recovery',
     '/vip': 'service=concierge',
     '/renew': 'service=concierge',
-    '/winnie': 'service=winnie',
-    '/school': 'service=scholar',
+    // Winnie is not booking yet: its pages route to the join list on /winnie,
+    // not to a request form the line cannot honour.
+    '/winnie': '#join-list',
   };
 
   for (const [path, fragment] of Object.entries(expected)) {
@@ -550,6 +609,11 @@ test('service pages route their CTA to the matching service line', async ({ page
     );
     expect(hrefs.some((h) => h.includes(fragment)), `${path} → ${fragment}`).toBe(true);
   }
+
+  // Scholar converts on its own page now: /school carries the seat
+  // reservation form, not a link into the parked wizard.
+  await page.goto('/school');
+  await expect(page.getByTestId('reservation-form')).toBeVisible();
 });
 
 // ── /ops ─────────────────────────────────────────────────────────────────────

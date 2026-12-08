@@ -1,5 +1,6 @@
 import { test, expect, type APIRequestContext, type Page } from '@playwright/test';
 import { FORBIDDEN_CLINICAL_KEYS, SCHOOL_PLANS, SCHOOL_POLICIES, restoreStep, to24h } from '@/lib/school-plans';
+import { SCHOLAR_CLOSED_REASON, SCHOLAR_ENROLLMENT_OPEN } from '../support/scholar';
 
 /**
  * Tassy Scholar — the wizard ported from TassyOps 2026-09-29.
@@ -92,36 +93,32 @@ test.afterAll(async ({ playwright }) => {
 
 /* ── routing ──────────────────────────────────────────────────────────────── */
 
-test('each of the three plan slugs resolves', async ({ page }) => {
+/**
+ * Enrollment is CLOSED (Phil, 2026-11-17): /school/book/<plan> is a bare
+ * redirect('/school') for every slug, known or not, and the Scholar doors
+ * into /request land on /school too. These specs pin the redirect itself —
+ * links already in the wild must keep landing somewhere real — while the
+ * wizard specs below skip until SCHOLAR_ENROLLMENT_OPEN flips.
+ */
+test('each of the three plan slugs lands on /school', async ({ page }) => {
   for (const plan of SCHOOL_PLANS) {
-    const res = await page.goto(`/school/book/${plan.slug}`);
-    expect(res?.status(), plan.slug).toBe(200);
-    await expect(page.getByRole('heading', { name: plan.planLabel })).toBeVisible();
+    await page.goto(`/school/book/${plan.slug}`);
+    expect(new URL(page.url()).pathname, plan.slug).toBe('/school');
   }
 });
 
-test('an unknown slug redirects to the plans, it does not 404', async ({ page }) => {
-  await page.goto('/school/book/not-a-real-plan');
-  await expect(page).toHaveURL(/\/school\/book$/);
-  await expect(page.getByRole('heading', { name: /Daily school transport/i })).toBeVisible();
+test('an unknown slug lands on /school, it does not 404', async ({ page }) => {
+  const res = await page.goto('/school/book/not-a-real-plan');
+  expect(res?.status(), 'the /school page itself answers').toBe(200);
+  expect(new URL(page.url()).pathname).toBe('/school');
 });
 
-test('a legacy ?plan= link still resolves to the wizard', async ({ page }) => {
+test('a legacy ?plan= link lands on /school, it does not break', async ({ page }) => {
   await page.goto('/request?service=scholar&plan=full-year');
-  /**
-   * Assert the PATH. Next forwards the original query string through a
-   * redirect, so the landing URL keeps ?service=scholar&plan=full-year. The
-   * wizard ignores both, and keeping them means the referrer still carries the
-   * attribution the link was written with — so this is the behaviour to pin,
-   * not a bug to paper over.
-   */
-  await expect(page, 'links already in the wild must not break').toHaveURL(
-    /\/school\/book\/full-year(\?|$)/,
-  );
-  expect(new URL(page.url()).pathname).toBe('/school/book/full-year');
-  // And a bare ?service=scholar still reaches the one-off request form.
+  expect(new URL(page.url()).pathname, 'links already in the wild must not break').toBe('/school');
+  // And a bare ?service=scholar lands in the same place.
   await page.goto('/request?service=scholar');
-  await expect(page).toHaveURL(/\/request\?service=scholar$/);
+  expect(new URL(page.url()).pathname).toBe('/school');
 });
 
 /* ── the wizard ───────────────────────────────────────────────────────────── */
@@ -169,6 +166,7 @@ async function fillStep3FullYear(page: Page) {
 }
 
 test('all seven policies must be accepted before step 5 unlocks', async ({ page }) => {
+  test.skip(!SCHOLAR_ENROLLMENT_OPEN, SCHOLAR_CLOSED_REASON);
   await gotoWizard(page);
   await fillStep1(page);
   await fillStep2(page);
@@ -189,6 +187,7 @@ test('all seven policies must be accepted before step 5 unlocks', async ({ page 
 });
 
 test('sessionStorage resumes steps 1-5 and never step 6', async ({ page }) => {
+  test.skip(!SCHOLAR_ENROLLMENT_OPEN, SCHOLAR_CLOSED_REASON);
   await gotoWizard(page);
   await fillStep1(page);
   await fillStep2(page);
@@ -223,6 +222,7 @@ test('restoreStep never returns a submitted or invalid step', () => {
 /* ── THE regression guard ─────────────────────────────────────────────────── */
 
 test('a failed booking never says "You\'re all set"', async ({ page }) => {
+  test.skip(!SCHOLAR_ENROLLMENT_OPEN, SCHOLAR_CLOSED_REASON);
   await gotoWizard(page);
 
   /**
@@ -382,6 +382,7 @@ test('the payload accepts no medication, diagnosis or condition field', async ({
 });
 
 test('the wizard asks for nothing clinical', async ({ page }) => {
+  test.skip(!SCHOLAR_ENROLLMENT_OPEN, SCHOLAR_CLOSED_REASON);
   const clinical = /allerg|medication|diagnos|condition|IEP|504|prescription/i;
   await gotoWizard(page);
   await fillStep1(page);

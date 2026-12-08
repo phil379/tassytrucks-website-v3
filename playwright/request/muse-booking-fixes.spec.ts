@@ -1,5 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { PLACES, stubPlaces } from '../support/maps-stub';
+import { staffWinnieUrl } from '../support/staff-marker';
+import { SCHOLAR_CLOSED_REASON, SCHOLAR_ENROLLMENT_OPEN } from '../support/scholar';
 
 /**
  * The booking-flow findings from Muse's v3 testing report (2026-11-13), pinned.
@@ -132,7 +134,7 @@ test.describe('with address suggestions', () => {
   });
 
   test('F21: a complete typed address prices the trip without tapping a suggestion', async ({ page }) => {
-    await page.goto('/request?service=winnie');
+    await page.goto(staffWinnieUrl());
     await page.locator('#pickupAddress').fill(`${PLACES.tourmaline!.main}, Charlotte, NC 28213`);
     await page.locator('#dropoffAddress').fill(`${PLACES.aransas!.main}, Charlotte, NC`);
     await page.locator('#contactFirstName').click(); // leave the field, as a typist does
@@ -141,7 +143,7 @@ test.describe('with address suggestions', () => {
   });
 
   test('F21: a partial typed address is not guessed at; the rider is told to tap it', async ({ page }) => {
-    await page.goto('/request?service=winnie');
+    await page.goto(staffWinnieUrl());
     await page.locator('#pickupAddress').fill('1220 Tourmaline');
     await page.locator('#contactFirstName').click();
     await expect(page.getByTestId('pickupAddress-pick-hint')).toBeVisible();
@@ -151,7 +153,7 @@ test.describe('with address suggestions', () => {
   // Muse item 24 (re-test): "2513 Pruitt St" with no city never priced, on either address.
   test('item 24: a street address typed with no city prices the trip, on pickup and destination', async ({ page }) => {
     for (const service of ['care', 'recovery', 'winnie', 'concierge']) {
-      await page.goto(`/request?service=${service}`);
+      await page.goto(service === 'winnie' ? staffWinnieUrl() : `/request?service=${service}`);
       await page.locator('#pickupAddress').pressSequentially(PLACES.tourmaline!.main, { delay: 5 });
       await page.keyboard.press('Tab');
       await page.locator('#dropoffAddress').pressSequentially(PLACES.aransas!.main, { delay: 5 });
@@ -222,7 +224,7 @@ test.describe('with address suggestions', () => {
 });
 
 test('Winnie: a second pet brings up its own structured questions, and one pet hides them again', async ({ page }) => {
-  await page.goto('/request?service=winnie');
+  await page.goto(staffWinnieUrl());
   await expect(page.locator('#details-pet_2_name')).toHaveCount(0);
   await page.locator('#passengers').fill('2');
   await expect(page.locator('#details-pet_2_name')).toBeVisible();
@@ -250,17 +252,32 @@ test('wheelchair: the chair questions appear only for a wheelchair ride', async 
 });
 
 test('F20: every booking form says how the ride is paid', async ({ page }) => {
-  for (const service of ['recovery', 'winnie', 'concierge', 'scholar']) {
+  // Pay at booking (Phil, 2026-11-20): on the firm-price lines the form now
+  // carries the pay-at-booking sentence (lib/trip-request.ts COPY.howYouPayAtBooking)
+  // — the price is shown before you book and paid when you book, on Stripe's
+  // page. The old "we confirm first, then send a link" wording survives only
+  // on the review-first lines. Scholar left this loop with its enrollment
+  // (its form is parked; see F22 below).
+  for (const service of ['recovery', 'concierge']) {
     await page.goto(`/request?service=${service}`);
+    await expect(page.getByTestId('how-you-pay'), service).toContainText(
+      'you pay it when you book, on a secure payment page',
+    );
     await expect(page.getByTestId('how-you-pay'), service).toContainText('No card is taken on this form.');
-    // Muse item 29: Scholar says it in the same words as the others, plus its monthly fact.
-    await expect(page.getByTestId('how-you-pay'), service).toContainText('first, then send a secure link to pay.');
   }
+  // Winnie is a pay-at-booking line too; its form is reached the staff way.
+  await page.goto(staffWinnieUrl());
+  await expect(page.getByTestId('how-you-pay'), 'winnie').toContainText(
+    'you pay it when you book, on a secure payment page',
+  );
+  await expect(page.getByTestId('how-you-pay'), 'winnie').toContainText('No card is taken on this form.');
   await page.goto('/request?service=care');
+  await expect(page.locator('form')).toContainText('you pay it when you book, on a secure payment page');
   await expect(page.locator('form')).toContainText('No card is taken on this form.');
 });
 
 test('F22: Scholar shows a price before the first question, on the plan page and on the form', async ({ page }) => {
+  test.skip(!SCHOLAR_ENROLLMENT_OPEN, SCHOLAR_CLOSED_REASON);
   await page.goto('/school/book/full-year');
   await expect(page.getByTestId('scholar-plan-price')).toContainText('$850 / month');
   await page.goto('/school/book/weekly');

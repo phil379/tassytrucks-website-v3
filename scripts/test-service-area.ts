@@ -11,6 +11,7 @@ import {
   serviceAreaMiles,
 } from '../lib/service-area';
 import { NEEDS_PRICE_MARKER, needsPriceNote } from '../lib/price-fallback';
+import { SERVICE_AREA } from '../lib/copy';
 import { buildRequesterText } from '../lib/notifications';
 
 let n = 0;
@@ -36,6 +37,15 @@ t('the anchor, the ring and the customer sentence are exactly what was agreed', 
     'This pickup is outside our Charlotte service area, so this is not a confirmed booking. We will call you with a quote.',
   );
   assert.equal(OUT_OF_AREA_MARKER, '[OUT OF AREA]');
+});
+
+t('the published service area is the ruled wording: county rule kept, three towns named, no others', () => {
+  // Phil, 2026-12-09: keep Charlotte + Mecklenburg County (not the six counties) and name
+  // Huntersville, Concord and Mount Holly. Concord (Cabarrus) and Mount Holly (Gaston) are outside
+  // the county, so neither may read as inside Mecklenburg.
+  assert.equal(SERVICE_AREA, 'Charlotte and Mecklenburg County, including Huntersville, and nearby Concord and Mount Holly');
+  assert.doesNotMatch(SERVICE_AREA, /Gaston|Lincoln|Iredell|Cabarrus|Union|Matthews|Pineville|Gastonia/);
+  assert.doesNotMatch(SERVICE_AREA, /including[^,]*(Concord|Mount Holly)/);
 });
 
 t('inside the ring: Charlotte pickups are not flagged', () => {

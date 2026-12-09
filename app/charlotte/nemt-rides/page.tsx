@@ -2,17 +2,22 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import LandingPageShell from '@/components/seo/LandingPageShell';
 import { seoRequest } from '@/lib/request-links';
+import RateTable, { returnRows } from '@/components/pricing/RateTable';
+import { CARE } from '@/lib/quote';
 import { SERVICE_AREA } from '@/lib/copy';
 
 export const metadata: Metadata = {
-  title: 'NEMT in Charlotte NC — Request Medical Transport',
+  title: 'NEMT in Charlotte NC — Non-Emergency Medical Transportation',
   description:
-    'Non-emergency medical transportation in Charlotte NC. Veteran-owned, ambulatory and wheelchair rides. Request online or call (704) 941-8508.',
+    'Non-emergency medical transportation (NEMT) in Charlotte NC: doctor visits, therapy, imaging, dialysis. Private pay, firm price first. Call (704) 941-8508.',
   alternates: { canonical: '/charlotte/nemt-rides' },
   openGraph: { type: 'website', url: '/charlotte/nemt-rides', images: ['/og-image/nemt-rides'] },
 };
 
 const CTA_HREF = seoRequest('nemt', { source: 'seo-nemt' });
+
+/** Derived from the Care rate card in lib/quote.ts, never typed: reprice there and this follows. */
+const CARE_ROWS = returnRows(CARE);
 
 export default function NemtRidesPage() {
   return (
@@ -22,7 +27,7 @@ export default function NemtRidesPage() {
       eyebrow="NEMT · Charlotte, North Carolina"
       h1="NEMT in Charlotte, NC — Medical Rides You Can Set Your Watch By"
       heroSubtitle="Non-emergency medical transportation for Charlotte patients and the families who coordinate their care — bookable tonight, on the road tomorrow."
-      quickAnswer="NEMT (non-emergency medical transportation) gets you to medical appointments when you can't drive yourself — dialysis, follow-ups, infusions, therapy. Tassy Transportation provides ambulatory NEMT, and books wheelchair-accessible NEMT in partner-network vehicles, across Charlotte and Mecklenburg County, with phone dispatch at (704) 941-8508. The price is agreed before we move, and dispatch assigns your driver within 2 hours during business hours."
+      quickAnswer="NEMT (non-emergency medical transportation) gets you to medical appointments when you can't drive yourself — doctor visits, therapy, imaging, dialysis and other recurring treatments. Tassy Transportation provides ambulatory NEMT, and books wheelchair-accessible NEMT in partner-network vehicles, across Charlotte and Mecklenburg County, with phone dispatch at (704) 941-8508. Rides are private pay. Book at least 4 hours ahead. The price is agreed before we move, and dispatch assigns your driver within 2 hours during business hours."
       ctaText="Request a medical ride"
       ctaHref={CTA_HREF}
       schemaServiceType="Non-Emergency Medical Transportation"
@@ -75,6 +80,68 @@ export default function NemtRidesPage() {
                   facility partnership page
                 </Link>{' '}
                 explains how contracting works.
+              </p>
+            </>
+          ),
+        },
+        {
+          h2: 'The appointments we drive to',
+          body: (
+            <>
+              <p>
+                NEMT is the catch-all for every medical trip that is not an
+                emergency. In practice that means four kinds of ride.
+              </p>
+              <p>
+                <strong>Doctor and specialist appointments.</strong> Primary
+                care, cardiology, eye exams, dental work, pre-op visits and
+                follow-ups. One way or there and back.
+              </p>
+              <p>
+                <strong>Therapy.</strong> Physical, occupational and speech
+                therapy, usually two or three visits a week for a set number
+                of weeks. We book the whole run at once.
+              </p>
+              <p>
+                <strong>Imaging and lab work.</strong> MRI, CT, X-ray,
+                mammograms and blood draws, where the appointment is short and
+                the timing is fixed.
+              </p>
+              <p>
+                <strong>Recurring treatments.</strong>{' '}
+                <Link href="/charlotte/dialysis-transport" className="underline decoration-[color:var(--gold)] underline-offset-2">
+                  Dialysis
+                </Link>
+                ,{' '}
+                <Link href="/charlotte/chemotherapy-transport" className="underline decoration-[color:var(--gold)] underline-offset-2">
+                  infusion and radiation
+                </Link>
+                , and wound care, on the same days every week. If you were
+                sedated for a procedure, you need a different ride: see{' '}
+                <Link href="/charlotte/post-surgery-transport" className="underline decoration-[color:var(--gold)] underline-offset-2">
+                  post-surgery transport
+                </Link>
+                .
+              </p>
+            </>
+          ),
+        },
+        {
+          h2: 'Private pay today, and where Medicaid stands',
+          body: (
+            <>
+              <p>
+                Tassy Care is private pay. You see a firm price before you
+                book, it is agreed before we move, and you pay by card on a
+                secure payment page. There is no meter and no surge.
+              </p>
+              <p>
+                We are not a Medicaid or Medicare provider today, so we cannot
+                bill either one for your ride. If you have Medicaid
+                transportation benefits, your plan arranges those rides through
+                its own broker, and that is the number to call for a covered
+                trip. If you would rather pay for a ride you can schedule
+                yourself, that is what we do.
               </p>
             </>
           ),
@@ -133,17 +200,53 @@ export default function NemtRidesPage() {
           body: (
             <p>
               We serve {SERVICE_AREA} &mdash; Uptown, South End, University
-              City, Steele Creek, Ballantyne. If your appointment is
-              at a major Charlotte hospital campus or a neighborhood clinic, we have
-              almost certainly been there this week.
+              City, Steele Creek, Ballantyne. That includes the major
+              hospital campuses at Atrium Health Carolinas Medical Center,
+              Atrium Health Mercy and Novant Health Presbyterian, and the
+              clinics, imaging centers, therapy offices and dialysis centers
+              around them. For a trip beyond the county, call (704) 941-8508
+              and dispatch will quote it case by case.
             </p>
           ),
         },
       ]}
+      beforeFaq={
+        <section className="border-b border-line">
+          <div className="container-x py-12">
+            <h2 className="h-section max-w-2xl">What an NEMT ride costs</h2>
+            <p className="ink-soft mt-3 max-w-2xl leading-relaxed">
+              Priced by distance, private pay. You get the number before you book and it does
+              not move afterwards &mdash; no meter and no surge.
+            </p>
+            <div className="mt-7 max-w-2xl">
+              <RateTable
+                id="nemt-pricing"
+                heading="Tassy Care"
+                note="For riders who walk to the vehicle, with a cane, a walker or a steady arm. Add-ons for early mornings, nights, weekends and holidays are shown before you book."
+                colA="One way"
+                colASub="door to door"
+                colB="There and back"
+                colBSub="same day"
+                rows={CARE_ROWS}
+                href={CTA_HREF}
+                cta="Request a medical ride"
+              />
+            </div>
+            <p className="ink-mute mt-4 max-w-2xl text-sm">
+              Wheelchair rides, Treatment Day and the ride home after a procedure are priced
+              on their own tables &mdash;{' '}
+              <Link className="underline" href="/pricing">
+                see full pricing
+              </Link>
+              .
+            </p>
+          </div>
+        </section>
+      }
       faqs={[
         {
           q: 'How far in advance do I need to book a NEMT ride in Charlotte?',
-          a: 'For routine appointments, booking the day before is ideal. We accept same-day requests whenever a vehicle is available — call (704) 941-8508 and dispatch will tell you honestly whether we can make the window.',
+          a: 'At least 4 hours before pickup, and the day before is better for routine appointments. For a same-day ride inside that window, call (704) 941-8508 and dispatch will tell you honestly whether we can make it.',
         },
         {
           q: 'Does Tassy Transportation accept Medicaid for NEMT rides?',

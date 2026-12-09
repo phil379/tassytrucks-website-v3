@@ -8,9 +8,9 @@ import { seoRequest } from '@/lib/request-links';
 import { SERVICE_AREA } from '@/lib/copy';
 
 export const metadata: Metadata = {
-  title: 'Wheelchair Transport in Charlotte NC',
+  title: 'Wheelchair Transportation in Charlotte NC',
   description:
-    'Wheelchair rides in Charlotte NC, run in ramp-equipped vehicles from our partner network. Door-through-door help, companions welcome. Call (704) 941-8508.',
+    'Wheelchair transportation in Charlotte NC, in ramp-equipped vehicles from our partner network. Manual and power chairs, door-through-door. (704) 941-8508.',
   alternates: { canonical: '/charlotte/wheelchair-transport' },
   openGraph: { type: 'website', url: '/charlotte/wheelchair-transport', images: ['/og-image/wheelchair-transport'] },
 };
@@ -31,7 +31,7 @@ export default function WheelchairTransportPage() {
       eyebrow="Wheelchair Transport · Charlotte, North Carolina"
       h1="Wheelchair Transport in Charlotte, NC — Accessible Rides, Door Through Door"
       heroSubtitle="Ramp-equipped vehicles from our partner network, and dispatch that asks the right questions before the van ever rolls."
-      quickAnswer="Wheelchair transport is a scheduled ride in a ramp-equipped vehicle, for riders who travel in their wheelchair. Tassy Transportation books wheelchair-accessible transport across Charlotte and Mecklenburg County, run in ramp-equipped vehicles from our partner network, with phone dispatch at (704) 941-8508. The price is agreed before we move, and dispatch assigns your driver within 2 hours during business hours."
+      quickAnswer="Wheelchair transportation is a scheduled ride in a ramp-equipped vehicle, for riders who travel in their wheelchair. Tassy Transportation books wheelchair-accessible transport across Charlotte and Mecklenburg County, run in ramp-equipped vehicles from our partner network, with phone dispatch at (704) 941-8508. Tassy owns no wheelchair van: every wheelchair ride is run by a partner. Book at least 4 hours ahead. The price is agreed before we move, and dispatch assigns your driver within 2 hours during business hours."
       ctaText="Request a wheelchair ride"
       ctaHref={CTA_HREF}
       schemaServiceType="Wheelchair Accessible Transportation"
@@ -47,7 +47,11 @@ export default function WheelchairTransportPage() {
                 never transfer out of your chair unless you choose to.
               </p>
               <p>
-                {WAV_PARTNER_LINE} Tassy Transportation books them as a core part
+                {WAV_PARTNER_LINE} We say that plainly because it matters:
+                Tassy owns no wheelchair van. The vehicle that comes to your
+                door belongs to a partner, and dispatch confirms one is
+                available for your chair before your ride is confirmed.
+                Tassy Transportation books these rides as a core part
                 of our{' '}
                 <Link href="/nemt" className="underline decoration-[color:var(--gold)] underline-offset-2">
                   non-emergency medical transportation
@@ -152,7 +156,8 @@ export default function WheelchairTransportPage() {
               We serve {SERVICE_AREA} &mdash; Uptown, South End, University
               City, Steele Creek, Ballantyne.
               Appointments at major campuses like Atrium Health Carolinas
-              Medical Center or Novant Health Presbyterian, neighborhood
+              Medical Center, Atrium Health Mercy or Novant Health
+              Presbyterian, dialysis centers, neighborhood
               clinics, therapy offices, and family gatherings are all standard
               territory. For trips beyond that range, call (704) 941-8508 and
               dispatch will quote it straight.
@@ -204,6 +209,10 @@ export default function WheelchairTransportPage() {
           a: 'Yes. When you book, dispatch asks whether your chair is power or manual, plus approximate dimensions and weight, so we can match the ride to a partner vehicle that fits your chair.',
         },
         {
+          q: 'Does Tassy own the wheelchair vans?',
+          a: 'No. Tassy owns no wheelchair van. Wheelchair rides are run in ramp-equipped vehicles from our partner network: you book and pay through Tassy, and dispatch confirms a partner vehicle that fits your chair before your ride is confirmed.',
+        },
+        {
           q: 'Can a family member or aide ride along?',
           a: 'Yes — companion riders are welcome in a standard seat. Just mention the companion when you book so we plan the space. There is no special process; the booking works the same way.',
         },
@@ -213,7 +222,7 @@ export default function WheelchairTransportPage() {
         },
         {
           q: 'How far in advance should I book a wheelchair ride in Charlotte?',
-          a: 'Requesting the day before is ideal so we can line up the right vehicle. Same-day requests are accepted whenever a partner vehicle is available — call (704) 941-8508 and dispatch will tell you honestly whether we can make your window.',
+          a: 'At least 4 hours before pickup, and the day before is better so we can line up the right partner vehicle for your chair. Same-day requests are taken only when a partner vehicle is available — call (704) 941-8508 and dispatch will tell you honestly whether we can make your window.',
         },
       ]}
       relatedLinks={[

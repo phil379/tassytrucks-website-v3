@@ -12,13 +12,14 @@ export const FACILITY_INVOICING = 'weekly on 7-day terms';
 
 /**
  * Where we drive. Charlotte and Mecklenburg County stays the rule (Phil, Oct 2026; re-ruled
- * 2026-12-09: NOT the six counties). Two towns are named on purpose, and only these two (Phil,
- * 2026-12-09): Huntersville, which is inside the county, and Concord, which is in Cabarrus County
- * — hence "and nearby", so the sentence never says Concord is in Mecklenburg. No other town list:
+ * 2026-12-09: NOT the six counties). Three towns are named on purpose, and only these three (Phil,
+ * 2026-12-09): Huntersville, which is inside the county, and Concord (Cabarrus County) and Mount
+ * Holly (Gaston County), which are not — hence "and nearby", so the sentence never says either
+ * is in Mecklenburg. No other town list:
  * scripts/banned-claims/service-area-town-list.json blocks the old ones, and
  * scripts/test-service-area.ts pins this exact wording.
  */
-export const SERVICE_AREA = 'Charlotte and Mecklenburg County, including Huntersville, and nearby Concord';
+export const SERVICE_AREA = 'Charlotte and Mecklenburg County, including Huntersville, and nearby Concord and Mount Holly';
 
 /** Winnie Ride routine rides (Phil, Nov 13 2026). */
 export const WINNIE_LEAD_HOURS = 4;

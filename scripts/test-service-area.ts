@@ -39,12 +39,13 @@ t('the anchor, the ring and the customer sentence are exactly what was agreed', 
   assert.equal(OUT_OF_AREA_MARKER, '[OUT OF AREA]');
 });
 
-t('the published service area is the ruled wording: county rule kept, two towns named, no others', () => {
+t('the published service area is the ruled wording: county rule kept, three towns named, no others', () => {
   // Phil, 2026-12-09: keep Charlotte + Mecklenburg County (not the six counties) and name
-  // Huntersville and Concord. Concord is in Cabarrus County, so it must not read as inside Mecklenburg.
-  assert.equal(SERVICE_AREA, 'Charlotte and Mecklenburg County, including Huntersville, and nearby Concord');
+  // Huntersville, Concord and Mount Holly. Concord (Cabarrus) and Mount Holly (Gaston) are outside
+  // the county, so neither may read as inside Mecklenburg.
+  assert.equal(SERVICE_AREA, 'Charlotte and Mecklenburg County, including Huntersville, and nearby Concord and Mount Holly');
   assert.doesNotMatch(SERVICE_AREA, /Gaston|Lincoln|Iredell|Cabarrus|Union|Matthews|Pineville|Gastonia/);
-  assert.doesNotMatch(SERVICE_AREA, /including[^,]*Concord/);
+  assert.doesNotMatch(SERVICE_AREA, /including[^,]*(Concord|Mount Holly)/);
 });
 
 t('inside the ring: Charlotte pickups are not flagged', () => {

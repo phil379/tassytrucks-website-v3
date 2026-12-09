@@ -137,7 +137,11 @@ export default function NemtRidesPage() {
               </p>
               <p>
                 We are not a Medicaid or Medicare provider today, so we cannot
-                bill either one for your ride. If you have Medicaid
+                bill either one for your ride. Our NC Medicaid provider
+                enrollment is in progress: we submitted the application on
+                December 4, 2026, and it is now in the state&rsquo;s screening
+                step. Until the state approves it, nothing changes and every
+                ride stays private pay. If you have Medicaid
                 transportation benefits, your plan arranges those rides through
                 its own broker, and that is the number to call for a covered
                 trip. If you would rather pay for a ride you can schedule
@@ -250,7 +254,7 @@ export default function NemtRidesPage() {
         },
         {
           q: 'Does Tassy Transportation accept Medicaid for NEMT rides?',
-          a: 'Not at this time. Tassy Care is private pay: we confirm your price first, then you pay by card through a secure link, or your facility is invoiced under a direct agreement. We are not a Medicaid or Medicare provider today. Call us and we will tell you the price before you commit.',
+          a: 'Not at this time. Tassy Care is private pay: we confirm your price first, then you pay by card through a secure link, or your facility is invoiced under a direct agreement. We are not a Medicaid or Medicare provider today and cannot bill Medicaid yet. Our NC Medicaid provider enrollment is in progress: the application was submitted on December 4, 2026, and is in screening. Call us and we will tell you the price before you commit.',
         },
         {
           q: 'Will the driver help me to the door?',

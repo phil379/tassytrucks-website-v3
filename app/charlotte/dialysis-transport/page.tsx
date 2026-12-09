@@ -3,17 +3,33 @@ import type { Metadata } from 'next';
 import LandingPageShell from '@/components/seo/LandingPageShell';
 import { seoRequest } from '@/lib/request-links';
 import { partnerSignup } from '@/lib/partner-links';
-import { SERVICE_AREA } from '@/lib/copy';
+import RateTable, { type Row } from '@/components/pricing/RateTable';
+import { CARE, TREATMENT_DAY, bandLabel, dollars, overBandLabel, roundTripCents } from '@/lib/quote';
+import { SERVICE_AREA, TREATMENT_DAY_DRIVER } from '@/lib/copy';
 
 export const metadata: Metadata = {
-  title: 'Dialysis Transport in Charlotte NC',
+  title: 'Dialysis Transportation in Charlotte NC',
   description:
-    'Recurring dialysis rides in Charlotte NC — M-W-F or T-Th-Sa schedules, door-to-door, wheelchair accessible. Veteran-owned. Call (704) 941-8508.',
+    'Dialysis transportation in Charlotte NC. Standing M-W-F or T-Th-Sa rides set up in one call, flat round-trip price, door-to-door help. Call (704) 941-8508.',
   alternates: { canonical: '/charlotte/dialysis-transport' },
   openGraph: { type: 'website', url: '/charlotte/dialysis-transport', images: ['/og-image/dialysis-transport'] },
 };
 
 const CTA_HREF = seoRequest('nemt', { source: 'seo-dialysis', recurring: '1' });
+
+/**
+ * The price, on the page the rider lands on. Derived from lib/quote.ts exactly as /pricing does
+ * it (two Care legs beside the Treatment Day flat round trip), never typed: reprice there and
+ * this table follows on the next build.
+ */
+const TREATMENT_ROWS: Row[] = [
+  ...TREATMENT_DAY.bands.map((band, i) => ({
+    band: bandLabel(TREATMENT_DAY.bands, i),
+    a: dollars(roundTripCents(CARE, CARE.bands[i]!.cents)),
+    b: dollars(band.cents),
+  })),
+  { band: overBandLabel(TREATMENT_DAY.bands), a: 'Call us', b: 'Call us' },
+];
 
 export default function DialysisTransportPage() {
   return (
@@ -23,7 +39,7 @@ export default function DialysisTransportPage() {
       eyebrow="Dialysis Transport · Charlotte, North Carolina"
       h1="Dialysis Transport in Charlotte — Rides That Match Your Treatment Schedule"
       heroSubtitle="Recurring, door-to-door rides for Charlotte dialysis patients — booked once as a series, with the same pickup window and a driver who knows your routine."
-      quickAnswer="Dialysis transport is scheduled, recurring transportation to and from dialysis treatment — typically three days a week, every week. Tassy Transportation books the entire Monday-Wednesday-Friday or Tuesday-Thursday-Saturday series in one call, with door-to-door service across Charlotte and Mecklenburg County and phone dispatch at (704) 941-8508. The price is agreed before we move, and dispatch assigns your driver within 2 hours during business hours."
+      quickAnswer="Dialysis transportation is scheduled, recurring transport to and from dialysis treatment — typically three days a week, every week. Tassy Transportation books the entire Monday-Wednesday-Friday or Tuesday-Thursday-Saturday series in one call, with door-to-door service across Charlotte and Mecklenburg County and phone dispatch at (704) 941-8508. Book at least 4 hours ahead. The price is agreed before we move, and dispatch assigns your driver within 2 hours during business hours."
       ctaText="Set up recurring rides"
       ctaHref={CTA_HREF}
       schemaServiceType="Dialysis Patient Transportation"
@@ -86,6 +102,33 @@ export default function DialysisTransportPage() {
                   pricing page
                 </Link>{' '}
                 or ask dispatch to quote your exact route.
+              </p>
+            </>
+          ),
+        },
+        {
+          h2: 'Chair time, and an honest return window',
+          body: (
+            <>
+              <p>
+                A dialysis session usually runs three to four hours, and the
+                end time moves. A late start, a slow needle site, a blood
+                pressure check before you are cleared to stand: none of it is
+                in your control, and none of it should cost you a ride.
+              </p>
+              <p>
+                So we do not promise a return pickup to the minute, and you
+                should be wary of anyone who does. On a Treatment Day booking
+                your driver takes you in, then comes back when you or the
+                center staff call to say you are off the machine. There are no
+                wait charges however long the day runs. When you call, dispatch
+                tells you the real arrival time for your driver, not a guess
+                made that morning.
+              </p>
+              <p>
+                If your sessions end at a steady time, you can also book two
+                ordinary Care rides with a fixed return pickup. The table
+                below shows both prices side by side so you can choose.
               </p>
             </>
           ),
@@ -157,18 +200,70 @@ export default function DialysisTransportPage() {
           h2: 'Where we drive dialysis patients',
           body: (
             <p>
-              We serve {SERVICE_AREA}.
-              Whether your treatments are at a neighborhood dialysis clinic in
-              University City or near a major campus like Atrium Health
-              Carolinas Medical Center or Novant Health Presbyterian, the route
-              is familiar territory. If you live just outside our standard
-              range, call — recurring dialysis routes are exactly the kind of
-              trip we quote case by case.
+              We serve {SERVICE_AREA}. That covers the dialysis centers
+              Charlotte patients use most, including Fresenius Kidney Care on
+              Freedom Drive and DaVita Charlotte Dialysis on West Morehead
+              Street, the neighborhood clinics in University City and east
+              Charlotte, and the hospital campuses at Atrium Health Carolinas
+              Medical Center, Atrium Health Mercy and Novant Health
+              Presbyterian. We name these centers so you can see your route
+              is covered; Tassy Transportation is an independent transport
+              company and is not affiliated with any dialysis provider. If you
+              live just outside our standard range, call — recurring dialysis
+              routes are exactly the kind of trip we quote case by case.
             </p>
           ),
         },
       ]}
+      beforeFaq={
+        <section className="border-b border-line">
+          <div className="container-x py-12">
+            <h2 className="h-section max-w-2xl">What a dialysis ride costs</h2>
+            <p className="ink-soft mt-3 max-w-2xl leading-relaxed">
+              Priced by distance, private pay. You get the number before you book and it does
+              not move afterwards &mdash; no meter and no surge.
+            </p>
+            <div className="mt-7 max-w-2xl">
+              <RateTable
+                id="dialysis-pricing"
+                heading="Tassy Care &mdash; Treatment Day"
+                note={`One flat price for the round trip. Your driver takes you there and comes back when you call. Treatment Day is $11 more than two one-way Care rides: that covers the late-model SUV and a driver ${TREATMENT_DAY_DRIVER}, with no wait charges however long the day runs. A companion rides free. Add-ons for early mornings, nights, weekends and holidays are shown before you book.`}
+                colA="Two Care rides"
+                colASub="there, then back"
+                colB="Treatment Day"
+                colBSub="round trip, one flat price"
+                rows={TREATMENT_ROWS}
+                href={CTA_HREF}
+                cta="Set up recurring rides"
+              />
+            </div>
+            <p className="ink-mute mt-4 max-w-2xl text-sm">
+              Wheelchair rides are priced on their own table &mdash;{' '}
+              <Link className="underline" href="/charlotte/wheelchair-transport">
+                see wheelchair transport
+              </Link>
+              . Full price list on our{' '}
+              <Link className="underline" href="/pricing">
+                pricing page
+              </Link>
+              .
+            </p>
+          </div>
+        </section>
+      }
       faqs={[
+        {
+          q: 'Which Charlotte dialysis centers do you drive to?',
+          a: 'Any center in Charlotte and Mecklenburg County, including Fresenius Kidney Care on Freedom Drive, DaVita Charlotte Dialysis on West Morehead Street, and the hospital-based units. We are an independent transport company, not affiliated with any dialysis provider.',
+        },
+        {
+          q: 'How does the ride home work when my treatment runs long?',
+          a: 'On a Treatment Day booking your driver comes back when you or the center staff call to say you are finished, and there are no wait charges however long the day runs. We do not promise a return pickup to the minute, because chair time moves. Dispatch gives you the real arrival time when you call.',
+        },
+        {
+          q: 'How far ahead do I need to book a dialysis ride?',
+          a: 'At least 4 hours before pickup. A standing series is best set up a few days before your first session, in one call to (704) 941-8508 or through the request form, so the same pickup window is held for every treatment day.',
+        },
         {
           q: 'Can I set up a standing Monday-Wednesday-Friday dialysis ride in Charlotte?',
           a: 'Yes — that is the most common booking we take. We schedule the entire recurring series at once, M-W-F or T-Th-Sa, with the same pickup window each treatment day. One call to (704) 941-8508 sets it up; one call changes it.',

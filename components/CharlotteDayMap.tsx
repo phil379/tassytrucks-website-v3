@@ -208,7 +208,7 @@ const DAY_MAP_CSS = `
         .cdm-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;
              padding:16px 18px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
         .cdm-title{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#878D97;margin:0}
-        .cdm-clock{font-variant-numeric:tabular-nums;font-size:14px;color:#F2EEE4;letter-spacing:.02em}
+        .cdm-clock{font-variant-numeric:tabular-nums;font-size:14px;color:#F2EEE4;letter-spacing:.02em;white-space:nowrap}
         .cdm-clock b{color:var(--gold);font-weight:600}
         .cdm-stage{position:relative;aspect-ratio:22/23}
         .cdm-stage svg{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -247,6 +247,13 @@ const DAY_MAP_CSS = `
         .cdm-where{font-size:10.5px;color:${DAY_MAP_LABEL.where};line-height:1.3}
         .cdm-when{font-size:10px;color:${DAY_MAP_LABEL.when};font-variant-numeric:tabular-nums;white-space:nowrap}
         .cdm-cap{padding:11px 18px 14px;font-size:11px;color:#5F6773;line-height:1.5;border-top:1px solid var(--line)}
+        /* The clock's text widens as its 30-second day runs, and the strip's "N lines
+           active" flips as services start — at phone widths either can wrap its row
+           and grow the page by a line mid-visit (CI run #641, 2026-12-09). Pin both
+           rows to their two-line height below 560px so the card can never change
+           height as the day replays. (Tailwind preflight = border-box, so these are
+           total heights: two-line head 77px, two-line strip head 30px, + headroom.) */
+        @media (max-width:560px){.cdm-head{min-height:84px}.cdm-strip-head{min-height:34px}}
         @media (prefers-reduced-motion:reduce){.cdm-leg,.cdm-glow,.cdm-leg-item,.cdm-swatch,.cdm-dot{transition:none}}
       `;
 

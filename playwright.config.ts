@@ -79,6 +79,8 @@ export default defineConfig({
       SCHOOL_BOOKING_RATE_LIMIT: '1000',
       /** Same reason, fourth route — the household specs post more than 5 times. */
       SCHOOL_HOUSEHOLD_RATE_LIMIT: '1000',
+      /** Same reason, fifth route — the wheelchair waitlist specs post repeatedly. */
+      WHEELCHAIR_WAITLIST_RATE_LIMIT: '1000',
       /**
        * NO REAL EMAIL FROM THE TEST SUITE.
        *

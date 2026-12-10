@@ -18,7 +18,9 @@ const PAGES: PageSpec[] = [
   { path: '/charlotte/nemt-rides', h1: 'nemt in charlotte', cta: ['service=care', 'utm_source=seo-nemt'] },
   { path: '/charlotte/dialysis-transport', h1: 'dialysis transport in charlotte', cta: ['service=care', 'utm_source=seo-dialysis', 'recurring=1'] },
   { path: '/charlotte/post-surgery-transport', h1: 'post-surgery transport in charlotte', cta: ['service=recovery', 'utm_source=seo-postop'] },
-  { path: '/charlotte/wheelchair-transport', h1: 'wheelchair transport in charlotte', cta: ['service=care', 'utm_source=seo-wc', 'mobility=wheelchair'] },
+  // Wheelchair rides are not open (Dec 9, 2026): like the Winnie pages, the
+  // page's primary CTA is its join list, on the page itself.
+  { path: '/charlotte/wheelchair-transport', h1: 'wheelchair transport in charlotte', cta: ['#join-list'] },
   { path: '/charlotte/veteran-transport', h1: 'veteran medical transport in charlotte', cta: ['service=care', 'utm_source=seo-veteran', 'payer=va'] },
   { path: '/charlotte/concierge-medical-transport', h1: 'concierge medical transport in charlotte', cta: ['service=concierge', 'utm_source=seo-concierge'] },
   { path: '/charlotte/best-nemt-providers', h1: 'best nemt providers in charlotte', cta: ['service=care', 'utm_source=seo-best'] },
@@ -84,14 +86,16 @@ for (const spec of PAGES) {
         .getAttribute('href');
       // Ride CTAs point at the in-repo request pipeline. Partner (B2B) CTAs
       // point at the in-repo /partners/signup form, which replaced the deep
-      // link into the SaaS signup. Winnie CTAs point at the join list on
-      // /winnie — the line is not booking yet, so the list IS the conversion.
+      // link into the SaaS signup. Join-list CTAs point at a #join-list
+      // anchor — on /winnie for the pet pages, on the page itself for
+      // wheelchair — because those lines are not booking yet, so the list
+      // IS the conversion.
       const isRideCta = (href ?? '').startsWith('/request');
       const isFacilityCta = (href ?? '').startsWith('/partners/signup');
-      const isJoinListCta = (href ?? '').startsWith('/winnie#join-list');
+      const isJoinListCta = (href ?? '').endsWith('#join-list');
       expect(
         isRideCta || isFacilityCta || isJoinListCta,
-        `CTA is a /request link, a partner signup link or the Winnie join list — got ${href}`,
+        `CTA is a /request link, a partner signup link or a join-list link — got ${href}`,
       ).toBe(true);
 
       for (const fragment of spec.cta) {

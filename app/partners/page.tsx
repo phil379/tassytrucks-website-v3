@@ -113,9 +113,10 @@ export default function PartnersPage() {
                   ambulatory NEMT
                 </Link>{' '}
                 — scheduled rides for patients who can walk with minimal
-                assistance — and wheelchair-accessible NEMT for residents and
-                patients who can&rsquo;t safely transfer to a standard seat. Both
-                run on recurring schedules when you need them to: a dialysis
+                assistance. Rides for residents who cannot transfer to a
+                standard seat are not open yet; facilities can join the
+                wheelchair list. Ambulatory rides run on recurring schedules
+                when you need them to: a dialysis
                 census can be booked as a standing series rather than trip by
                 trip, which is exactly how our{' '}
                 <Link href="/charlotte/dialysis-transport" className="underline decoration-[color:var(--gold)] underline-offset-2">

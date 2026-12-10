@@ -7,7 +7,8 @@ import {
   bandLabel, dollars, overBandLabel, roundTripCents,
 } from '@/lib/quote';
 import RateTable, { pairRows, returnRows, type Row } from '@/components/pricing/RateTable';
-import { WAV_PARTNER_LINE, wavBookAndPayNote } from '@/lib/wav';
+import { WAV_PARTNER_LINE } from '@/lib/wav';
+import { WHEELCHAIR_JOIN_HREF, WHEELCHAIR_TRANSFER_LINE } from '@/lib/wheelchair-waitlist';
 import { SCHOLAR_LADDER, SCHOLAR_RATES, usd } from '@/lib/school-routes';
 import { TREATMENT_DAY_DRIVER } from '@/lib/copy';
 
@@ -135,15 +136,15 @@ export default function PricingPage() {
               />
               <RateTable
                 id="wheelchair"
-                heading="Tassy Care WAV &mdash; wheelchair"
-                note={`${WAV_PARTNER_LINE} You stay in your chair for the whole trip. Priced by distance like every other line, so you know the number before you book. 20 minutes of on-site wait included.${wavBookAndPayNote() ? ` ${wavBookAndPayNote()}` : ''}`}
+                heading="Tassy Care WAV &mdash; wheelchair (not open yet)"
+                note={`${WAV_PARTNER_LINE} These are the published prices for when the service opens. ${WHEELCHAIR_TRANSFER_LINE}`}
                 colA="One way"
                 colASub="ramp-equipped vehicle"
                 colB="There and back"
                 colBSub="20 min wait included"
                 rows={WAV}
-                href={seoRequest('nemt', { mobility: 'wheelchair' })}
-                cta="Request a wheelchair ride"
+                href={WHEELCHAIR_JOIN_HREF}
+                cta="Join the wheelchair list"
               />
               <div className="card-tile">
                 <h3 className="serif text-xl font-semibold">Tassy Scholar</h3>

@@ -152,8 +152,7 @@ export default function BestNemtProvidersPage() {
                 available on request, same as we provide to facility partners.
               </p>
               <p>
-                Operations: door-to-door is our standard, not an add-on. We book
-                wheelchair rides in ramp-equipped vehicles from our partner network, book recurring series in a
+                Operations: door-to-door is our standard, not an add-on. We book recurring series in a
                 single call, and run a dispatch line at (704) 941-8508.
                 The price is agreed before we move, and dispatch assigns your driver within 2 hours during business hours. We
                 serve {SERVICE_AREA}. Put us through the same checklist you would apply to

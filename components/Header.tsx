@@ -18,7 +18,7 @@ const servicesMenu: Array<{ heading: string; links: Array<{ href: string; label:
     links: [
       { href: '/charlotte/nemt-rides', label: 'Tassy Care rides' },
       { href: '/charlotte/dialysis-transport', label: 'Dialysis transport' },
-      { href: '/charlotte/wheelchair-transport', label: 'Wheelchair transport' },
+      { href: '/charlotte/wheelchair-transport', label: 'Wheelchair (join list)' },
       { href: '/charlotte/post-surgery-transport', label: 'Post-surgery transport' },
       { href: '/charlotte/veteran-transport', label: 'Veteran transport' },
       { href: '/charlotte/concierge-medical-transport', label: 'Concierge transport' },

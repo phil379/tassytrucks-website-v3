@@ -61,6 +61,44 @@ export const WHEELCHAIR_CONFIRM_BODY =
 export const WHEELCHAIR_CONFIRM_DUPLICATE =
   'This email is already on the list. Your place has not changed.';
 
+/**
+ * ─────────────────────────────────────────────────────────────────────────
+ * THE CLOSURE (Phil, 2026-12-09 — Spec 2). Wheelchair rides are closed on
+ * every surface: the booking form, the API and every page that used to
+ * describe them as bookable. This constant is the switch, and it is NOT
+ * lib/wav.ts's NEXT_PUBLIC_WAV_LIVE (that switch changes no booking
+ * behaviour and a PR never changes it). Reopening is a PR, on Phil's
+ * ruling, when the partner paperwork and insurance are in.
+ *
+ * The ambulatory door stays open: a rider who uses a wheelchair and can
+ * move to a vehicle seat UNAIDED rides today on Tassy Care (mobility
+ * value 'wheelchair_transfer' in lib/trip-request.ts). Phil ruled
+ * 2026-12-09: the driver does NOT help with the transfer — stowing the
+ * folded chair is handling the chair, not assisting the transfer, and
+ * stays. Power chairs and scooters cannot use the transfer option (they
+ * do not fold into an SUV); those riders get the join list.
+ * ─────────────────────────────────────────────────────────────────────────
+ */
+
+/** Phil, 2026-12-09: wheelchair rides are closed on every surface. Reopening is a PR, on Phil's ruling. */
+export function wheelchairRidesOpen(): boolean {
+  return false;
+}
+
+/** Where every closed wheelchair surface sends the reader. */
+export const WHEELCHAIR_JOIN_HREF = '/charlotte/wheelchair-transport#join-list';
+
+export const WHEELCHAIR_CLOSED_LINE = 'Wheelchair rides are not open yet.';
+export const WHEELCHAIR_CLOSED_SHORT =
+  'Rides where the rider stays in the wheelchair are not open yet. Join the list and we will contact you first when they start.';
+/** Addendum wording (Phil's no-driver-help ruling, 2026-12-09): the rider moves on their own. */
+export const WHEELCHAIR_TRANSFER_LINE =
+  'A rider who uses a wheelchair and can move to a vehicle seat on their own rides today on Tassy Care. The driver does not help with the move — the folding chair rides in the back.';
+export const WHEELCHAIR_FORM_CLOSED_ERROR =
+  'Rides where the rider stays in the wheelchair are not open yet. Join the list on our wheelchair page, or choose "Wheelchair, can move to a vehicle seat unaided" if that fits the rider.';
+export const WHEELCHAIR_POWER_ERROR =
+  'A power chair or scooter cannot ride in our vehicles today. Join the wheelchair list and we will contact you first when those rides open.';
+
 /** Who the list is for. The key is stored; the label is what the joiner reads. */
 export const WHEELCHAIR_RELATIONS = [
   { key: 'self', label: 'Me' },

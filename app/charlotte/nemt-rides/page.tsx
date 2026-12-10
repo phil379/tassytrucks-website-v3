@@ -5,6 +5,11 @@ import { seoRequest } from '@/lib/request-links';
 import RateTable, { returnRows } from '@/components/pricing/RateTable';
 import { CARE } from '@/lib/quote';
 import { SERVICE_AREA } from '@/lib/copy';
+import {
+  WHEELCHAIR_CLOSED_SHORT,
+  WHEELCHAIR_JOIN_HREF,
+  WHEELCHAIR_TRANSFER_LINE,
+} from '@/lib/wheelchair-waitlist';
 
 export const metadata: Metadata = {
   title: 'NEMT in Charlotte NC — Non-Emergency Medical Transportation',
@@ -27,7 +32,7 @@ export default function NemtRidesPage() {
       eyebrow="NEMT · Charlotte, North Carolina"
       h1="NEMT in Charlotte, NC — Medical Rides You Can Set Your Watch By"
       heroSubtitle="Non-emergency medical transportation for Charlotte patients and the families who coordinate their care — bookable tonight, on the road tomorrow."
-      quickAnswer="NEMT (non-emergency medical transportation) gets you to medical appointments when you can't drive yourself — doctor visits, therapy, imaging, dialysis and other recurring treatments. Tassy Transportation provides ambulatory NEMT, and books wheelchair-accessible NEMT in partner-network vehicles, across Charlotte and Mecklenburg County, with phone dispatch at (704) 941-8508. Rides are private pay. Book at least 4 hours ahead. The price is agreed before we move, and dispatch assigns your driver within 2 hours during business hours."
+      quickAnswer="NEMT (non-emergency medical transportation) gets you to medical appointments when you can't drive yourself — doctor visits, therapy, imaging, dialysis and other recurring treatments. Tassy Transportation provides ambulatory NEMT across Charlotte and Mecklenburg County, with phone dispatch at (704) 941-8508. Rides are private pay. Book at least 4 hours ahead. The price is agreed before we move, and dispatch assigns your driver within 2 hours during business hours."
       ctaText="Request a medical ride"
       ctaHref={CTA_HREF}
       schemaServiceType="Non-Emergency Medical Transportation"
@@ -151,7 +156,7 @@ export default function NemtRidesPage() {
           ),
         },
         {
-          h2: 'Ambulatory and wheelchair-accessible rides',
+          h2: 'Ambulatory rides today, wheelchair rides not open yet',
           body: (
             <>
               <p>
@@ -161,16 +166,10 @@ export default function NemtRidesPage() {
                 you are checked in before leaving.
               </p>
               <p>
-                Wheelchair-accessible NEMT is for riders who use a wheelchair
-                full-time or can&rsquo;t safely transfer to a standard seat, and
-                it is run in ramp-equipped vehicles from our partner network. If
-                you are not sure which you need, call us — dispatch will ask a
-                few questions and plan the right vehicle.
-                You can read more on our{' '}
-                <Link href="/charlotte/wheelchair-transport" className="underline decoration-[color:var(--gold)] underline-offset-2">
-                  wheelchair transport page
+                {WHEELCHAIR_CLOSED_SHORT} {WHEELCHAIR_TRANSFER_LINE}{' '}
+                <Link href={WHEELCHAIR_JOIN_HREF} className="underline decoration-[color:var(--gold)] underline-offset-2">
+                  Join the list on our wheelchair transport page.
                 </Link>
-                .
               </p>
             </>
           ),
@@ -237,7 +236,7 @@ export default function NemtRidesPage() {
               />
             </div>
             <p className="ink-mute mt-4 max-w-2xl text-sm">
-              Wheelchair rides, Treatment Day and the ride home after a procedure are priced
+              Treatment Day and the ride home after a procedure are priced
               on their own tables &mdash;{' '}
               <Link className="underline" href="/pricing">
                 see full pricing

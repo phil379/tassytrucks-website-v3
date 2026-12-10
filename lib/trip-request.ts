@@ -99,7 +99,14 @@ export const WAIT_TIME_LINES: ServiceLine[] = ['recovery'];
 export const PASSENGER_MOBILITY_OPTIONS = [
   { value: 'ambulatory', label: 'Ambulatory — walks unaided' },
   { value: 'walker', label: 'Walker / cane' },
-  { value: 'wheelchair', label: 'Wheelchair' },
+  // Phil, 2026-12-09 (Spec 2): the ambulatory door. The rider moves to a
+  // vehicle seat UNAIDED — the driver does not help with the transfer —
+  // and the folded chair rides in the back. Priced on the Care card.
+  { value: 'wheelchair_transfer', label: 'Wheelchair, can move to a vehicle seat unaided' },
+  // Stays in the chair: NOT OPEN. The value stays for old trips and saved
+  // facility passengers; the form and API refuse new bookings with it
+  // (lib/wheelchair-waitlist.ts, wheelchairRidesOpen()).
+  { value: 'wheelchair', label: 'Wheelchair, stays in the chair (not open yet)' },
   { value: 'other', label: 'Other' },
 ] as const;
 

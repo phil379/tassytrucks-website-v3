@@ -1,4 +1,5 @@
 import type { ServiceLine } from '@/lib/trip-request';
+import { WHEELCHAIR_POWER_ERROR } from '@/lib/wheelchair-waitlist';
 
 /**
  * WHO OR WHAT IS TRAVELLING — the questions that change per service line.
@@ -311,7 +312,7 @@ const CARE: DetailSection = {
       type: 'select',
       required: true,
       half: true,
-      whenMobility: ['wheelchair'],
+      whenMobility: ['wheelchair', 'wheelchair_transfer'],
       options: [
         { value: 'manual', label: 'Manual wheelchair' },
         { value: 'power', label: 'Power wheelchair' },
@@ -338,7 +339,7 @@ const CARE: DetailSection = {
       label: 'Anything about the chair we should know?',
       type: 'text',
       max: 160,
-      whenMobility: ['wheelchair'],
+      whenMobility: ['wheelchair', 'wheelchair_transfer'],
       help: 'For example: extra wide, reclining, a tall back, or a bag or tank holder attached.',
     },
     { key: 'pickup_steps', label: 'Steps at the pickup door', type: 'select', options: STEPS, half: true },
@@ -765,6 +766,17 @@ export function validateDetails(service: string, raw: unknown, ctx: DetailContex
         values[field.key] = text.slice(0, field.max ?? NOTES_MAX);
         break;
       }
+    }
+  }
+
+  // Phil, 2026-12-09 (Spec 2): the transfer option cannot carry a power
+  // chair or a scooter — neither folds into an SUV, and the rider needs
+  // the chair at the other end. A manual or transport chair folds and
+  // rides in the back. The error is keyed to the chair question itself.
+  if (ctx.mobility === 'wheelchair_transfer') {
+    const chair = values.wheelchair_type;
+    if (chair === 'power' || chair === 'scooter') {
+      errors.wheelchair_type = WHEELCHAIR_POWER_ERROR;
     }
   }
 

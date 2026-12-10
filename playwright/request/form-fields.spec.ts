@@ -57,7 +57,10 @@ test.describe('mobility options follow the service line', () => {
 
   test('every stored value resolves to a readable label for /ops', () => {
     expect(mobilityLabel('pet_carrier')).toBe('Travels in a carrier or crate');
-    expect(mobilityLabel('wheelchair')).toBe('Wheelchair');
+    // Spec 2 (Phil, 2026-12-09): stays-in-chair is labelled closed, and the
+    // transfer value carries Phil's unaided wording.
+    expect(mobilityLabel('wheelchair')).toBe('Wheelchair, stays in the chair (not open yet)');
+    expect(mobilityLabel('wheelchair_transfer')).toBe('Wheelchair, can move to a vehicle seat unaided');
     expect(mobilityLabel(null)).toBe('—');
     // An unknown legacy value renders as itself rather than blanking the row.
     expect(mobilityLabel('legacy_value')).toBe('legacy_value');

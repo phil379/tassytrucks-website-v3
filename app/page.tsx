@@ -11,14 +11,13 @@ import { CONFIRMATION_PROMISE } from '@/lib/confirmation-promise';
 import { partnerSignup } from '@/lib/partner-links';
 import { request } from '@/lib/request-links';
 import { TGIGS_LOGO_DATA_URI } from './tgigs-logo-data';
-// Entry fares read from the rate cards, never typed. Three places said
-// "Wheelchair from $119" on 2026-10-02 while lib/quote.ts had been repriced to
+// Entry fares read from the rate cards, never typed. Three places quoted a
+// wheelchair from-price of $119 on 2026-10-02 while lib/quote.ts had been repriced to
 // $95 -- the same drift that had /pricing advertising $49 Winnie against a $69
 // engine on 2026-09-30. A headline price is a promise; derive it.
-import { CARE as CARE_CARD, CARE_WAV, dollars } from '@/lib/quote';
+import { CARE as CARE_CARD, dollars } from '@/lib/quote';
 
 const CARE_FROM = dollars(CARE_CARD.bands[0].cents);
-const WAV_FROM = dollars(CARE_WAV.bands[0].cents);
 import CharlotteDayMap from '@/components/CharlotteDayMap';
 import HowToBookVideo from '@/components/HowToBookVideo';
 
@@ -55,7 +54,7 @@ const verticals: Vertical[] = [
     blurb: 'Dialysis, infusion, physical therapy, the specialist across town. Booked ahead, door to door, and you know the price before you book.',
     bullets: [
       `Flat rates from ${CARE_FROM}, one way`,
-      `Wheelchair from ${WAV_FROM}, priced by distance`,
+      'Wheelchair rides: not open yet, join the list',
     ],
     cta: 'Request a Tassy Care trip',
     bookHref: request.nemt,

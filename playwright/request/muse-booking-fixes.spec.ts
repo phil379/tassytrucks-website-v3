@@ -243,10 +243,16 @@ test('Winnie: a second pet brings up its own structured questions, and one pet h
 test('wheelchair: the chair questions appear only for a wheelchair ride', async ({ page }) => {
   await page.goto('/request?service=care');
   await expect(page.locator('#details-wheelchair_type')).toHaveCount(0);
-  await page.locator('#mobility').selectOption('wheelchair');
+  // Spec 2 (Phil, 2026-12-09): the transfer option asks the chair type and
+  // notes — never the boarding question, because the rider moves to a seat.
+  await page.locator('#mobility').selectOption('wheelchair_transfer');
   await expect(page.locator('#details-wheelchair_type')).toBeVisible();
-  await expect(page.locator('#details-wheelchair_boarding')).toBeVisible();
   await expect(page.locator('#details-wheelchair_notes')).toBeVisible();
+  await expect(page.locator('#details-wheelchair_boarding')).toHaveCount(0);
+  // Stays-in-chair is closed: the closed panel replaces the chair questions.
+  await page.locator('#mobility').selectOption('wheelchair');
+  await expect(page.getByTestId('wheelchair-closed-panel')).toBeVisible();
+  await expect(page.locator('#details-wheelchair_type')).toHaveCount(0);
   await page.locator('#mobility').selectOption('ambulatory');
   await expect(page.locator('#details-wheelchair_type')).toHaveCount(0);
 });

@@ -3,6 +3,11 @@ import type { Metadata } from 'next';
 import LandingPageShell from '@/components/seo/LandingPageShell';
 import { seoRequest } from '@/lib/request-links';
 import { SERVICE_AREA } from '@/lib/copy';
+import {
+  WHEELCHAIR_CLOSED_SHORT,
+  WHEELCHAIR_JOIN_HREF,
+  WHEELCHAIR_TRANSFER_LINE,
+} from '@/lib/wheelchair-waitlist';
 
 export const metadata: Metadata = {
   title: 'Veteran Medical Transport in Charlotte NC',
@@ -102,21 +107,19 @@ export default function VeteranTransportPage() {
           ],
         },
         {
-          h2: 'Ambulatory and wheelchair-accessible vehicles',
+          h2: 'Ambulatory rides today, wheelchair rides not open yet',
           body: (
             <>
               <p>
                 Some riders walk to the vehicle with a steady arm; others use a
-                wheelchair full-time. We book both ambulatory rides and
-                wheelchair rides (the latter in ramp-equipped vehicles from our
-                partner network), and dispatch will ask a few quick questions
-                when you book to plan the right one. Door-to-door is our standard on every trip — drivers
+                wheelchair full-time. We book ambulatory rides today.{' '}
+                {WHEELCHAIR_CLOSED_SHORT} {WHEELCHAIR_TRANSFER_LINE}{' '}
+                Door-to-door is our standard on every trip — drivers
                 help with entryways, steps, and getting checked in, not just the
-                curb. Details on accessible vehicles are on our{' '}
-                <Link href="/charlotte/wheelchair-transport" className="underline decoration-[color:var(--gold)] underline-offset-2">
-                  wheelchair transport page
+                curb.{' '}
+                <Link href={WHEELCHAIR_JOIN_HREF} className="underline decoration-[color:var(--gold)] underline-offset-2">
+                  Join the list on our wheelchair transport page.
                 </Link>
-                .
               </p>
               <p>
                 For veterans with standing appointments — physical therapy
@@ -141,8 +144,8 @@ export default function VeteranTransportPage() {
                 941-8508. The price is agreed before we move, and dispatch assigns your driver within 2 hours during business hours.
               </p>
               <p>
-                We support standing schedules, multi-stop days, and
-                wheelchair-accessible trips, and we document what coordinators
+                We support standing schedules and
+                multi-stop days, and we document what coordinators
                 need documented. If your organization arranges transport for
                 multiple veterans, our{' '}
                 <Link href="/partners" className="underline decoration-[color:var(--gold)] underline-offset-2">
@@ -189,8 +192,8 @@ export default function VeteranTransportPage() {
           a: 'Yes — recurring scheduling is standard. We book the full series in one call, whether that is weekly physical therapy, recurring specialty visits, or any other standing appointment, with the same pickup window each time.',
         },
         {
-          q: 'Can you book a wheelchair ride for a veteran?',
-          a: 'Yes. Wheelchair rides are run in ramp-equipped vehicles from our partner network. Tell dispatch about any mobility equipment when you book so the right vehicle is planned.',
+          q: 'Can I get a wheelchair ride to a VA appointment?',
+          a: 'Not yet, if you need to stay in your chair for the ride: that service is not open, and you can join the list on our wheelchair page. If you can move to a vehicle seat on your own, you ride today on Tassy Care and your folding chair rides in the back. The driver does not help with the transfer.',
         },
         {
           q: 'Can a family member or case manager book on my behalf?',

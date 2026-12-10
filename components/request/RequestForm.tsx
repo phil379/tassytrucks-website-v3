@@ -35,6 +35,12 @@ import { facilityTripExtrasSchema } from '@/lib/facility';
 import { CARE_WAV, SHOW_ESTIMATES, estimateTrip, formatRange, formatUsd, isQuoteOnly, surchargesFor } from '@/lib/quote';
 import { blackFridayActive, blackFridayDiscount } from '@/lib/promo';
 import { wavBookAndPayNote } from '@/lib/wav';
+import {
+  WHEELCHAIR_CLOSED_LINE,
+  WHEELCHAIR_JOIN_HREF,
+  WHEELCHAIR_TRANSFER_LINE,
+  wheelchairRidesOpen,
+} from '@/lib/wheelchair-waitlist';
 import { quoteFromHotelPrice } from '@/lib/hotel-price';
 import {
   PICK_ADDRESS_MESSAGE,
@@ -432,6 +438,16 @@ export default function RequestForm({
    * future card can be reviewed on the live site before it is published.
    */
   const estimatesEnabled = SHOW_ESTIMATES || searchParams.get('preview_quote') === '1';
+
+  /**
+   * Phil, 2026-12-09 (Spec 2): "stays in the chair" is closed. The closed
+   * panel replaces the chair questions and the price estimate, and the
+   * submit button disables — the API refuses the value too, so a stale
+   * tab or a deep link (?mobility=wheelchair, which the old wheelchair
+   * page used to send) lands in this state rather than booking a vehicle
+   * that does not exist. The transfer value is untouched by this flag.
+   */
+  const wheelchairClosed = mobility === 'wheelchair' && !wheelchairRidesOpen();
 
   /** Operator diagnostic: /request?debug_maps=1 says why suggestions are off. */
   const debugMaps = searchParams.get('debug_maps') === '1';
@@ -1609,6 +1625,34 @@ export default function RequestForm({
         </div>
       </div>
 
+      {/* Phil, 2026-12-09 (Spec 2): the closed panel. It replaces the chair
+          questions and the price estimate for this mobility value, and the
+          submit button below is disabled while it shows. No founding-offer
+          wording here — the wheelchair page owns the offer. */}
+      {wheelchairClosed && (
+        <div
+          data-testid="wheelchair-closed-panel"
+          role="status"
+          className="rounded-xl border border-line p-4"
+        >
+          <p className="serif text-lg font-semibold">{WHEELCHAIR_CLOSED_LINE}</p>
+          <p className="ink-soft mt-2 text-sm">
+            We are not taking rides where the rider stays in the wheelchair, and we have no
+            opening date to give you.{' '}
+            <a href={WHEELCHAIR_JOIN_HREF} className="underline">
+              Join the wheelchair list
+            </a>{' '}
+            and we will contact you first when they start.
+          </p>
+          <p className="ink-soft mt-2 text-sm">{WHEELCHAIR_TRANSFER_LINE}</p>
+          <p className="ink-soft mt-2 text-sm">
+            If the rider can move to a vehicle seat on their own, choose &ldquo;Wheelchair, can
+            move to a vehicle seat unaided&rdquo; above and book today. The driver does not help
+            with the transfer.
+          </p>
+        </div>
+      )}
+
       {/* Who or what is travelling. Swaps with the service line — a pet owner
           is asked about a breed, a parent about a school. See
           lib/trip-details.ts for why this is a spec rather than markup. */}
@@ -1616,7 +1660,7 @@ export default function RequestForm({
         service={service}
         values={details}
         passengers={passengers}
-        mobility={mobility}
+        mobility={wheelchairClosed ? undefined : mobility}
         errors={detailErrors}
         onChange={(key, value) => setDetails((current) => ({ ...current, [key]: value }))}
       />
@@ -1916,7 +1960,7 @@ export default function RequestForm({
         </fieldset>
       )}
 
-      {estimatesEnabled && (
+      {estimatesEnabled && !wheelchairClosed && (
         <div
           data-testid="trip-estimate"
           className="rounded-xl border border-line p-4"
@@ -2080,7 +2124,7 @@ export default function RequestForm({
       <button
         type="submit"
         className="btn-gold w-full justify-center min-h-[52px] text-base"
-        disabled={submitting}
+        disabled={submitting || wheelchairClosed}
       >
         {submitting ? (
           <>

@@ -29,7 +29,7 @@ const rows: Row[] = [
   },
   {
     label: 'Wheelchair-accessible vehicles',
-    tassy: <>{yes} Wheelchair rides in ramp-equipped partner vehicles</>,
+    tassy: 'Not open yet. Join list.',
     uber: 'Select markets; availability varies',
     lyft: 'Select markets; availability varies',
   },
@@ -125,7 +125,7 @@ export default function ComparePage() {
       eyebrow="Comparison · Charlotte Medical Transport"
       h1="Tassy Transportation vs Uber Health vs Lyft Healthcare — Charlotte Medical Transport Compared"
       heroSubtitle="An honest look at when a national rideshare platform is the right call — and when a dedicated local NEMT provider is."
-      quickAnswer="Uber Health and Lyft Healthcare are strong options for low-acuity, fully ambulatory rides booked at scale by healthcare organizations. Tassy Transportation is a Charlotte-based NEMT and concierge provider built for everything those platforms aren't designed for: wheelchair rides, post-anesthesia pickups, recurring dialysis schedules, and a dispatch line a person actually answers."
+      quickAnswer="Uber Health and Lyft Healthcare are strong options for low-acuity, fully ambulatory rides booked at scale by healthcare organizations. Tassy Transportation is a Charlotte-based NEMT and concierge provider built for everything those platforms aren't designed for: post-anesthesia pickups, recurring dialysis schedules, and a dispatch line a person actually answers."
       ctaText="See if Tassy is right for you"
       ctaHref={CTA_HREF}
       schemaServiceType="Non-Emergency Medical Transportation"
@@ -145,8 +145,7 @@ export default function ComparePage() {
               </p>
               <p>
                 Tassy Transportation is a dedicated medical transport company based in
-                Charlotte. We run our own vehicles on our own lines — wheelchair
-                rides run in ramp-equipped vehicles from our partner network —
+                Charlotte. We run our own vehicles on our own lines,
                 train our drivers on patient handling, and take bookings directly
                 from patients and families as
                 well as from facilities. We are a Service-Disabled Veteran-Owned
@@ -185,7 +184,7 @@ export default function ComparePage() {
               <p>
                 The gaps show up the moment a ride involves anything beyond walking
                 to a sedan. A rideshare driver is not required to come to the door,
-                wait through a discharge, secure a wheelchair, or sign a patient out
+                wait through a discharge, or sign a patient out
                 after anesthesia — and most surgery centers will not release a
                 sedated patient to one. Our drivers do all of that as the standard
                 service, not an exception. That is the core of our{' '}
@@ -236,11 +235,11 @@ export default function ComparePage() {
       faqs={[
         {
           q: 'Is Tassy more expensive than Uber Health or Lyft Healthcare?',
-          a: 'For a simple ambulatory ride, rideshare is usually cheaper. For wheelchair, post-anesthesia, or recurring medical transport, you are comparing different services — ours includes trained drivers, door-through-door assistance, and scheduled reliability, and we quote the price up front.',
+          a: 'For a simple ambulatory ride, rideshare is usually cheaper. For post-anesthesia or recurring medical transport, you are comparing different services — ours includes trained drivers, door-through-door assistance, and scheduled reliability, and we quote the price up front.',
         },
         {
           q: 'Can Uber or Lyft transport a wheelchair user in Charlotte?',
-          a: 'Both platforms offer wheelchair-accessible options only in select markets and availability varies. Tassy books wheelchair rides, run in ramp-equipped vehicles from our partner network, across Charlotte and Mecklenburg County.',
+          a: 'Both platforms offer wheelchair-accessible options only in select markets and availability varies. Tassy\u2019s wheelchair rides are not open yet; you can join the list on our wheelchair page.',
         },
         {
           q: 'Will a rideshare driver sign me out after surgery?',

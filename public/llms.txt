@@ -22,8 +22,7 @@
 - **Tassy Care** (/nemt) — one-way medical transport for ambulatory passengers:
   dialysis, infusion, physical therapy, specialist appointments. Flat distance
   bands from $49 (0-3 mi) to $129 (23-30 mi). Over 30 miles is quoted.
-- **Tassy Care WAV** — wheelchair rides, run in ramp-equipped vehicles from our
-  partner network.
+- Tassy Care WAV — wheelchair rides. NOT OPEN YET. Join list at /charlotte/wheelchair-transport. Tassy owns no wheelchair van.
 - **Tassy Recovery** (/recover) — the ride home after outpatient surgery, sedation,
   dental work or a hospital discharge, for the trips where a facility will not
   release a patient without a responsible adult. Round trip with 20 minutes of
@@ -61,8 +60,7 @@ discipline to Charlotte families directly (/school).
    the price is shown on the form and paid at booking. The price is agreed
    before we move, and dispatch assigns the driver within 2 hours during
    business hours.
-3. A few rides are priced by dispatch first — wheelchair rides in our partner
-   network and long-distance trips. Dispatch quotes the price, and the ride
+3. A few rides are priced by dispatch first — long-distance trips. Dispatch quotes the price, and the ride
    is paid once the customer agrees to the quote.
 
 Requests need at least 4 hours' lead time.
@@ -83,7 +81,7 @@ Requests need at least 4 hours' lead time.
 - The company is based in Charlotte, NC and serves Charlotte and Mecklenburg County.
 - Dispatch assigns a driver to every trip. On the firm-price lines (Care,
   Recovery, Concierge) the price is shown on the form and paid at booking;
-  wheelchair partner-network and long-distance rides are quoted by dispatch
+  long-distance rides are quoted by dispatch
   first, then paid.
 - Full structured data (LocalBusiness, Service, FAQPage, BreadcrumbList) is published
   as JSON-LD on the pages themselves.

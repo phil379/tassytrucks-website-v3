@@ -146,7 +146,7 @@ export default function PatientForm({ kind }: { kind: string }) {
           <p className="ink-mute mt-1 text-xs">
             {isPet
               ? 'Sets the vehicle and how the driver handles the pickup.'
-              : 'Sets the vehicle. Wheelchair books a ramp-equipped van.'}
+              : 'Sets the vehicle. Rides where the passenger stays in the wheelchair are not open yet.'}
           </p>
         </div>
       </div>

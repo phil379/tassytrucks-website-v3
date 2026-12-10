@@ -15,6 +15,13 @@ import { NEEDS_PRICE_MARKER, PRICE_PENDING_MESSAGE, PRICE_RANGE_NOTE, priceKind 
 import { logEmailSend } from './email-log';
 import { stopSummaryLine, tripStopSummaries } from './stops';
 import { OUT_OF_AREA_MARKER, OUT_OF_AREA_MESSAGE } from './service-area';
+import {
+  WHEELCHAIR_CONFIRM_BODY,
+  WHEELCHAIR_CONFIRM_FOUNDING_BODY,
+  WHEELCHAIR_CONFIRM_FOUNDING_TITLE,
+  WHEELCHAIR_CONFIRM_TITLE,
+  WHEELCHAIR_OFFER_TERMS,
+} from './wheelchair-waitlist';
 
 /**
  * Alerts fire after a request is stored. Each leg is independent and each
@@ -922,6 +929,133 @@ export async function notifyOperatorWinnieWaitlist(input: {
     if (r.status === 'rejected') {
       console.error('[winnie-waitlist] alert leg failed for', ref, r.reason);
     }
+  }
+}
+
+/**
+ * A rider (or family, or a caregiver) joined the wheelchair join list.
+ * Tell the operator.
+ *
+ * Never throws. The lead's record is its row in public.wheelchair_waitlist
+ * (the route inserts before calling here); this notification is the
+ * operator alert. The email still carries the whole lead, and the route
+ * awaits this call before answering.
+ *
+ * PII RULE, tightened for this list: the table holds disability-adjacent
+ * data, so the push legs carry the reference and the founding flag ONLY —
+ * no chair type, no needs, no ZIP. The email goes to OPERATOR_EMAIL (a
+ * mailbox we control) and carries the detail.
+ */
+export async function notifyOperatorWheelchairWaitlist(input: {
+  id: string;
+  contactName: string;
+  riderRelation: string;
+  email: string;
+  phone: string | null;
+  pickupZip: string;
+  chairType: string;
+  rideNeeds: string[];
+  frequency: string;
+  extraNotes: string | null;
+  founding: boolean;
+  isTestData: boolean;
+}): Promise<void> {
+  const ref = shortRef(input.id);
+  const message: PushMessage = {
+    title: 'NEW WHEELCHAIR WAITLIST - join list, no rides yet',
+    body: `ref ${ref} - first 10: ${input.founding ? 'yes' : 'no'}`,
+    priority: 'high',
+    tags: ['wheelchair'],
+  };
+
+  const lines = [
+    'A rider joined the wheelchair transportation waitlist. Wheelchair rides are NOT open yet.',
+    'Nothing was booked, charged or promised: no ride, no price confirmation, no opening date.',
+    'The lead is stored in the wheelchair_waitlist table under the reference below; this email is the operator alert.',
+    '',
+    `Contact:   ${input.contactName} (rider: ${input.riderRelation})`,
+    `Email:     ${input.email}`,
+    `Mobile:    ${input.phone ?? 'not given'}`,
+    `Pickup ZIP: ${input.pickupZip}`,
+    `Chair:     ${input.chairType}`,
+    `Needs:     ${input.rideNeeds.length ? input.rideNeeds.join(', ') : 'not specified'}`,
+    `Frequency: ${input.frequency}`,
+    ...(input.extraNotes ? [`Notes:     ${input.extraNotes}`] : []),
+    `First 10:  ${input.founding ? 'YES — 5% off the first ride when the service opens' : 'no'}`,
+    ...(input.isTestData ? ['TEST DATA: the email matches the test-identity pattern.'] : []),
+    `Reference: ${ref}`,
+    '',
+    `Review:    ${opsUrl()}`,
+  ].join('\n');
+
+  const results = await Promise.allSettled([
+    pushToNtfy(message),
+    pushToZapier(ref, message),
+    sendResendEmail({
+      to: process.env.OPERATOR_EMAIL ?? '',
+      subject: `Wheelchair waitlist: ${input.rideNeeds.length ? input.rideNeeds.join(', ') : 'wheelchair rides'} — ZIP ${input.pickupZip}`,
+      text: lines,
+    }),
+  ]);
+
+  for (const r of results) {
+    if (r.status === 'rejected') {
+      console.error('[wheelchair-waitlist] alert leg failed for', ref, r.reason);
+    }
+  }
+}
+
+/**
+ * The joiner's own written record of joining the wheelchair list — and,
+ * for a founding joiner, of the 5% founding offer (Phil, 2026-12-09).
+ *
+ * Unlike the Winnie list, this confirmation IS sent: Phil's offer terms
+ * promise the founding joiner the offer "in writing", and the on-screen
+ * confirmation alone is not a record the joiner keeps. The wording is the
+ * constants in lib/wheelchair-waitlist.ts, rendered, never retyped.
+ *
+ * NEVER throws: the route awaits this after the insert, and a failed
+ * email must not fail a join that is already stored. A failure is logged
+ * here and in notification_log (via sendResendEmail), not hidden.
+ */
+export async function notifyWheelchairJoiner(input: {
+  id: string;
+  email: string;
+  founding: boolean;
+}): Promise<void> {
+  const ref = shortRef(input.id);
+  const lines = input.founding
+    ? [
+        WHEELCHAIR_CONFIRM_FOUNDING_TITLE,
+        '',
+        WHEELCHAIR_CONFIRM_FOUNDING_BODY,
+        '',
+        WHEELCHAIR_OFFER_TERMS,
+        '',
+        `Reference: ${ref}`,
+        'Questions: call (704) 941-8508.',
+      ].join('\n')
+    : [
+        WHEELCHAIR_CONFIRM_TITLE,
+        '',
+        WHEELCHAIR_CONFIRM_BODY,
+        '',
+        `Reference: ${ref}`,
+        'Questions: call (704) 941-8508.',
+      ].join('\n');
+
+  try {
+    await sendResendEmail({
+      to: input.email,
+      subject: "You're on the Tassy wheelchair list",
+      text: lines,
+    });
+  } catch (e) {
+    console.error(
+      '[wheelchair-waitlist] joiner email failed for',
+      ref,
+      e instanceof Error ? e.message : String(e),
+    );
   }
 }
 

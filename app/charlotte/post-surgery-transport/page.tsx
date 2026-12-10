@@ -179,8 +179,7 @@ export default function PostSurgeryTransportPage() {
               Health Carolinas Medical Center or Novant Health Presbyterian, or
               at one of the freestanding surgery and endoscopy centers scattered
               across SouthPark, Ballantyne, and University City — all of them
-              inside the area we serve. If you expect to need a wheelchair-accessible
-              ride home, tell dispatch when you request it; those rides are run in ramp-equipped vehicles from our partner network.
+              inside the area we serve. If the rider will need to stay in a wheelchair for the ride, that service is not open yet; join the list on our wheelchair page.
             </p>
           ),
         },

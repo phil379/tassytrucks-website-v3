@@ -161,10 +161,10 @@ await t('the book-and-pay note is ON-only wording: it names no dollar figure and
 await t('OFF: every ON-only sentence is absent or neutral (no pricing or "bookable" claim)', () => {
   off();
   assert.equal(wavBookAndPayNote(), '');
-  assert.equal(wavAccessibilitySentence(), 'You stay in your chair for the whole trip.');
-  assert.equal(wavPartnersClause(), 'wheelchair rides are run in ramp-equipped vehicles from our partner network');
+  assert.equal(wavAccessibilitySentence(), 'When they open, you will stay in your chair for the whole trip.');
+  assert.equal(wavPartnersClause(), 'wheelchair rides are not open yet');
   const all = [wavBookAndPayNote(), wavAccessibilitySentence(), wavPartnersClause()].join(' ');
-  assert.ok(!/\$|price|book|payment|standard/i.test(all.replace(/ramp-equipped vehicles from our partner network/i, '')), all);
+  assert.ok(!/\$|price|book|payment|standard/i.test(all), all);
 });
 
 await t('ON: the ON-only sentences appear, and the price shown matches the CARE_WAV card', () => {

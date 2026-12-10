@@ -1,13 +1,19 @@
 import { test, expect, type APIRequestContext } from '@playwright/test';
-import { fillWhen } from '../support/when';
 import { PLACES, stubPlaces } from '../support/maps-stub';
+import { WHEELCHAIR_FORM_CLOSED_ERROR } from '../../lib/wheelchair-waitlist';
 
 /**
  * Wheelchair rides with the Tassy Care WAV switch (lib/wav.ts, NEXT_PUBLIC_WAV_LIVE) OFF, which is
- * how CI builds the app and how production runs today: the booking is priced on the Care WAV card
- * and stored with that price, and none of the ON-only "book and pay" wording appears. The ON state
- * (same prices, plus that wording) is covered by scripts/test-wav-switch.ts, because the flag is
- * read at build time and this rig is built once.
+ * how CI builds the app and how production runs today.
+ *
+ * UPDATED 2026-12-09 (Spec 2): the switch still changes no price or booking
+ * behaviour — but stays-in-chair rides are now CLOSED outright
+ * (lib/wheelchair-waitlist.ts, wheelchairRidesOpen()). The WAV card still
+ * prices nothing: the API refuses mobility 'wheelchair' and the form shows
+ * the closed panel. The transfer door ('wheelchair_transfer', Care card)
+ * is covered by playwright/request/wheelchair-closed.spec.ts. The ON state
+ * of the wav switch is covered by scripts/test-wav-switch.ts, because the
+ * flag is read at build time and this rig is built once.
  *
  * Runs on the 3947 rig (playwright.config.ts): an in-memory Supabase on 3946.
  */
@@ -62,66 +68,27 @@ function payload(serviceLine: string, email: string) {
   };
 }
 
-test.describe('switch OFF (today): wheelchair is booked at the card price', () => {
+test.describe('switch OFF + rides closed (today): stays-in-chair is refused', () => {
   for (const line of ['care', 'recovery', 'concierge']) {
-    test(`${line}: the booking is taken and stored with the WAV card price`, async ({ request }) => {
+    test(`${line}: the API refuses the booking and stores nothing`, async ({ request }) => {
       const email = unique(line);
       const res = await request.post('/api/trip-request', { data: payload(line, email) });
-      expect(res.status(), await res.text()).toBe(200);
+      expect(res.status(), await res.text()).toBe(400);
       const json = await res.json();
-      expect(json.ok).toBe(true);
-      expect(json.price).not.toBeNull();
-      expect(json.priceUnavailable).toBe(false);
-
-      const row = (await rowFor(request, email))!;
-      expect(row.mobility).toBe('wheelchair');
-      expect(Number(row.estimate_low_cents)).toBeGreaterThanOrEqual(10900);
-      expect(row.internal_notes ?? null).toBeNull();
+      expect(json.ok).toBe(false);
+      expect(json.fieldErrors.mobility).toBe(WHEELCHAIR_FORM_CLOSED_ERROR);
+      expect(await rowFor(request, email)).toBeUndefined();
     });
   }
 
-  test('the form prices the ride on the Care WAV card and shows no book-and-pay wording', async ({ page }) => {
+  test('the form shows the closed panel, not a WAV price', async ({ page }) => {
     await stubPlaces(page);
     await page.goto('/request?service=care&mobility=wheelchair');
     await expect(page.locator('#mobility')).toHaveValue('wheelchair');
-    await page.locator('#pickupAddress').tap();
-    await page.locator('#pickupAddress').pressSequentially('1220 Tourmaline');
-    await page.getByRole('option', { name: /1220 Tourmaline Rd/ }).tap();
-    await page.locator('#dropoffAddress').tap();
-    await page.locator('#dropoffAddress').pressSequentially('3106 Aransas');
-    await page.getByRole('option', { name: /3106 Aransas Rd/ }).tap();
-    const panel = page.locator('[data-testid=trip-estimate]');
-    await expect(panel).toContainText('Tassy Care WAV');
-    await expect(panel).toContainText('$');
+    await expect(page.getByTestId('wheelchair-closed-panel')).toBeVisible();
+    await expect(page.getByTestId('trip-estimate')).toHaveCount(0);
     await expect(page.getByTestId('wav-book-and-pay')).toHaveCount(0);
-  });
-
-  test('the confirmation shows the price the guest was quoted', async ({ page, request }) => {
-    await stubPlaces(page);
-    const email = unique('ui');
-    await page.goto('/request?service=care&mobility=wheelchair');
-    await page.locator('#pickupAddress').tap();
-    await page.locator('#pickupAddress').pressSequentially('1220 Tourmaline');
-    await page.getByRole('option', { name: /1220 Tourmaline Rd/ }).tap();
-    await page.locator('#dropoffAddress').tap();
-    await page.locator('#dropoffAddress').pressSequentially('3106 Aransas');
-    await page.getByRole('option', { name: /3106 Aransas Rd/ }).tap();
-    await fillWhen(page, whenValue());
-    await page.locator('#details-rider_is').selectOption('self');
-    await page.locator('#details-assistance').selectOption('door');
-    await page.locator('#details-wheelchair_type').selectOption('manual');
-    await page.locator('#details-wheelchair_boarding').selectOption('stays');
-    await page.locator('#careIntake-dob').fill('1950-03-02');
-    await page.locator('#contactFirstName').fill('Pat');
-    await page.locator('#contactLastName').fill('Tester');
-    await page.locator('#contactPhone').fill('7045550142');
-    await page.locator('#contactEmail').fill(email);
-    await page.waitForTimeout(3_200); // the form discards a submit that arrives under 3 seconds after it rendered
-    await page.locator('form button[type=submit]').tap();
-
-    await expect(page.getByRole('heading', { name: 'Request received' })).toBeVisible();
-    await expect(page.getByTestId('confirmed-price')).toBeVisible();
-    expect(((await rowFor(request, email))!).mobility).toBe('wheelchair');
+    await expect(page.locator('form button[type=submit]')).toBeDisabled();
   });
 
   test('no page carries an ON-only "priced or bookable" wheelchair sentence', async ({ request }) => {

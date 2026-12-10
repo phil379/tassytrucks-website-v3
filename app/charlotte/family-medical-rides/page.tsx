@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import LandingPageShell from '@/components/seo/LandingPageShell';
 import { seoRequest } from '@/lib/request-links';
 import { SERVICE_AREA } from '@/lib/copy';
+import { WHEELCHAIR_JOIN_HREF } from '@/lib/wheelchair-waitlist';
 
 export const metadata: Metadata = {
   title: 'Request a Medical Ride for Someone Else — Charlotte NC',
@@ -94,12 +95,10 @@ export default function FamilyMedicalRidesPage() {
                 to their own door — not the end of the driveway.
               </p>
               <p>
-                If your parent uses a wheelchair full-time or can&rsquo;t
-                safely transfer to a standard seat, wheelchair
-                rides are run in ramp-equipped vehicles from our partner
-                network; the details are on our{' '}
-                <Link href="/charlotte/wheelchair-transport" className="underline decoration-[color:var(--gold)] underline-offset-2">
-                  wheelchair transport page
+                If your parent uses a wheelchair and can&rsquo;t safely move
+                to a standard seat, that ride is not open yet:{' '}
+                <Link href={WHEELCHAIR_JOIN_HREF} className="underline decoration-[color:var(--gold)] underline-offset-2">
+                  join the list on our wheelchair transport page
                 </Link>
                 . Not sure which vehicle fits? Describe their mobility honestly
                 when you book and dispatch will choose correctly the first

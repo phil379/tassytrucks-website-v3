@@ -6,6 +6,11 @@ import { partnerSignup } from '@/lib/partner-links';
 import RateTable, { type Row } from '@/components/pricing/RateTable';
 import { CARE, TREATMENT_DAY, bandLabel, dollars, overBandLabel, roundTripCents } from '@/lib/quote';
 import { SERVICE_AREA, TREATMENT_DAY_DRIVER } from '@/lib/copy';
+import {
+  WHEELCHAIR_CLOSED_SHORT,
+  WHEELCHAIR_JOIN_HREF,
+  WHEELCHAIR_TRANSFER_LINE,
+} from '@/lib/wheelchair-waitlist';
 
 export const metadata: Metadata = {
   title: 'Dialysis Transportation in Charlotte NC',
@@ -154,13 +159,10 @@ export default function DialysisTransportPage() {
                 clinical stays with your care team at the center.
               </p>
               <p>
-                Riders who use a wheelchair full-time or on tired days ride in
-                ramp-equipped vehicles from our partner network —
-                details on our{' '}
-                <Link href="/charlotte/wheelchair-transport" className="underline decoration-[color:var(--gold)] underline-offset-2">
-                  wheelchair transport page
+                {WHEELCHAIR_CLOSED_SHORT} {WHEELCHAIR_TRANSFER_LINE}{' '}
+                <Link href={WHEELCHAIR_JOIN_HREF} className="underline decoration-[color:var(--gold)] underline-offset-2">
+                  Join the list on our wheelchair transport page.
                 </Link>
-                .
               </p>
             </>
           ),
@@ -238,9 +240,9 @@ export default function DialysisTransportPage() {
               />
             </div>
             <p className="ink-mute mt-4 max-w-2xl text-sm">
-              Wheelchair rides are priced on their own table &mdash;{' '}
-              <Link className="underline" href="/charlotte/wheelchair-transport">
-                see wheelchair transport
+              Wheelchair rides are not open yet &mdash;{' '}
+              <Link className="underline" href={WHEELCHAIR_JOIN_HREF}>
+                join the list
               </Link>
               . Full price list on our{' '}
               <Link className="underline" href="/pricing">
@@ -277,8 +279,8 @@ export default function DialysisTransportPage() {
           a: 'That is normal after dialysis, and our drivers plan for it. They wait for you at the center, offer a steadying arm on your non-access side, and walk you to your own door — not the curb. Drivers provide courtesy assistance, not medical care; if you feel unwell beyond the usual fatigue, tell the center staff before leaving.',
         },
         {
-          q: 'Can you book a wheelchair ride for dialysis?',
-          a: 'Yes. If you use a wheelchair full-time, or only on treatment days when you are too tired to walk far, we will arrange your rides in a ramp-equipped vehicle from our partner network. Tell dispatch when you book so the right vehicle is planned.',
+          q: 'Can I get a wheelchair ride to dialysis?',
+          a: 'Not yet, if you need to stay in your chair for the ride: that service is not open, and you can join the list on our wheelchair page. If you can move to a vehicle seat on your own, you ride today on Tassy Care and your folding chair rides in the back. The driver does not help with the transfer.',
         },
         {
           q: 'How do dialysis centers partner with Tassy Transportation?',

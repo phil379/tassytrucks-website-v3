@@ -104,7 +104,7 @@ export function buildPriceTable(): PriceTableData {
   const wav = lineData(
     'wav',
     CARE_WAV,
-    'Wheelchair rides on any line, in a ramp-equipped partner vehicle',
+    'Wheelchair rides (not open yet), in a ramp-equipped partner vehicle',
   );
   const modifiers: PriceModifier[] = [
     {

@@ -2,11 +2,7 @@ import type { Metadata } from 'next';
 import ServicePage from '@/components/ServicePage';
 import { request } from '@/lib/request-links';
 import { CONFIRMATION_PROMISE } from '@/lib/confirmation-promise';
-// Derived, never typed — see the note in app/page.tsx.
-import { CARE_WAV, dollars } from '@/lib/quote';
-import { WAV_PARTNER_LINE } from '@/lib/wav';
-
-const WAV_FROM = dollars(CARE_WAV.bands[0].cents);
+import { WHEELCHAIR_CLOSED_SHORT, WHEELCHAIR_TRANSFER_LINE } from '@/lib/wheelchair-waitlist';
 
 export const metadata: Metadata = {
   title: { absolute: 'Tassy Care — Charlotte medical transport | Flat rates from $49' },
@@ -50,8 +46,8 @@ export default function NemtPage() {
           body: 'The Standing Ride Plan holds the same driver at the same time — dialysis Tuesday, Thursday and Saturday, therapy every Monday — at 15% off, with each ride billed after the ride. You never book again.',
         },
         {
-          title: 'Traveling in a wheelchair',
-          body: `${WAV_PARTNER_LINE} Priced by distance like every other line — from ${WAV_FROM} — so you know the number before you book.`,
+          title: 'Using a wheelchair',
+          body: `${WHEELCHAIR_CLOSED_SHORT} ${WHEELCHAIR_TRANSFER_LINE}`,
         },
         {
           title: 'Veteran-owned, and certified',
@@ -78,7 +74,7 @@ export default function NemtPage() {
           name: '18 to 30 miles',
           price: '$109–129',
           cadence: 'one way',
-          features: ['Everything above', 'Longer runs and out-of-county clinics', 'Over 30 miles, call us', `Wheelchair from ${WAV_FROM}, priced by distance`],
+          features: ['Everything above', 'Longer runs and out-of-county clinics', 'Over 30 miles, call us', 'Wheelchair rides: not open yet, join the list'],
           cta: { label: 'Request this', href: request.nemt },
         },
       ]}

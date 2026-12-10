@@ -45,10 +45,10 @@ const EQUIPMENT: { id: string; pattern: RegExp; example: string }[] = [
 // Files exempt from the equipment rule: /terms is a legal page counsel reviews separately; /careers
 // is about driver experience, not vehicles.
 const EQUIPMENT_EXEMPT = new Set(['app/terms/page.tsx', 'app/careers/page.tsx']);
-// /terms still carries main's "operator trained in securement" sentence. It is a legal page that
-// Phil's counsel reviews separately (PR #73, "For counsel"), so this PR does not edit it. DELETE this
-// exemption in the change that lands counsel's text.
-const OWNERSHIP_EXEMPT = new Set(['app/terms/page.tsx']);
+// /terms carried an "operator trained in securement" sentence under an exemption until
+// Spec 2 (Phil, 2026-12-09) replaced it with the not-open sentence and sent the edit to
+// the counsel packet — the exemption is gone; /terms is scanned like every other page.
+const OWNERSHIP_EXEMPT = new Set<string>();
 
 for (const c of [...OWNERSHIP, ...ON_ONLY, ...EQUIPMENT]) {
   assert.ok(c.pattern.test(c.example), `${c.id}: the pattern does not match its own example "${c.example}"`);

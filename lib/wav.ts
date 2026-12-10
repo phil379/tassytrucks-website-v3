@@ -20,7 +20,7 @@ export function wavLive(): boolean {
 
 /** The one description of how a wheelchair ride is run. Reuse it; do not paraphrase it. */
 export const WAV_PARTNER_LINE =
-  'Wheelchair rides are run in ramp-equipped vehicles from our partner network.';
+  'When wheelchair rides open, they will be run in ramp-equipped vehicles from our partner network.';
 
 /**
  * EVERY SENTENCE THAT DESCRIBES WHEELCHAIR AS PRICED OR BOOKABLE LIVES HERE, and is rendered only
@@ -43,12 +43,12 @@ export function wavBookAndPayNote(): string {
 export function wavAccessibilitySentence(): string {
   return wavLive()
     ? `You stay in your chair for the whole trip, ${WAV_PRICE_ON_PAGE_CLAUSE}.`
-    : 'You stay in your chair for the whole trip.';
+    : 'When they open, you will stay in your chair for the whole trip.';
 }
 
 /** /partners: OFF is neutral partner-network wording; ON may call it a standard booking. */
 export function wavPartnersClause(): string {
   return wavLive()
     ? WAV_STANDARD_BOOKING_CLAUSE
-    : 'wheelchair rides are run in ramp-equipped vehicles from our partner network';
+    : 'wheelchair rides are not open yet';
 }

@@ -385,7 +385,7 @@ export function parseTripText(body: string, now: Date): ParseResult {
   if (!raw.trim()) return fail('empty', `Text your trip, ${EXAMPLE}.`);
 
   if (/\b(wheel\s?chair|wav)\b/.test(raw)) {
-    return fail('wheelchair', 'For a wheelchair ride, please call us at (704) 941-8508.');
+    return fail('wheelchair', 'Wheelchair rides are not open yet. Join the list at tassytrucks.com/charlotte/wheelchair-transport');
   }
 
   const t = extractTime(raw);

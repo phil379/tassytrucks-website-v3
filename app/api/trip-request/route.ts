@@ -34,6 +34,7 @@ import { buildFamilyPhones, rideTrackingEnabled, type FamilyPhoneValues } from '
 import { parseLocalDateTime } from '@/lib/time';
 import { sanitizeStaffMarker } from '@/lib/staff-booking.server';
 import { BOOKINGS_PAUSED_MESSAGE, bookingsPaused } from '@/lib/bookings-paused';
+import { WHEELCHAIR_FORM_CLOSED_ERROR, wheelchairRidesOpen } from '@/lib/wheelchair-waitlist';
 import { currentFacilitySession } from '@/lib/facility-auth';
 import { resolvePayer } from '@/lib/facility.server';
 import {
@@ -230,6 +231,19 @@ export async function POST(request: Request) {
   }
 
   const data = parsed.data;
+
+  // Phil, 2026-12-09 (Spec 2): rides where the rider stays in the
+  // wheelchair are closed on every surface, and this route is the last
+  // door — every booking writer (the public form, the facility console,
+  // a saved facility passenger) lands here. No staff bypass: there is no
+  // vehicle to send. The transfer value ('wheelchair_transfer') is NOT
+  // refused; it books on the Care card like any ambulatory ride.
+  if (data.mobility === 'wheelchair' && !wheelchairRidesOpen()) {
+    return NextResponse.json(
+      { ok: false, error: 'Please check the form.', fieldErrors: { mobility: WHEELCHAIR_FORM_CLOSED_ERROR } },
+      { status: 400 },
+    );
+  }
 
   // The per-service answers get their own pass, against the spec rather than
   // against zod. A missing pet name or an unrecognised grade comes back here as

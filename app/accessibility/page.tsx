@@ -1,11 +1,15 @@
 import type { Metadata } from 'next';
-import { WAV_PARTNER_LINE, wavAccessibilitySentence } from '@/lib/wav';
+import {
+  WHEELCHAIR_CLOSED_SHORT,
+  WHEELCHAIR_JOIN_HREF,
+  WHEELCHAIR_TRANSFER_LINE,
+} from '@/lib/wheelchair-waitlist';
 
 // MEGA_TASSY_PUBLISH_READY (2026-07-02) — footer linked /accessibility but no route existed (404).
 export const metadata: Metadata = {
   title: 'Accessibility',
   description:
-    'Tassy Transportation accessibility: wheelchair rides in ramp-equipped partner vehicles, door-through-door assistance, and a website built to WCAG 2.1 AA.',
+    'Tassy Transportation accessibility: door-through-door assistance, a join list for wheelchair rides, and a website built to WCAG 2.1 AA.',
   alternates: { canonical: '/accessibility' },
   robots: { index: true, follow: true },
 };
@@ -22,8 +26,13 @@ export default function AccessibilityPage() {
           <div>
             <h2 className="serif text-2xl font-semibold">On the road</h2>
             <p className="mt-3 ink-soft leading-relaxed">
-              Accessible transportation is our core business, not an add-on. {WAV_PARTNER_LINE}{' '}
-              {wavAccessibilitySentence()} Every other trip is door-through-door as standard. Tell
+              Accessible transportation is our core business, not an add-on.{' '}
+              {WHEELCHAIR_CLOSED_SHORT.split('Join the list')[0]}
+              <a href={WHEELCHAIR_JOIN_HREF} className="underline underline-offset-2">
+                Join the list
+              </a>
+              {WHEELCHAIR_CLOSED_SHORT.split('Join the list')[1]} {WHEELCHAIR_TRANSFER_LINE}{' '}
+              Every trip we run today is door-through-door as standard. Tell
               us what you need when you book — mobility equipment, a service animal, extra time,
               or a caregiver riding along — and we will plan the trip around it at no extra charge
               for the accommodation itself.

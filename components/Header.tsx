@@ -3,6 +3,8 @@ import { ArrowRight, ChevronDown, Phone, Menu, X } from 'lucide-react';
 import { contact } from '@/lib/saas-links';
 import { request } from '@/lib/request-links';
 import HeaderScrollState from './HeaderScrollState';
+import HolidayBow from './HolidayBow';
+import { HOLIDAY_BOW_ENABLED } from '@/lib/holiday-bow';
 
 // FIX_PROD_131 — nav trimmed 8→6 visible items: "How it works" moved into the
 // Services dropdown (below) so the top bar stays calm.
@@ -54,16 +56,23 @@ export default function Header() {
           {/* FIX_PROD_137b — doubled again per Phil (was 44/56/64 → now 88/112/128px);
               framed to rhyme with the founder photo tile (rounded-tile · border-line ·
               overflow-hidden · object-cover). */}
-          <span className="site-header-logo block shrink-0 rounded-tile border border-line overflow-hidden hover:-translate-y-px hover:shadow-[0_6px_16px_rgba(27,26,23,0.2)]">
-            {/* The emblem cropped from logo-master.png (same artwork, black padding removed),
-                384x259 = 2x the largest tile, so it stays sharp on retina screens. */}
-            <img
-              src="/brand/logo-emblem.webp"
-              alt="Tassy Transportation — veteran-owned premium transport in Charlotte NC"
-              width={384}
-              height={259}
-              className="w-full h-full object-contain bg-black"
-            />
+          {/* Holiday bow (Phil, Dec 11, 2026): the wrapper gives the bow a
+              positioning anchor OUTSIDE the tile's overflow-hidden, so the
+              bow can overhang the corner without being clipped. The flag in
+              lib/holiday-bow.ts takes it down after the holidays. */}
+          <span className="relative block shrink-0">
+            <span className="site-header-logo block rounded-tile border border-line overflow-hidden hover:-translate-y-px hover:shadow-[0_6px_16px_rgba(27,26,23,0.2)]">
+              {/* The emblem cropped from logo-master.png (same artwork, black padding removed),
+                  384x259 = 2x the largest tile, so it stays sharp on retina screens. */}
+              <img
+                src="/brand/logo-emblem.webp"
+                alt="Tassy Transportation — veteran-owned premium transport in Charlotte NC"
+                width={384}
+                height={259}
+                className="w-full h-full object-contain bg-black"
+              />
+            </span>
+            {HOLIDAY_BOW_ENABLED && <HolidayBow />}
           </span>
           {/* FIX_PROD_143 — hidden below sm. At 375px the row needed 398px inside a
               327px content box (logo 88 + this block 136 + right cluster 162), giving

@@ -22,10 +22,16 @@ import { TGIGS_LOGO_DATA_URI } from '@/app/tgigs-logo-data';
  * second price on a partner's page, so the band does not render there. That
  * is why this is a client component: the root layout (and so the Footer)
  * never sees the query string; the pathname + params are read here instead.
+ *
+ * SECOND exception (Phil, 2026-12-10): the homepage carries its own
+ * sister-service section (app/page.tsx), so the two banners stacked there —
+ * the band does not render on '/'. The homepage section now carries this
+ * band's fuller copy; the band remains the T-Gigs link on every other page.
  */
 function Band() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
+  if (pathname === '/') return null;
   if (pathname === '/airport' && searchParams.has('hotel')) return null;
   return (
           <div className="container-x pt-14">

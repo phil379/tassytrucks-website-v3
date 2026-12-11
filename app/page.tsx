@@ -523,7 +523,10 @@ export default function HomePage() {
           riders: it sits below the final CTA, clearly labelled a sister
           service — it is not a seventh Tassy service line. Deep link to the
           weekly-rental page; copy invites drivers to look/apply and never
-          promises a car is available today (that page shows live status). */}
+          promises a car is available today (that page shows live status).
+          (Phil, 2026-12-10): this section now carries the footer band's
+          fuller copy, and TgigsSisterBand no longer renders on the homepage —
+          the two banners were stacking here; this is the only one left. */}
       <section className="bg-cream">
         <div className="container-x pb-24">
           <div className="rounded-tile border border-line p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center gap-6 justify-between">
@@ -534,8 +537,8 @@ export default function HomePage() {
               <div className="eyebrow gold-text">From our sister service · T-Gigs</div>
               <h3 className="serif text-2xl font-semibold mt-2">Need a car to drive for work?</h3>
               <p className="ink-soft text-sm leading-relaxed mt-2">
-                Rent by the week for Uber, Lyft, DoorDash &amp; delivery — from $370/week,
-                maintenance included, no credit check.
+                Weekly car rentals for gig drivers — from $370/week, maintenance included, no
+                credit check. Drive for Uber, Lyft, DoorDash and more across North Carolina.
               </p>
             </div>
             <a

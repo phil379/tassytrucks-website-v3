@@ -38,7 +38,7 @@ const SECTIONS: Array<{ h: string; body: ReactNode[] }> = [
   {
     h: 'Cancellations & no-shows',
     body: [
-      'You may cancel or reschedule a trip by phone or email. Trips cancelled with reasonable notice are not charged; late cancellations or no-shows may incur a fee, which is disclosed at booking. On school routes, drivers follow the posted no-show protocol: wait, call the parent, and never leave a child unattended at a curb.',
+      'You may cancel or reschedule a trip by phone or email. Trips cancelled with reasonable notice are not charged; late cancellations or no-shows may incur a fee, which is disclosed at booking. On school routes, the no-show protocol is five minutes: if the family is not out within five minutes of the pickup time, the driver marks the pickup a no-show in the app and continues the route. If no authorized adult is there at drop-off, the child stays buckled in the car while the office contacts the family through the app.',
       <>
         The notice we ask for, what a late cancellation or no-show costs, and how refunds work are on our{' '}
         <Link href="/refunds" className={LINK}>Cancellations &amp; Refunds</Link> page, which forms part of these terms.

@@ -44,7 +44,7 @@ export const metadata: Metadata = {
 
 const STANDARDS = [
   ['Curb-to-curb', 'Picked up and dropped at the door — never left to find their own way.'],
-  ['5-minute no-show', 'Driver waits, then calls you — your child is never abandoned at a curb.'],
+  ['5-minute no-show', 'Driver waits five minutes, then the route rolls on — the pickup is marked a no-show in the app. No phone call, no knocking.'],
   ['Hygiene', 'Clean, climate-controlled vehicles maintained on our medical-fleet schedule.'],
   ['Trusted handoff', 'Released only to an approved adult or school staff on your list.'],
   ['Professional conduct', 'Driver screening and onboarding requirements apply before service assignment.'],
@@ -76,8 +76,8 @@ const ROUTE_FACTS = [
 
 const WHY = [
   [
-    'No carline',
-    'Pickup is at your front door in the morning and at the school door in the afternoon. You never sit in the school carline, and your child never waits at a group stop.',
+    'No carline for you',
+    'Pickup is at your front door in the morning. At school, your driver parks in the school line and staff bring your child out — you never sit in the carline, and your child never waits at a group stop.',
   ],
   [
     'A driver who stays',
@@ -295,7 +295,7 @@ export default function SchoolPage() {
           <h2 className="h-section mt-3 max-w-2xl">What parents ask for from the school run.</h2>
           <p className="mt-4 max-w-3xl text-sm ink-soft leading-relaxed">
             Three things come up again and again when parents describe the school run they
-            want: no carline, a driver who stays, and a text at pickup and drop-off. Scholar is
+            want: no carline for parents, a driver who stays with the car, and a text at pickup and drop-off. Scholar is
             built around all three.
           </p>
           <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">

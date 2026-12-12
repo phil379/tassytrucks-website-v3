@@ -20,6 +20,7 @@ import { clientIp, rateLimit } from '@/lib/rate-limit';
 import { classifyHousehold, householdRequestHref } from '@/lib/school-household';
 import { buildParentSmsConsent } from '@/lib/sms-consent';
 import { planNeedsCard, startCardSetup } from '@/lib/school-billing';
+import { matchSchoolId } from '@/lib/school-match';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -33,6 +34,7 @@ const MIN_FILL_MS = 3_000;
 
 const STUDENTS_TABLE = 'students';
 const STANDING_ORDERS_TABLE = 'standing_orders';
+const SCHOOLS_TABLE = 'schools';
 
 /**
  * POST /api/school-booking — the one write path for Tassy Scholar.
@@ -160,6 +162,29 @@ export async function POST(request: Request) {
   // Optional text opt-in. Stored when ticked; the booking never depends on it.
   const parentSms = buildParentSmsConsent(data.parent.sms_consent, data.parent.phone);
 
+  /**
+   * The school, resolved server-side (Dec 3, 2026). The wizard supplies
+   * school_id when the parent picks from the list; when they typed the
+   * name instead — the picker's search was down, or they never opened
+   * it — resolve it here against the schools table (lib/school-match:
+   * an exact name/aka match, never a fuzzy guess). A school we cannot
+   * match stays NULL and the booking is flagged for review
+   * (school_needs_review on the trips below, and the Scholar Orders
+   * screen warns on the student): a missing school never blocks a
+   * booking, but it must never sit silent either — an unmatched student
+   * receives no school-wide exception days in TassyOps. A failed
+   * schools read degrades the same way: unmatched, flagged, booked.
+   */
+  let schoolId: string | null = data.child.school_id ?? null;
+  if (!schoolId) {
+    const { data: schoolRows } = await db
+      .from(SCHOOLS_TABLE)
+      .select('id, name, aka')
+      .eq('active', true)
+      .limit(1000);
+    schoolId = matchSchoolId(schoolRows ?? [], data.child.school_name);
+  }
+
   // ── 1. the student ────────────────────────────────────────────────────────
   const { data: student, error: studentErr } = await db
     .from(STUDENTS_TABLE)
@@ -168,10 +193,11 @@ export async function POST(request: Request) {
       last_name: data.child.last_name,
       grade: data.child.grade || null,
       school_name: data.child.school_name,
-      // NULL when the parent typed a school we do not have. That is the review
-      // predicate (students where school_id is null), not a failure — the name
-      // is kept regardless and the booking goes through.
-      school_id: data.child.school_id ?? null,
+      // The resolved schools-table id (above). NULL only when the school
+      // could not be matched — that is the review predicate (students
+      // where school_id is null), not a failure: the name is kept
+      // regardless and the booking goes through.
+      school_id: schoolId,
       school_address: data.child.school_address,
       home_address: data.parent.home_address,
       parent_name: parentName,
@@ -323,8 +349,8 @@ export async function POST(request: Request) {
           program: data.schedule.program ?? null,
           program_location: data.schedule.programLocation ?? null,
         },
-        school_id: data.child.school_id ?? null,
-        school_needs_review: !data.child.school_id,
+        school_id: schoolId,
+        school_needs_review: !schoolId,
         policy_version: POLICY_VERSION,
         policies: data.policies,
         guardian_confirmation: { ...data.guardian, text_version: GUARDIAN_TEXT_VERSION },
@@ -385,8 +411,8 @@ export async function POST(request: Request) {
             program: data.schedule.program ?? null,
             program_location: data.schedule.programLocation ?? null,
           },
-          school_id: data.child.school_id ?? null,
-          school_needs_review: !data.child.school_id,
+          school_id: schoolId,
+          school_needs_review: !schoolId,
           policy_version: POLICY_VERSION,
           policies: data.policies,
           guardian_confirmation: { ...data.guardian, text_version: GUARDIAN_TEXT_VERSION },

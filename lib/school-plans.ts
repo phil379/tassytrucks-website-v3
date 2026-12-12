@@ -195,7 +195,7 @@ export const SCHOOL_POLICIES: PolicyDef[] = [
   {
     key: 'trusted_handoff',
     title: 'Trusted handoff',
-    body: 'Your driver only releases your child to an authorized adult — someone on your pickup list. If no one is there, your driver waits 10 minutes, contacts dispatch, then returns your child to school. **We never hand off to a stranger.**',
+    body: 'Your driver only releases your child to an authorized adult — someone on your pickup list. The adult comes to the car and takes your child out; the driver never touches your child. If no authorized adult is there, your child stays safely buckled in the car while the office contacts you through the app. **We never hand off to a stranger.**',
   },
   {
     key: 'professional_conduct',
@@ -222,7 +222,7 @@ export const SCHOOL_POLICIES: PolicyDef[] = [
  * refers to has moved on. This is the cheap half of making an acknowledgement
  * mean something.
  */
-export const POLICY_VERSION = '2026-10-13';
+export const POLICY_VERSION = '2026-12-11';
 
 /* ───────────────────────────────────────────────────── schedule vocabulary */
 

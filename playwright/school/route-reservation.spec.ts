@@ -120,9 +120,13 @@ test('/school: route formation is open — status, routes, prices and the ladder
   await expect(main).toContainText(`${ROUTE_OPENS_AT_FAMILIES} families`);
   await expect(main).toContainText('Reserve a seat — no charge until your route opens.');
 
-  for (const text of ['$575', '$625', '$375', '$1,195', '$795', '$675', '$175', '$30 per ride', '15% off', '24 hours before pickup']) {
+  // '15% off' (the published sibling discount) left this list 2026-12-15:
+  // Phil ruled Scholar carries no public sibling discount, and the line came
+  // off /school. The absence is pinned just below so it cannot creep back.
+  for (const text of ['$575', '$625', '$375', '$1,195', '$795', '$675', '$175', '$30 per ride', '24 hours before pickup']) {
     await expect(main, text).toContainText(text);
   }
+  await expect(main).not.toContainText(/sibling/i);
   await expect(main).toContainText('term reset');
   await expect(main).toContainText('written notice');
   await expect(main).toContainText(/limited availability/i);

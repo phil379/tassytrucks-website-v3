@@ -128,9 +128,10 @@ export default function PartnersPage() {
                 Beyond routine NEMT, we contract for post-procedure transport —
                 patients recovering from anesthesia who need a trained driver and
                 a documented handoff, not a stranger with an app. And for
-                senior-living communities, there is one more service residents
-                genuinely love:
-                Winnie Ride, our pet transport vertical, which gets a
+                senior-living communities, there is one more service on the
+                way for residents:
+                Winnie Ride, our pet transport vertical, now forming — when
+                it opens it will get a
                 resident&rsquo;s dog or cat to the vet and back when family
                 can&rsquo;t. Details on facility pet programs are on our{' '}
                 <Link href="/partners/veterinary" className="underline decoration-[color:var(--gold)] underline-offset-2">

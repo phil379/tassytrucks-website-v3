@@ -95,7 +95,7 @@ const verticals: Vertical[] = [
   },
   {
     slug: '/school', name: 'Tassy Scholar', Icon: GraduationCap, anim: 'svc-anim--cap',
-    blurb: "Door-to-door school routes with the same driver every day, now forming — Park Road corridor first, starting with Charlotte Catholic. Reserve a seat and pay nothing until your route opens; families at Holy Trinity, Country Day, Latin and Providence Day can join the interest list. Tassy's founder is an affiliated EverDriven Technologies contractor who ran alternative student transportation routes for districts in past school years.",
+    blurb: "Door-to-door school routes with the same driver every day, now forming — Park Road corridor first, starting with Charlotte Catholic. Reserve a seat and pay nothing until your route opens; families at Holy Trinity, Country Day, Latin and Providence Day can join the interest list. Tassy's founder ran alternative student transportation routes for districts in past school years as an EverDriven Technologies contractor.",
     bullets: [
       'Fixed morning and afternoon loop · same driver daily',
       'Price steps down as your route fills',
@@ -359,7 +359,7 @@ export default function HomePage() {
               {
                 n: '02',
                 h: 'We confirm your price and driver',
-                b: `${CONFIRMATION_PROMISE} Nothing is charged, and nothing is booked, until you say yes.`,
+                b: `${CONFIRMATION_PROMISE} On firm-price rides you pay that price when you book — nothing is charged before you see the price and agree to it.`,
               },
               {
                 n: '03',
@@ -440,7 +440,8 @@ export default function HomePage() {
             <p className="mt-4 ink-soft text-lg leading-relaxed max-w-2xl">
               Today, Phil leads Tassy Transportation in Charlotte, NC &mdash; a mission-driven
               company providing veterans, families, and those in need with dignified,
-              reliable medical transport, private rides, and specialized services. Every
+              reliable medical transport, private rides, and specialized services. Today,
+              Phil personally drives every ride Tassy runs. Every
               ride reflects our Army values: on time, compliant, and caring.
             </p>
             <p className="mt-4 ink-soft text-lg leading-relaxed max-w-2xl">

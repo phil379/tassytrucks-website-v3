@@ -70,11 +70,6 @@ const PLANS = [
     body: 'Ten rides paid up front, good for a year. For treatment cycles and follow-ups that do not fall on a fixed day.',
   },
   {
-    name: 'Winnie Monthly',
-    save: '10–15% off',
-    body: 'Four trips a month is 10% off, eight trips is 15% off. Built for daycare runs and a standing groomer.',
-  },
-  {
     name: 'Facility Account',
     save: 'On account',
     body: 'Clinics and surgery centers book on account — no card taken — and get one weekly invoice (Net 7).',
@@ -210,8 +205,8 @@ export default function PricingPage() {
               cta="Reserve a car"
             />
             <RateTable
-              heading="Winnie Ride"
-              note="Dedicated pet transport to the vet, groomer, daycare or boarding — and you do not travel with them. We collect your animal, hand them over by name, and bring them back. There-and-back includes 20 minutes of wait. Second pet $15."
+              heading="Winnie Ride — pet transport (not open yet)"
+              note="Winnie Ride is forming now; booking opens when the service launches. These are the published prices for when it opens. Dedicated pet transport to the vet, groomer, daycare or boarding — and you do not travel with them. We collect your animal, hand them over by name, and bring them back. There-and-back includes 20 minutes of wait. Second pet $15."
               colA="One way"
               colASub="you stay at work"
               colB="There and back"

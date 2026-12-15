@@ -10,7 +10,6 @@ import {
   ROUTE_OPENS_AT_FAMILIES,
   SCHOLAR_LADDER,
   SCHOLAR_RATES,
-  SIBLING_DISCOUNT_PERCENT,
   usd,
 } from '@/lib/school-routes';
 
@@ -43,7 +42,7 @@ export const metadata: Metadata = {
  */
 
 const STANDARDS = [
-  ['Curb-to-curb', 'Picked up and dropped at the door — never left to find their own way.'],
+  ['Hands-off, always', 'Our drivers never touch a child — no hand-holding, no buckling, no carrying. Parents bring their child to the car and buckle them in; school staff handle the school end; the driver confirms the belt by sight.'],
   ['5-minute no-show', 'Driver waits five minutes, then the route rolls on — the pickup is marked a no-show in the app. No phone call, no knocking.'],
   ['Hygiene', 'Clean, climate-controlled vehicles maintained on our medical-fleet schedule.'],
   ['Trusted handoff', 'Released only to an approved adult or school staff on your list.'],
@@ -261,9 +260,6 @@ export default function SchoolPage() {
               month (up to 3 afternoons a week) or {usd(SCHOLAR_RATES.lateRunPerRide)} per ride.
             </p>
             <p>
-              <strong className="text-current">Siblings:</strong> {SIBLING_DISCOUNT_PERCENT}% off the second child’s seat.
-            </p>
-            <p>
               <strong className="text-current">Cancellation:</strong> cancelling a single ride is
               free until 24 hours before pickup — your monthly plan price does not change for a
               cancelled ride, and the seat stays yours for the month. Ending your plan takes 30
@@ -393,9 +389,9 @@ export default function SchoolPage() {
             </h2>
             <div className="mt-5 max-w-3xl space-y-4 text-base leading-relaxed ink-soft">
               <p>
-                Tassy&rsquo;s founder, Phil Tassy, is an affiliated EverDriven Technologies
-                contractor. In past school years he ran alternative student transportation
-                routes for districts — the small-vehicle, high-accountability service for
+                Tassy&rsquo;s founder, Phil Tassy, ran alternative student transportation
+                routes for districts in past school years as an EverDriven Technologies
+                contractor — the small-vehicle, high-accountability service for
                 students an IEP, McKinney-Vento status, foster placement, or out-of-zone
                 address keeps off the yellow bus.
               </p>

@@ -76,7 +76,7 @@ export default function RefundsPage() {
                   <tbody>
                     <tr>
                       <th className={`${cell} text-left font-medium`} scope="row">
-                        Tassy Care, Tassy Recovery, Winnie Ride
+                        Tassy Care, Tassy Recovery
                       </th>
                       <td className={cell}>Up to {T.trip.freeUntilHoursBefore} hours before pickup</td>
                       <td className={cell}>{T.trip.lateCancelFeePercent}% of the trip price</td>

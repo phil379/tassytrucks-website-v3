@@ -40,8 +40,6 @@ export const SCHOLAR_LADDER = [
 /** Families on one corridor needed before a route opens. */
 export const ROUTE_OPENS_AT_FAMILIES = 3;
 
-export const SIBLING_DISCOUNT_PERCENT = 15;
-
 export const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
 
 /* ───────────────────────────────────────────────────────────────── routes */

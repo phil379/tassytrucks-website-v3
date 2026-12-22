@@ -4,9 +4,12 @@ import { ArrowRight } from 'lucide-react';
 import { request, seoRequest } from '@/lib/request-links';
 import {
   CARE, CARE_WAV, CONCIERGE as CONCIERGE_CARD, RECOVERY, TREATMENT_DAY, WINNIE as WINNIE_CARD,
+  ESCORT_CENTS, SURCHARGES,
   bandLabel, dollars, overBandLabel, roundTripCents,
 } from '@/lib/quote';
 import RateTable, { pairRows, returnRows, type Row } from '@/components/pricing/RateTable';
+import { AirportRates } from '@/components/pricing/PriceTable';
+import { buildPriceTable } from '@/lib/price-table';
 import { WAV_PARTNER_LINE } from '@/lib/wav';
 import { WHEELCHAIR_JOIN_HREF, WHEELCHAIR_TRANSFER_LINE } from '@/lib/wheelchair-waitlist';
 import { SCHOLAR_LADDER, SCHOLAR_RATES, usd } from '@/lib/school-routes';
@@ -22,10 +25,17 @@ const WAIT_LINES = [
   .filter((w) => w.card.waitIncludedMin > 0)
   .map((w) => ({ label: w.label, cents: w.card.waitOverage }));
 
+/**
+ * The "from" prices in the description are GENERATED from lib/price-table.ts (which
+ * derives them from lib/quote.ts), never typed: this description used to carry its own
+ * hand-typed copies, the last typed prices on the page.
+ */
+const PRICE_TABLE = buildPriceTable();
+const FROM_BY_KEY = Object.fromEntries(PRICE_TABLE.lines.map((l) => [l.key, l.from]));
+
 export const metadata: Metadata = {
   title: 'Pricing — flat rates by distance in Charlotte',
-  description:
-    'Charlotte medical, pet and premium transport priced by distance. Tassy Care from $49, Recovery from $135, Concierge from $89, Winnie Ride from $59. No surge.',
+  description: `Charlotte medical, pet and premium transport priced by distance. Tassy Care from ${FROM_BY_KEY.care}, Recovery from ${FROM_BY_KEY.recovery}, Concierge from ${FROM_BY_KEY.concierge}, Winnie Ride from ${FROM_BY_KEY.winnie}. No surge.`,
   alternates: { canonical: '/pricing' },
   openGraph: { type: 'website', url: '/pricing', images: ['/og-image/pricing'] },
 };
@@ -216,6 +226,11 @@ export default function PricingPage() {
               cta="Join the Winnie list"
             />
           </div>
+          {/* One airport row group, from the same PriceTable data as /airport
+              (lib/price-table.ts via lib/airport-price.ts) — never typed here. */}
+          <div className="mt-6" data-testid="airport-flat-rates">
+            <AirportRates />
+          </div>
         </div>
       </section>
 
@@ -241,28 +256,35 @@ export default function PricingPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <div>
               <h2 className="serif text-2xl font-semibold">What can change the price</h2>
+              {/* Every amount below renders from lib/quote.ts (SURCHARGES, the cards,
+                  ESCORT_CENTS) — the values are the engine's, only the words are typed. */}
               <ul className="ink-soft mt-4 space-y-2 text-sm leading-relaxed">
                 <li>
-                  Before 6am: <strong className="text-cream-text">+$25</strong>
+                  Before 6am: <strong className="text-cream-text">+{dollars(SURCHARGES.afterHours)}</strong>
                   {' '}(not on Tassy Concierge — and never on Tassy Recovery: an early
                   Recovery pickup is the flat price)
                 </li>
                 <li>
-                  From 8pm on: <strong className="text-cream-text">+$25</strong>
+                  From 8pm on: <strong className="text-cream-text">+{dollars(SURCHARGES.afterHours)}</strong>
                   {' '}(not on Tassy Concierge)
                 </li>
-                <li>Weekends: <strong className="text-cream-text">+$20</strong></li>
+                <li>Weekends: <strong className="text-cream-text">+{dollars(SURCHARGES.weekend)}</strong></li>
                 <li>
                   New Year&apos;s Day, Memorial Day, July 4, Labor Day, Thanksgiving and Christmas Day:{' '}
-                  <strong className="text-cream-text">+$45</strong>, in place of the weekend charge
+                  <strong className="text-cream-text">+{dollars(SURCHARGES.holiday)}</strong>, in place of the weekend charge
                 </li>
                 <li>
-                  Extra passenger: <strong className="text-cream-text">+$10</strong> on Tassy Care.
+                  Airport trips: the flat price to or from Charlotte Douglas carries{' '}
+                  <strong className="text-cream-text">no surcharges</strong> — no weekend,
+                  holiday or after-hours charge.
+                </li>
+                <li>
+                  Extra passenger: <strong className="text-cream-text">+{dollars(CARE.perExtra)}</strong> on Tassy Care.
                   Recovery and Tassy Concierge have no per-person charge: the price covers everyone
                   riding with you (Concierge seats up to 6; larger groups, call us).
                 </li>
                 <li>
-                  Tassy Escort on Recovery: <strong className="text-cream-text">+$45</strong> — your
+                  Tassy Escort on Recovery: <strong className="text-cream-text">+{dollars(ESCORT_CENTS)}</strong> — your
                   driver comes in 15 minutes early and walks them out to the car
                 </li>
                 <li>

@@ -9,6 +9,7 @@ import { CLT_TERMINAL } from '@/lib/hotel-zones';
 import { markTextLinkOpened } from '@/lib/text-to-book-db.server';
 import { textToBookActive } from '@/lib/text-to-book';
 import { formatUsd } from '@/lib/quote';
+import { AirportRates } from '@/components/pricing/PriceTable';
 
 /**
  * /airport?hotel=<slug> — the landing page for a hotel's guests.
@@ -90,6 +91,22 @@ export default async function AirportPage({
               <p className="ink-soft text-sm mt-1">
                 Flat price, any hour. Weekends, holidays and early mornings cost the same.
               </p>
+            </div>
+          )}
+
+          {/* The airport flat bands, generated from the quote engine (PriceTable /
+              lib/price-table.ts) — never a typed number. Shown ONLY when no hotel price
+              is on the page: a listed hotel's flat price and the airport table's Uptown
+              band are different numbers for similar trips, and the two never appear
+              side by side. */}
+          {!hotel && (
+            <div className="mt-6" data-testid="airport-flat-rates">
+              <h2 className="serif text-xl font-semibold">
+                Flat price to and from CLT, quoted at booking
+              </h2>
+              <div className="mt-4">
+                <AirportRates />
+              </div>
             </div>
           )}
 

@@ -308,6 +308,17 @@ const tripRequestObject = z
       z.number().int().min(0).max(1_000_000).optional(),
     ),
 
+    /**
+     * The CLT airport flat price the visitor SAW, in cents, when the panel showed one.
+     * Same rule as the hotel price above: never trusted — the server works the airport
+     * price out again (lib/airport-price.ts) and refuses the booking when the two differ.
+     * Absent on every ride that is not an airport-band ride.
+     */
+    airportQuotedCents: z.preprocess(
+      (v) => (v === null || v === undefined || v === '' ? undefined : Number(v)),
+      z.number().int().min(0).max(1_000_000).optional(),
+    ),
+
     contactFirstName: trimmed(100).min(1, 'Enter your first name'),
     contactLastName: trimmed(100).min(1, 'Enter your last name'),
     contactPhone: trimmed(40).min(7, 'Enter a phone number we can reach you on'),

@@ -130,6 +130,19 @@ export default function PriceTable({ variant = 'full' }: { variant?: 'full' | 'c
   );
 }
 
+/**
+ * The CLT airport flat-price group on its own — the same LineTable the full table renders,
+ * fed by the same buildPriceTable() data (lib/price-table.ts, from lib/airport-price.ts).
+ * /airport shows it when no hotel price is on the page, and /pricing carries it as one
+ * row group beside the Concierge table. Never beside a hotel price: a hotel guest's flat
+ * price and the airport ladder's Uptown band are two different numbers for similar trips,
+ * and showing both invites the guest to argue for the lower one.
+ */
+export function AirportRates() {
+  const { airport } = buildPriceTable();
+  return <LineTable line={airport} />;
+}
+
 /** The compact table behind a "See rates" disclosure — no JavaScript needed. */
 export function CompactRates() {
   return (

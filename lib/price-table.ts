@@ -12,6 +12,7 @@ import {
   dollars,
   type Card,
 } from '@/lib/quote';
+import { AIRPORT_LADDER_BANDS, airportBandCents } from '@/lib/airport-price';
 
 /**
  * The published price table, as DATA — every number derived from lib/quote.ts.
@@ -43,7 +44,7 @@ export type PriceBandRow = {
 };
 
 export type PriceLineData = {
-  key: 'care' | 'recovery' | 'concierge' | 'winnie' | 'wav';
+  key: 'care' | 'recovery' | 'concierge' | 'winnie' | 'wav' | 'airport';
   label: string;
   note: string;
   fromCents: number;
@@ -64,6 +65,8 @@ export type PriceModifier = {
 export type PriceTableData = {
   lines: PriceLineData[];
   wav: PriceLineData;
+  /** The CLT airport flat bands (lib/airport-price.ts), shown on /airport and /pricing. */
+  airport: PriceLineData;
   modifiers: PriceModifier[];
   /** The cheapest entry band across the four per-trip cards. */
   floorCents: number;
@@ -91,6 +94,34 @@ function lineData(key: PriceLineData['key'], card: Card, note: string): PriceLin
     from: dollars(card.bands[0].cents),
     rows,
     overBand: overBandLabel(card.bands),
+  };
+}
+
+/**
+ * The airport row group. Every figure is read through airportBandCents — the same function
+ * the booking price uses — at each rung of the displayed ladder, so the table cannot drift
+ * from the engine. The round trip is the Concierge card's own rule (two legs).
+ */
+function airportLineData(): PriceLineData {
+  const rows: PriceBandRow[] = AIRPORT_LADDER_BANDS.map((band, i) => {
+    const cents = airportBandCents(band.upToMiles)!;
+    const rt = roundTripCents(CONCIERGE, cents);
+    return {
+      band: bandLabel(AIRPORT_LADDER_BANDS, i),
+      oneWayCents: cents,
+      oneWay: dollars(cents),
+      roundTripCents: rt,
+      roundTrip: dollars(rt),
+    };
+  });
+  return {
+    key: 'airport',
+    label: 'Tassy Concierge — CLT airport flat price',
+    note: 'One way, to or from Charlotte Douglas. Flat means flat: no weekend, holiday or after-hours charge on an airport trip.',
+    fromCents: rows[0]!.oneWayCents,
+    from: dollars(rows[0]!.oneWayCents),
+    rows,
+    overBand: overBandLabel(AIRPORT_LADDER_BANDS),
   };
 }
 
@@ -145,7 +176,7 @@ export function buildPriceTable(): PriceTableData {
     },
   ];
   const floorCents = Math.min(...lines.map((l) => l.fromCents));
-  return { lines, wav, modifiers, floorCents, floor: dollars(floorCents) };
+  return { lines, wav, airport: airportLineData(), modifiers, floorCents, floor: dollars(floorCents) };
 }
 
 /** The Care entry fare, formatted — for the booking form's side panel. */

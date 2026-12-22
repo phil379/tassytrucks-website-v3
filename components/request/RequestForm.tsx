@@ -42,6 +42,7 @@ import {
   wheelchairRidesOpen,
 } from '@/lib/wheelchair-waitlist';
 import { quoteFromHotelPrice } from '@/lib/hotel-price';
+import { airportQuote, quoteFromAirportPrice } from '@/lib/airport-price';
 import {
   PICK_ADDRESS_MESSAGE,
   PICK_TO_SEE_PRICE,
@@ -676,6 +677,33 @@ export default function RequestForm({
     };
   }, [hotelCheckApplies, hotelKey, hotelAnswer, service, mobility, returnTrip, pickupLat, pickupLng, dropoffLat, dropoffLng]);
 
+  /**
+   * A CLT airport flat price (lib/airport-price.ts), worked out locally from the two picked
+   * places and the measured drive. Unlike the hotel price this needs no server round trip —
+   * there is no database state in it — but the rule is the same: the server works it out
+   * again at submit and refuses a booking whose price differs. Consulted only below the
+   * hotel price and only once the distance has settled, so a guest never sees two prices
+   * for one trip, and never a band read from a previous address's miles.
+   */
+  const airportPrice = useMemo(
+    () =>
+      airportQuote({
+        serviceLine: service,
+        mobility,
+        // The RAW picked points: the snap test reads the pins the rider actually picked,
+        // never the pricing points the distance lookup snaps them to.
+        pickup:
+          pickupLat !== null && pickupLng !== null ? { lat: pickupLat, lng: pickupLng } : null,
+        dropoff:
+          dropoffLat !== null && dropoffLng !== null
+            ? { lat: dropoffLat, lng: dropoffLng }
+            : null,
+        roadMiles,
+        returnTrip,
+      }),
+    [service, mobility, pickupLat, pickupLng, dropoffLat, dropoffLng, roadMiles, returnTrip],
+  );
+
   const quoted = useMemo(() => {
     if (!estimatesEnabled) return null;
     // A stop takes the trip off the flat hotel price onto the normal card,
@@ -694,6 +722,12 @@ export default function RequestForm({
     // lines never price off distance, so a lookup they do not use must not
     // hold them up either.
     if (distancePending && !isQuoteOnly(service, mobility)) return null;
+    // A CLT airport flat price sits below the hotel price and above the ladder. A stop
+    // takes the trip off it, exactly as it takes the trip off the hotel price — the flat
+    // price prices the direct run to or from the terminal.
+    if (airportPrice && !stopActive && !returnStopActive) {
+      return quoteFromAirportPrice(airportPrice.chargedCents, returnTrip);
+    }
     // PRICING POINTS (lib/road-distance.ts pricingPoint, Phil 2026-11-21).
     // The straight-line fallback inside estimateTrip must price an airport
     // end to the canonical CLT terminal point, exactly as the server does —
@@ -746,6 +780,7 @@ export default function RequestForm({
     estimatesEnabled,
     hotelPrice,
     hotelPending,
+    airportPrice,
     distancePending,
     roadMiles,
     returnRoadMiles,
@@ -1093,6 +1128,12 @@ export default function RequestForm({
       // The hotel price on screen, when there is one. The server works it out again and refuses a
       // booking whose price differs. Null on every other ride.
       hotelQuotedCents: estimate?.flatLabel && hotelPrice ? hotelPrice.chargedCents : null,
+      // The airport flat price on screen, when there is one. Same rule as the hotel price
+      // above: the server works it out again and refuses a booking whose price differs.
+      airportQuotedCents:
+        estimate?.flatLabel === 'Flat airport price' && airportPrice
+          ? airportPrice.chargedCents
+          : null,
       // Which hotel's card or link brought the visitor here. Attribution only; the server ignores
       // anything that is not a listed hotel and never prices from it.
       sourceHotelSlug: searchParams?.get('hotel') ?? null,

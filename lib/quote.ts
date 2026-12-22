@@ -337,6 +337,35 @@ export const CONCIERGE: Card = {
 };
 
 /**
+ * CLT AIRPORT FLAT BANDS — Concierge only (spec: Claude,
+ * concierge-airport-flat-price-spec-2026-12-21, confirmed 2026-12-22; Phil
+ * approved Option B 2026-12-22).
+ *
+ * A Concierge trip with one end at the CLT terminal prices FLAT off these
+ * bands instead of the ladder above: no weekend, holiday or after-hours
+ * charge, ever — flat means flat, the same treatment the hotel zones get.
+ * Only the middle of the ladder moves: the 0–3 rung stays at the ladder's
+ * $89 (the airport-area hotel prices live there, and a two-mile ride must
+ * not cost what a twelve-mile one does), and past 17 miles the airport
+ * price IS the ladder ($155 / $185), so only four rungs are stated here.
+ * lib/airport-price.ts holds the rules that read this table — when a trip
+ * counts as an airport trip, the Uptown rule, and the precedence against
+ * the hotel zones. The ladder itself is unchanged: a non-airport Concierge
+ * trip prices exactly as it did before.
+ *
+ * REVERT RULE (part of the approval): review at 60 days or 15 airport
+ * bookings, whichever comes first. Revert if airport bookings drop by more
+ * than a third against the 60 days before, or if inquiries cite price.
+ * Reverting is a data change here, nothing else.
+ */
+export const AIRPORT_BANDS: Band[] = [
+  { upToMiles: 3, cents: 8900 },
+  { upToMiles: 7, cents: 10900 },
+  { upToMiles: 12, cents: 12500 },
+  { upToMiles: 17, cents: 14500 },
+];
+
+/**
  * Winnie Ride — dedicated pet transport, owner NOT in the car.
  *
  * Uber Pet is not the competitor: that is a $3-5 surcharge for bringing your

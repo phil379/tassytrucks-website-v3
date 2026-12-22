@@ -8,6 +8,7 @@ import {
 import { estimateTrip, formatRange } from '@/lib/quote';
 import { hotelPriceMismatch, isHotelSmokeTest, quoteFromHotel } from '@/lib/hotel-price';
 import { hotelQuoteServer } from '@/lib/hotel-price.server';
+import { airportPriceMismatch, airportQuote, quoteFromAirport } from '@/lib/airport-price';
 import { attributionSlug } from '@/lib/hotel-card';
 import { resolvePoint } from '@/lib/zip-centroids';
 import { withUnit } from '@/lib/address-unit';
@@ -625,21 +626,62 @@ export async function POST(request: Request) {
     );
   }
 
+  // CLT AIRPORT FLAT PRICE (lib/airport-price.ts). Decided here, from the RAW coordinates
+  // and the same measured miles the estimate above used — never from the body. Below the
+  // hotel price in precedence: it is only computed when there is no hotel price, so a
+  // listed hotel <-> CLT trip is always the hotel's price. A booking with a stop is never
+  // an airport price either: the flat price prices the direct run, the same rule as the
+  // hotel price above.
+  const airport =
+    hotel || hasStop || hasReturnStop
+      ? null
+      : airportQuote({
+          serviceLine: data.serviceLine,
+          mobility: data.mobility,
+          pickup: pickupPoint,
+          dropoff: dropoffPoint,
+          roadMiles: measured?.miles ?? null,
+          returnTrip: data.returnTrip,
+        });
+  // The same guard as the hotel price: a client that SENT an airport price must have been
+  // shown the same one the server works out.
+  if (airportPriceMismatch(data.airportQuotedCents, airport)) {
+    console.warn(
+      `[trip-request] refused: client airport price ${data.airportQuotedCents} vs server ${airport?.chargedCents ?? 'none'}`,
+    );
+    return NextResponse.json(
+      {
+        ok: false,
+        error: 'That price is out of date. Reload the page to see the current price, or call (704) 941-8508.',
+        fieldErrors: { airportQuotedCents: 'Price changed' },
+      },
+      { status: 409 },
+    );
+  }
+
   // Only a real estimate is stored as a number. A 'quote-only' answer (Scholar,
   // or a trip past the last band) is NOT a price and must not be written into
   // the estimate columns, where /ops would read it as one.
-  let estimate = hotel ? quoteFromHotel(hotel) : quoted?.kind === 'estimate' ? quoted : null;
+  let estimate = hotel
+    ? quoteFromHotel(hotel)
+    : airport
+      ? quoteFromAirport(airport)
+      : quoted?.kind === 'estimate'
+        ? quoted
+        : null;
 
   // BLACK FRIDAY (lib/promo.ts, Phil 2026-11-23): 10% off a firm online price booked
   // inside the window. Applied HERE, on the server's own estimate, before anything
   // downstream reads it — so the price text, the stored estimate, the pay-at-booking
   // charge and the receipt all carry the same discounted figure, and the row records
   // the discount itself (discount_label / discount_cents) for the receipt to itemise.
-  // Hotel flat prices (their own intro pricing + price guard) and facility bookings
-  // (their own volume ladder) are excluded; ranges and ZIP estimates have no firm
-  // price to discount. Driver pay stays on the list fare (lib/discounts.ts).
+  // Hotel flat prices (their own intro pricing + price guard), airport flat prices
+  // (their own price guard) and facility bookings (their own volume ladder) are
+  // excluded; ranges and ZIP estimates have no firm price to discount. Driver pay
+  // stays on the list fare (lib/discounts.ts).
   const promo =
     !hotel &&
+    !airport &&
     !wantsFacilityBooking &&
     estimate &&
     estimate.exact &&
@@ -667,7 +709,7 @@ export async function POST(request: Request) {
   // dispatcher would see a row that looks like any other. See lib/price-fallback.ts.
   // A trip past the last price band ('quote-only', reason 'beyond-bands') is the same situation
   // for the dispatcher - no number, someone must quote it - so it gets the same marker.
-  const { priceUnavailable, note: unpricedNote } = hotel
+  const { priceUnavailable, note: unpricedNote } = hotel || airport
     ? { priceUnavailable: false, note: null }
     : unpricedFor(quoted, {
         pickup: !resolvePoint({ lat: data.pickupLat, lng: data.pickupLng }, data.pickupAddress),
@@ -802,6 +844,10 @@ export async function POST(request: Request) {
               hotel_intro: hotel.introApplied,
             }
           : {}),
+        // Only on an airport-band booking: the band price stored as the card price, so
+        // driver pay is derived from it in the ops repo exactly as it is for a hotel
+        // booking, never from anything else. Every other insert leaves the column unset.
+        ...(airport ? { card_price_cents: airport.cardPriceCents } : {}),
         // Booking-time stops (STOP_01 migration), leg by leg, only when the
         // booking has them — every other insert is unchanged and keeps
         // working before the migration is applied. The fee columns record

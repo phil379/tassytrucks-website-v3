@@ -5,6 +5,7 @@ import Header from '@/components/Header';
 import PromoBanner from '@/components/PromoBanner';
 import PromoPopup from '@/components/PromoPopup';
 import ChristmasFlyerPopup from '@/components/ChristmasFlyerPopup';
+import NewYearFlyerPopup from '@/components/NewYearFlyerPopup';
 import Snowfall from '@/components/Snowfall';
 import ThanksgivingBanner from '@/components/ThanksgivingBanner';
 import Footer from '@/components/Footer';
@@ -132,6 +133,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <PromoBanner />
         <PromoPopup />
         <ChristmasFlyerPopup />
+        <NewYearFlyerPopup />
         <Snowfall />
         <Header />
         <main id="main">{children}</main>

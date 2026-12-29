@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import { redirect } from 'next/navigation';
 import RequestForm from '@/components/request/RequestForm';
-import HowToBookVideo from '@/components/HowToBookVideo';
 import { BOOKINGS_PAUSED_MESSAGE, bookingsPaused } from '@/lib/bookings-paused';
 import { markTextLinkOpened } from '@/lib/text-to-book-db.server';
 import { textToBookActive } from '@/lib/text-to-book';
@@ -139,12 +138,10 @@ export default async function RequestPage({
             </p>
           </div>
 
-          {/* The how-to-book walk-through (Phil, 2026-11-25): collapsed by
-              default above the form — a first-time rider can open it, a
-              returning one is never blocked, and a closed <details> cannot
-              intercept form interactions. Hidden while bookings are paused,
-              when there is no form to walk through. */}
-          {!bookingsPaused() && <HowToBookVideo variant="details" />}
+          {/* The how-to-book walk-through lived here and was REMOVED
+              2026-12-29 (Phil, on Claude's review): the Nov 25 video showed
+              the old form and a $44.10 example price that no longer exists.
+              It returns when the new how-to video lands. */}
 
           <div className="mt-8">
             {bookingsPaused() ? (
